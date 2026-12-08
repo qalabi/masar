@@ -10,6 +10,17 @@
 
   var s = readSession();
   var timer = null, busy = false, lastSync = null, lastErr = '', panel = null;
+  var dead = false;
+  /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
+     فلازم نسأل السيرفر نفسه قبل ما نكتب «متزامن». */
+  function verifySession() {
+    if (!s) { dead = false; return Promise.resolve(); }
+    if (s.exp && s.exp * 1000 < Date.now() + 60000) { dead = true; return Promise.resolve(); }
+    return fetch(SB + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + s.at } })
+      .then(function (r) { dead = (r.status === 401 || r.status === 403 || r.status === 400); })
+      .catch(function () { dead = true; });
+  }
+
 
   function readSession() {
     try { return JSON.parse(localStorage.getItem(SS) || 'null'); } catch (e) { return null; }
@@ -85,7 +96,7 @@
   }
 
   function push(immediate) {
-    if (!s || !M()) return Promise.resolve();
+    if (!s || dead || !M()) return Promise.resolve();
     if (!immediate) {
       clearTimeout(timer);
       timer = setTimeout(function () { push(true); }, 1600);
@@ -162,24 +173,25 @@
   function setBtn(state) {
     var b = document.getElementById('mcloud-btn');
     if (!b) return;
-    b.className = s ? (state === 'sync' ? 'on sync' : state === 'err' ? 'on err' : 'on') : '';
+    b.className = (s && !dead) ? (state === 'sync' ? 'on sync' : state === 'err' ? 'on err' : 'on') : '';
     var lbl = b.querySelector('.lbl');
     if (lbl) {
       lbl.textContent = !s ? t('مزامنة السحابة', 'Cloud sync')
+        : dead ? t('سجّل دخولك تاني', 'Sign in again')
         : state === 'sync' ? t('بيزامن…', 'Syncing…')
         : state === 'err' ? t('مشكلة في المزامنة', 'Sync problem')
         : t('متزامن', 'Synced');
     }
   }
 
-  function paint(state) { try { document.documentElement.classList.toggle('masar-cloud-in', !!s); } catch (e) {} setBtn(state || (lastErr ? 'err' : 'ok')); }
+  function paint(state) { try { document.documentElement.classList.toggle('masar-cloud-in', !!s && !dead); } catch (e) {} setBtn(dead ? 'err' : (state || (lastErr ? 'err' : 'ok'))); }
 
   function openPanel() {
     var old = document.getElementById('mcloud');
     if (old) old.remove();
     var d = document.createElement('div');
     d.id = 'mcloud';
-    d.innerHTML = s ? signedInHTML() : signInHTML();
+    d.innerHTML = (s && !dead) ? signedInHTML() : signInHTML();
     d.addEventListener('click', function (e) { if (e.target === d) d.remove(); });
     document.body.appendChild(d);
     var box = d.querySelector('.box');
@@ -269,13 +281,15 @@
     M().store.set = function (k, v) { var r = origSet.apply(null, arguments); if (s) push(false); return r; };
     M().store.remove = function (k) { var r = origRemove.apply(null, arguments); if (s) push(false); return r; };
     M().store.wipe = function () { var r = origWipe.apply(null, arguments); if (s) push(false); return r; };
-    if (s) {
+    if (s) verifySession().then(function () {
+      paint();
+      if (dead) return;
       if (sessionStorage.getItem('madar.cloud.reload')) sessionStorage.removeItem('madar.cloud.reload');
       pull().then(function (changed) {
         paint();
         if (changed > 0 && M().currentUser()) { try { M().render(); } catch (e) {} }
       }).catch(function (e) { lastErr = e.message; paint('err'); });
-    }
+    });
     document.addEventListener('masar:lang', function () { paint(); });
   }
 

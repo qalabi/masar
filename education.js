@@ -474,11 +474,15 @@
     if (v.querySelector('[data-edu-page]')) return;
     if (!M.currentUser()) return;
     painting = true;
-    try { fn(v); } catch (e) { /* keep the page alive */ }
+    try { fn(v); v.setAttribute('data-edu-page', '1'); } catch (e) { /* keep the page alive */ }
     painting = false;
   }
   new MutationObserver(swap).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('hashchange', function () { setTimeout(swap, 0); });
+  window.addEventListener('hashchange', function () {
+    var v = document.getElementById('view');
+    if (v) v.removeAttribute('data-edu-page');
+    setTimeout(swap, 0);
+  });
   document.addEventListener('masar:lang', function () {
     var v = document.getElementById('view');
     if (v) {

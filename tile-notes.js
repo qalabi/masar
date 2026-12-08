@@ -446,19 +446,21 @@
       return;
     }
     var sector = m[1];
-    if (v.getAttribute('data-sector-report') === sector) return;
+    var painted = v.querySelector('[data-sector-report]');
+    if (painted && painted.getAttribute('data-sector-report') === sector) return;
     if (!M.currentUser()) return;
-    v.setAttribute('data-sector-report', sector);
     M.clear(v);
-    v.appendChild(rTitle(tx(NAMES[sector].en + ' report', 'تقرير ' + NAMES[sector].ar),
+    var box = h('div', { 'data-sector-report': sector });
+    box.appendChild(rTitle(tx(NAMES[sector].en + ' report', 'تقرير ' + NAMES[sector].ar),
       tx('Every number below is computed from the records in this sector, including the desks added for its fields.',
         'كل رقم تحت محسوب من سجلات القطاع، بما فيها مكاتب المجالات اللي اتضافت.')));
-    v.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
+    box.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Numbers in this sector', 'أرقام القطاع') }),
       rTable(reportRows(sector)))));
-    v.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
+    box.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Sample data only. Every record here is an example for the prototype.',
       'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي.') }));
+    v.appendChild(box);
   }
 
   function interceptReports() {
@@ -505,7 +507,7 @@
     busy = false;
   }
   new MutationObserver(pass).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('hashchange', function () { setTimeout(pass, 0); });
+  window.addEventListener('hashchange', function () { setTimeout(pass, 40); setTimeout(pass, 260); });
   document.addEventListener('masar:lang', function () { setTimeout(pass, 0); });
   setTimeout(pass, 200);
   setTimeout(pass, 900);

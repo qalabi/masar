@@ -36,6 +36,12 @@
       us: { en: 'Student, patient, citizen request and stock item records are already there, with their own fields and reports.', ar: 'سجل الطالب والمريض وطلب المواطن وصنف المخزون موجودين جاهزين، بحقولهم وتقاريرهم.' }
     },
     {
+      t: { en: 'One account across the sectors', ar: 'حساب واحد عبر القطاعات' },
+      them: { en: 'A separate product, a separate login and a separate user list for each app.', ar: 'منتج ودخول وقائمة مستخدمين منفصلة لكل تطبيق.' },
+      us: { en: 'One account and one user list cover the clinic, the school, the government section and the business section, with roles set per sector.', ar: 'حساب واحد وقائمة مستخدمين واحدة بتغطي العيادة والمدرسة وقسم الحكومة وقسم الأعمال، والصلاحيات بتتحدد لكل قطاع.' },
+      planned: { en: 'Planned, not built yet: a record in one sector pointing at a record in another, such as a clinic visit attached to a school student.', ar: 'مخطط له ولسه مش مبني: سجل في قطاع يشير لسجل في قطاع تاني، زي زيارة عيادة مربوطة بطالب في المدرسة.' }
+    },
+    {
       t: { en: 'One system, four sectors', ar: 'نظام واحد، أربعة قطاعات' },
       them: { en: 'Separate systems per sector, each with its own login.', ar: 'أنظمة منفصلة لكل قطاع، ولكل واحد دخول لوحده.' },
       us: { en: 'One switch, one login, one set of users and permissions across education, health, government and business.', ar: 'مفتاح واحد ودخول واحد ونفس المستخدمين والصلاحيات في التعليم والصحة والحكومة والأعمال.' }
@@ -60,7 +66,8 @@
       var card = h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
         h('h2', { style: 'margin:0 0 10px;font-size:1.05rem;unicode-bidi:plaintext', text: p.t[L()] }),
         h('p', { class: 'small', style: 'margin:0 0 6px;color:#8a5a2b;unicode-bidi:plaintext', text: tx('Global systems: ', 'الأنظمة العالمية: ') + p.them[L()] }),
-        h('p', { class: 'small', style: 'margin:0;color:#2f6f5e;unicode-bidi:plaintext', text: tx('Masar: ', 'مسار: ') + p.us[L()] })
+        h('p', { class: 'small', style: 'margin:0;color:#2f6f5e;unicode-bidi:plaintext', text: tx('Masar: ', 'مسار: ') + p.us[L()] }),
+        p.planned ? h('p', { class: 'small', style: 'margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#fdf6e3;color:#8a5a2b;unicode-bidi:plaintext', text: p.planned[L()] }) : null
       ));
       root.appendChild(card);
     });

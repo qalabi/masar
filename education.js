@@ -471,7 +471,7 @@
     var v = document.getElementById('view');
     if (!v) return;
     if (r === '/education') { if (M.currentUser()) { painting = true; try { fn(v); } catch (e) {} painting = false; } return; }
-    if (v.querySelector('[data-edu-page]')) return;
+    if (v.getAttribute('data-edu-page')) return;
     if (!M.currentUser()) return;
     painting = true;
     try { fn(v); v.setAttribute('data-edu-page', '1'); } catch (e) { /* keep the page alive */ }

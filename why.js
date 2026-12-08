@@ -95,6 +95,14 @@
   var view = document.getElementById('view');
   if (!view) return;
   var painting = false;
+
+  /* A pasted link to this page is normalized away by the app's router before this
+     file loads, so recover the intended route from the navigation entry. */
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var m = nav && nav.name && nav.name.match(/#\/(education|health|government|business)\/why\/?$/);
+    if (m && !onWhyRoute()) { location.hash = '#/' + m[1] + '/why'; }
+  } catch (e) { /* no navigation timing */ }
   function swap() {
     if (painting || !onWhyRoute()) return;
     var v = document.getElementById('view');

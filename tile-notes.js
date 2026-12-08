@@ -232,8 +232,10 @@
     var links = [].slice.call(nav.querySelectorAll('a')).filter(function (a) {
       return /\/why$/.test(a.getAttribute('href') || '');
     });
-    if (links.length <= 1) return;
+    if (!links.length) return;
     links.slice(1).forEach(function (a) { a.parentNode.removeChild(a); });
+    var keep = links[0];
+    if (nav.lastElementChild !== keep) nav.appendChild(keep);
   }
 
   var busy = false;

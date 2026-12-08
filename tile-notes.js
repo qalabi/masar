@@ -343,7 +343,8 @@
       var runs = recs('business', 'runs');
       var planned = runs.reduce(function (a, r) { return a + num(r.planned); }, 0);
       var made = runs.reduce(function (a, r) { return a + num(r.produced); }, 0);
-      rows.push([tx('Production yield', 'مردود الإنتاج'), pct(made, planned)]);
+      rows.push([tx('Production yield (all ' + runs.length + ' runs)', 'مردود الإنتاج (كل الدورات: ' + runs.length + ')'),
+        pct(made, planned) + ' (' + made + ' / ' + planned + ')']);
       var sales = recs('business', 'sales');
       var days = {};
       sales.forEach(function (s) { days[s.date || '—'] = 1; });

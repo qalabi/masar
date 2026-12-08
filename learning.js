@@ -507,12 +507,12 @@
    index.html, so it pulls in the health and government panels without another
    edit to the page. Order is kept, and each file is loaded once. */
 (function () {
-  var files = ['brand.js', 'notice.js', 'why.js', 'health.js', 'clinic.js', 'education.js', 'government.js', 'government-pack.js', 'business-pack.js'];
+  var files = ['brand.js', 'notice.js', 'why.js', 'health.js', 'clinic.js', 'education.js', 'government.js', 'government-pack.js', 'business-pack.js', 'health-specialties.js', 'tile-notes.js'];
   files.forEach(function (f) {
     if (document.querySelector('script[src^="' + f + '"]') ||
         document.querySelector('script[data-masar-extra="' + f + '"]')) return;
     var el = document.createElement('script');
-    el.src = f + '?v=16';
+    el.src = f + '?v=17';
     el.async = false;
     el.setAttribute('data-masar-extra', f);
     (document.body || document.documentElement).appendChild(el);

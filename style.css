@@ -593,3 +593,6 @@ html[data-lang="ar"] .stat-card .k{letter-spacing:0;text-transform:none;font-siz
   .panel{box-shadow:none;border:0}
   .data-table th{background:#fff}
 }
+
+/* the hidden attribute must win over component display rules */
+[hidden]{display:none !important}

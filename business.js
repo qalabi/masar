@@ -15,6 +15,11 @@
   function saveMovements(l) { store.set('data.business.movements', l); }
   function orders() { return store.get('data.business.orders', []) || []; }
   function saveOrders(l) { store.set('data.business.orders', l); }
+  function updateOrder(id, patch) {
+    var l = orders();
+    l.forEach(function (x) { if (x.id === id) { Object.keys(patch).forEach(function (k) { x[k] = patch[k]; }); } });
+    saveOrders(l);
+  }
   function openings() { return store.get('data.business.opening', {}) || {}; }
   function saveOpenings(o) { store.set('data.business.opening', o); }
   function products() { return recs('products'); }
@@ -286,13 +291,12 @@
         var actions = h('td');
         if (o.status === 'draft') {
           actions.appendChild(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Mark sent', 'تحديد كمُرسل'), onclick: function () {
-            o.status = 'sent'; saveOrders(orders()); paint();
+            updateOrder(o.id, { status: 'sent' }); paint();
           } }));
         }
         if (o.status === 'sent' || o.status === 'draft') {
           actions.appendChild(h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: tx('Receive', 'استلام'), onclick: function () {
-            o.status = 'received';
-            saveOrders(orders());
+            updateOrder(o.id, { status: 'received' });
             addMovement(o.productId, 'in', Number(o.qty) || 0, 'purchase', o.orderDate || M.todayISO(),
               tx('Purchase order ', 'أمر شراء ') + String(o.id).slice(-6).toUpperCase());
             M.toast(tx('Received and added to stock', 'تم الاستلام وإضافته للمخزون'));
@@ -301,7 +305,7 @@
         }
         if (o.status !== 'received' && o.status !== 'cancelled') {
           actions.appendChild(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Cancel', 'إلغاء'), onclick: function () {
-            o.status = 'cancelled'; saveOrders(orders()); paint();
+            updateOrder(o.id, { status: 'cancelled' }); paint();
           } }));
         }
         tb.appendChild(h('tr', null,

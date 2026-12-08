@@ -165,7 +165,8 @@
     var due = list.filter(function (x) { return x.followUp && x.followUp <= t; });
     M.clear(root);
     root.appendChild(title(tx('Lesion log', 'سجل الجلد'),
-      tx(list.length + ' entries, ' + due.length + ' follow-ups due.', list.length + ' سجل، ' + due.length + ' متابعة مستحقة.')));
+      tx(list.length + (list.length === 1 ? ' entry, ' : ' entries, ') + due.length + (due.length === 1 ? ' follow-up due.' : ' follow-ups due.'),
+        list.length + ' سجل، ' + due.length + ' متابعة مستحقة.')));
 
     var f = row();
     var pat = selectEl(patientOptions(), (recs('patients')[0] || {}).id);

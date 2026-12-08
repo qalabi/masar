@@ -327,6 +327,21 @@
     }
   } catch (e) { /* storage not ready */ }
 
+  /* The sector home and the sidebar were drawn before these modules existed,
+     so ask the app to render again once they are registered. */
+  function ensureTiles() {
+    try {
+      var nav = document.getElementById('side-nav');
+      if (!nav) return;
+      var missing = ['patientfile', 'clinicstock', 'clinicreports', 'doctorshare'].some(function (id) {
+        return !nav.querySelector('a[href$="/' + id + '"]');
+      });
+      if (missing && M.render) M.render();
+    } catch (e) { /* keep the page alive */ }
+  }
+  setTimeout(ensureTiles, 300);
+  setTimeout(ensureTiles, 1200);
+
   setTimeout(swap, 0);
   setTimeout(swap, 500);
   setTimeout(swap, 1400);

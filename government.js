@@ -51,6 +51,7 @@
 
   function panelFor(root, mod) {
     var w = shell(tx('Tracking timeline', 'مسار التتبّع'), tx('Every status change, with its date and note', 'كل تغيير في الحالة بتاريخه وملاحظته'));
+    w.panel.setAttribute('data-extra-panel', 'gov');
     root.appendChild(w.panel);
     var list = recs(mod);
     var state = { id: (list[0] || {}).id || '', report: false };
@@ -168,10 +169,10 @@
   function decorate() {
     if (!M.currentUser()) return;
     var v = document.getElementById('view');
-    if (!v || v.getAttribute('data-gov')) return;
+    if (!v || v.querySelector('[data-extra-panel="gov"]')) return;
     var r = route();
-    if (r === '/government/requests') { v.setAttribute('data-gov', '1'); panelFor(v, 'requests'); }
-    else if (r === '/government/complaints') { v.setAttribute('data-gov', '1'); panelFor(v, 'complaints'); }
+    if (r === '/government/requests') panelFor(v, 'requests');
+    else if (r === '/government/complaints') panelFor(v, 'complaints');
   }
   var view = document.getElementById('view');
   if (!view) return;

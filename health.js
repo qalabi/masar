@@ -53,6 +53,7 @@
     var docs = recs('doctors'), pats = recs('patients');
     var cfg = settings();
     var w = shell(tx('Booking check', 'فحص الحجز'), tx('Doctor conflicts and daily capacity', 'تعارض الأطباء والطاقة اليومية'));
+    w.panel.setAttribute('data-extra-panel', 'health');
     root.appendChild(w.panel);
 
     var slotIn = h('input', { type: 'number', min: '5', step: '5', value: String(cfg.slot), style: 'max-width:90px' });
@@ -187,6 +188,7 @@
 
   function insurancePanel(root) {
     var w = shell(tx('Insurance providers', 'شركات التأمين'), tx('Register, and assign each invoice to one', 'السجل، وربط كل فاتورة بشركة'));
+    w.panel.setAttribute('data-extra-panel', 'health');
     root.appendChild(w.panel);
     var out = h('div');
     w.body.appendChild(out);
@@ -291,10 +293,10 @@
   function decorate() {
     if (!M.currentUser()) return;
     var v = document.getElementById('view');
-    if (!v || v.getAttribute('data-health')) return;
+    if (!v || v.querySelector('[data-extra-panel="health"]')) return;
     var r = route();
-    if (r === '/health/appointments') { v.setAttribute('data-health', '1'); bookingPanel(v); }
-    else if (r === '/health/invoices') { v.setAttribute('data-health', '1'); insurancePanel(v); }
+    if (r === '/health/appointments') bookingPanel(v);
+    else if (r === '/health/invoices') insurancePanel(v);
   }
   var view = document.getElementById('view');
   if (!view) return;

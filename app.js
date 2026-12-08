@@ -1921,8 +1921,8 @@
           } }),
           h('button', { class: 'btn btn-ghost', type: 'button', text: t('signOut'), onclick: function () { M.signOut(); location.reload(); } })
         ),
-        h('div', { class: 'hint-box' }, t('deviceOnly')),
-        h('div', { class: 'hint-box' }, t('localNote'))
+        h('div', { class: 'hint-box', 'data-cloud-hide': '1' }, t('deviceOnly')),
+        h('div', { class: 'hint-box', 'data-cloud-hide': '1' }, t('localNote'))
       )
     ));
 

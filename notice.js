@@ -31,8 +31,8 @@
     var body = box.querySelector('[data-notice-body]');
     if (lead) lead.textContent = tx('Sample prototype. ', 'نموذج تجريبي. ');
     if (body) body.textContent = tx(
-      'All records are fictitious examples. Data is saved only in this browser and is not protected by real accounts. Do not enter real patient, student or citizen data.',
-      'كل السجلات أمثلة افتراضية. البيانات محفوظة في هذا المتصفح فقط وليست محمية بحسابات حقيقية. لا تُدخل بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
+      'All records are fictitious examples. Sign in and the workspace is saved to your account; without signing in it stays in this browser. Do not enter real patient, student or citizen data.',
+      'كل السجلات أمثلة افتراضية. لو سجّلت دخولك مساحة العمل بتتحفظ في حسابك، ومن غير تسجيل دخول بتفضل في المتصفح ده. لا تُدخل بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
     );
   }
 

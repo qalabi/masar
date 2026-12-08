@@ -141,7 +141,8 @@
     + '#mcloud button.ghost{background:#fff;color:#12233a}'
     + '#mcloud .msg{margin-top:12px;font-size:12.5px;min-height:18px}'
     + '#mcloud .msg.bad{color:#c0392b}#mcloud .msg.ok{color:#1f9d63}'
-    + '#mcloud .close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:22px;color:#8b98a4;cursor:pointer;padding:4px}';
+    + '#mcloud .close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:22px;color:#8b98a4;cursor:pointer;padding:4px}'
+    + 'html.masar-cloud-in [data-cloud-hide]{display:none!important}';
 
   function ensureUI() {
     if (!document.getElementById('mcloud-style')) {
@@ -171,7 +172,7 @@
     }
   }
 
-  function paint(state) { setBtn(state || (lastErr ? 'err' : 'ok')); }
+  function paint(state) { try { document.documentElement.classList.toggle('masar-cloud-in', !!s); } catch (e) {} setBtn(state || (lastErr ? 'err' : 'ok')); }
 
   function openPanel() {
     var old = document.getElementById('mcloud');

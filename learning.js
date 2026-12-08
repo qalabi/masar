@@ -509,7 +509,8 @@
 (function () {
   var files = ['notice.js', 'health.js', 'government.js'];
   files.forEach(function (f) {
-    if (document.querySelector('script[data-masar-extra="' + f + '"]')) return;
+    if (document.querySelector('script[src^="' + f + '"]') ||
+        document.querySelector('script[data-masar-extra="' + f + '"]')) return;
     var el = document.createElement('script');
     el.src = f + '?v=3';
     el.async = false;

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Dental Clinic — sample site</title>
+<style>
+:root{--ink:#1d2430;--muted:#6b7280;--line:#e6e8ee;--card:#fff;--bg:#f5f6f9;--accent:#0f766e;--accent-soft:#e6f4f2;--warn:#8a5a2b;--warnbg:#fdf6e3;--warnline:#e0c48a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.sample{margin:12px auto 0;max-width:980px;padding:10px 14px;border:1px solid var(--warnline);background:var(--warnbg);color:var(--warn);border-radius:12px;font-size:13.5px}
+header{position:sticky;top:0;background:rgba(245,246,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:17px}
+nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 11px;border-radius:10px;font-size:14.5px;color:var(--muted)}
+nav a:hover{background:#fff;color:var(--ink)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+.hero{padding:34px 0 8px}
+.hero h1{margin:0 0 8px;font-size:2rem;line-height:1.25}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.cta{display:inline-block;margin-top:16px;background:var(--accent);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.price{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.price:last-child{border-bottom:0}
+.price b{white-space:nowrap}
+h2.sec{margin:26px 0 6px;font-size:1.25rem}
+.muted{color:var(--muted);font-size:14px}
+form{display:grid;gap:10px;margin-top:8px}
+label{font-size:13.5px;color:var(--muted)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff}
+button.submit{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer}
+.ok{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:14px;display:none}
+footer{margin:34px 0 40px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sample" id="sample-note"></div>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="mark">N</span><span id="brand">Noor Dental Clinic</span></div>
+    <nav>
+      <a href="#services" data-t="navServices"></a>
+      <a href="#team" data-t="navTeam"></a>
+      <a href="#book" data-t="navBook"></a>
+      <a href="#contact" data-t="navContact"></a>
+    </nav>
+    <button class="lang" id="lang" type="button">عربي</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-t="heroTitle"></h1>
+    <p data-t="heroText"></p>
+    <a class="cta" href="#book" data-t="heroCta"></a>
+  </section>
+
+  <section id="services">
+    <h2 class="sec" data-t="servicesTitle"></h2>
+    <p class="muted" data-t="servicesNote"></p>
+    <div class="grid" id="serviceCards"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 data-t="priceTitle"></h3>
+      <div id="prices"></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2 class="sec" data-t="teamTitle"></h2>
+    <p class="muted" data-t="teamNote"></p>
+    <div class="grid" id="teamCards"></div>
+  </section>
+
+  <section id="book">
+    <h2 class="sec" data-t="bookTitle"></h2>
+    <p class="muted" data-t="bookNote"></p>
+    <div class="card">
+      <form id="bookForm">
+        <div><label for="name" data-t="fName"></label><input id="name" required></div>
+        <div><label for="phone" data-t="fPhone"></label><input id="phone" placeholder="+00 000 000 0000"></div>
+        <div><label for="service" data-t="fService"></label><select id="service"></select></div>
+        <div><label for="when" data-t="fWhen"></label><input id="when" type="date"></div>
+        <div><button class="submit" type="submit" data-t="fSend"></button></div>
+        <div class="ok" id="ok" data-t="okText"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec" data-t="contactTitle"></h2>
+    <div class="card">
+      <p class="muted" data-t="contactText"></p>
+    </div>
+  </section>
+
+  <footer data-t="footer"></footer>
+</main>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      sample: 'Sample site. The clinic, its staff, prices and contact details are fictitious examples, built to show the design only.',
+      brand: 'Noor Dental Clinic',
+      navServices: 'Services', navTeam: 'Team', navBook: 'Book', navContact: 'Contact',
+      heroTitle: 'Dentistry that keeps it simple',
+      heroText: 'Checkups, cleaning and everyday dental care in one calm place. Clear prices before anything starts, and a booking that takes under a minute.',
+      heroCta: 'Book an appointment',
+      servicesTitle: 'Services',
+      servicesNote: 'What the clinic does, in plain words.',
+      priceTitle: 'Sample price list',
+      teamTitle: 'The team',
+      teamNote: 'Fictitious names for the sample.',
+      bookTitle: 'Book an appointment',
+      bookNote: 'The form saves on this device only. Nothing is sent anywhere.',
+      fName: 'Your name', fPhone: 'Phone', fService: 'Service', fWhen: 'Preferred day', fSend: 'Request appointment',
+      okText: 'Saved on this device. In a live site this would reach the clinic.',
+      contactTitle: 'Contact',
+      contactText: '12 Orchard Street, Riverside. Phone +00 000 000 0000 (sample). Open 9:00 to 18:00, closed Friday afternoon.',
+      footer: 'Sample site for a fictitious clinic. No real business details are used.'
+    },
+    ar: {
+      sample: 'موقع نموذجي. العيادة والأطباء والأسعار وبيانات التواصل كلها أمثلة افتراضية، معمولة لعرض التصميم فقط.',
+      brand: 'عيادة نور للأسنان',
+      navServices: 'الخدمات', navTeam: 'الفريق', navBook: 'احجز', navContact: 'تواصل',
+      heroTitle: 'طب أسنان بسيط ومريح',
+      heroText: 'فحص وتنظيف ورعاية يومية للأسنان في مكان واحد هادي. السعر واضح قبل ما نبدأ، والحجز بياخد أقل من دقيقة.',
+      heroCta: 'احجز موعد',
+      servicesTitle: 'الخدمات',
+      servicesNote: 'اللي العيادة بتعمله، بكلام واضح.',
+      priceTitle: 'قائمة أسعار نموذجية',
+      teamTitle: 'الفريق',
+      teamNote: 'أسماء افتراضية للنموذج.',
+      bookTitle: 'احجز موعد',
+      bookNote: 'النموذج بيتحفظ على الجهاز ده بس. مفيش حاجة بتتبعت لأي مكان.',
+      fName: 'اسمك', fPhone: 'الهاتف', fService: 'الخدمة', fWhen: 'اليوم المناسب', fSend: 'اطلب الموعد',
+      okText: 'اتحفظ على الجهاز. في موقع شغّال كان هيوصل للعيادة.',
+      contactTitle: 'تواصل',
+      contactText: '١٢ شارع الأوركيد، ريفرسايد. هاتف +00 000 000 0000 (نموذج). مفتوح من ٩:٠٠ لـ ١٨:٠٠، ومقفول عصر الجمعة.',
+      footer: 'موقع نموذجي لعيادة افتراضية. مفيش أي بيانات عمل حقيقي مستخدمة.'
+    }
+  };
+  var SERVICES = [
+    { en: 'Checkup and advice', ar: 'فحص واستشارة', pe: '30 USD', pa: '٣٠ دولار', de: 'A look at the whole mouth, with what needs doing and what can wait.', da: 'نظرة على الفم كله، وإيه اللي محتاج شغل وإيه اللي ممكن يستنى.' },
+    { en: 'Cleaning', ar: 'تنظيف', pe: '45 USD', pa: '٤٥ دولار', de: 'Scale and polish, about 40 minutes.', da: 'إزالة الجير وتلميع، حوالي ٤٠ دقيقة.' },
+    { en: 'Filling', ar: 'حشو', pe: '60 USD', pa: '٦٠ دولار', de: 'Tooth-coloured filling for a small cavity.', da: 'حشو بلون السن للتسوس الصغير.' },
+    { en: 'Root canal', ar: 'علاج عصب', pe: '180 USD', pa: '١٨٠ دولار', de: 'Usually two visits, price confirmed after an X-ray.', da: 'عادة زيارتين، والسعر يتأكد بعد الأشعة.' },
+    { en: 'Whitening', ar: 'تبييض', pe: '150 USD', pa: '١٥٠ دولار', de: 'In-clinic session with a home tray.', da: 'جلسة في العيادة مع قالب للبيت.' },
+    { en: 'Crown', ar: 'تلبيسة', pe: '220 USD', pa: '٢٢٠ دولار', de: 'Made to match the neighbouring teeth.', da: 'بتتعمل على مقاس الأسنان اللي جنبها.' }
+  ];
+  var TEAM = [
+    { en: 'Dr. Lina Haddad', ar: 'د. لينا حداد', re: 'General dentistry', ra: 'طب أسنان عام' },
+    { en: 'Dr. Omar Faris', ar: 'د. عمر فارس', re: 'Root canals and crowns', ra: 'علاج العصب والتلبيسات' },
+    { en: 'Sara Nabil', ar: 'سارة نبيل', re: 'Hygienist', ra: 'أخصائية تنظيف' }
+  ];
+  var lang = 'en';
+  try { lang = localStorage.getItem('clinic-sample-lang') || 'en'; } catch (e) {}
+  function t(k) { return T[lang][k] || T.en[k] || ''; }
+
+  function paint() {
+    var rtl = lang === 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+    document.getElementById('sample-note').textContent = t('sample');
+    document.getElementById('brand').textContent = t('brand');
+    document.getElementById('lang').textContent = rtl ? 'EN' : 'عربي';
+    var els = document.querySelectorAll('[data-t]');
+    for (var i = 0; i < els.length; i++) { els[i].textContent = t(els[i].getAttribute('data-t')); }
+    var cards = document.getElementById('serviceCards');
+    cards.textContent = '';
+    SERVICES.forEach(function (s) {
+      var d = document.createElement('div');
+      d.className = 'card';
+      var h3 = document.createElement('h3'); h3.textContent = rtl ? s.ar : s.en;
+      var p = document.createElement('p'); p.textContent = rtl ? s.da : s.de;
+      d.appendChild(h3); d.appendChild(p); cards.appendChild(d);
+    });
+    var prices = document.getElementById('prices');
+    prices.textContent = '';
+    SERVICES.forEach(function (s) {
+      var row = document.createElement('div'); row.className = 'price';
+      var n = document.createElement('span'); n.textContent = rtl ? s.ar : s.en;
+      var v = document.createElement('b'); v.textContent = rtl ? s.pa : s.pe;
+      row.appendChild(n); row.appendChild(v); prices.appendChild(row);
+    });
+    var team = document.getElementById('teamCards');
+    team.textContent = '';
+    TEAM.forEach(function (m) {
+      var d = document.createElement('div'); d.className = 'card';
+      var h3 = document.createElement('h3'); h3.textContent = rtl ? m.ar : m.en;
+      var p = document.createElement('p'); p.textContent = rtl ? m.ra : m.re;
+      d.appendChild(h3); d.appendChild(p); team.appendChild(d);
+    });
+    var sel = document.getElementById('service');
+    sel.textContent = '';
+    SERVICES.forEach(function (s) {
+      var o = document.createElement('option'); o.value = s.en; o.textContent = rtl ? s.ar : s.en; sel.appendChild(o);
+    });
+    document.title = (rtl ? 'عيادة نور للأسنان' : 'Noor Dental Clinic') + ' — ' + (rtl ? 'موقع نموذجي' : 'sample site');
+  }
+
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('clinic-sample-lang', lang); } catch (e) {}
+    paint();
+  });
+
+  document.getElementById('bookForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('ok').style.display = 'block';
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

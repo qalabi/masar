@@ -268,19 +268,32 @@
   var aligning = false;
   function alignField() {
     if (aligning) return;
-    var parts = (location.hash || '').replace(/^#/, '').split('/').filter(Boolean);
+    var src = window.__bootHash || location.hash || '';
+    var parts = src.replace(/^#/, '').split('/').filter(Boolean);
     if (parts.length !== 2) return;
     var id = parts[1];
     var owner = OWNER[id];
     if (!owner) return;
     var nav = document.getElementById('side-nav');
     if (nav && nav.querySelector('a[href$="/' + id + '"]')) return;
-    if (store.get(owner[0], owner[1]) === owner[1]) return;
-    aligning = true;
-    try {
-      store.set(owner[0], owner[1]);
-      location.reload();
-    } catch (e) { aligning = false; }
+    var cur = null;
+    try { cur = store.get(owner[0], null); } catch (e) { cur = null; }
+    if (cur === owner[1]) return;
+    var key = 'madar-align-' + id;
+    var tried = false;
+    try { tried = sessionStorage.getItem(key) === '1'; } catch (e) { tried = false; }
+    if (!tried) {
+      try { sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
+      aligning = true;
+      try { store.set(owner[0], owner[1]); location.reload(); return; } catch (e) { aligning = false; }
+    }
+    var v = document.getElementById('view');
+    if (v && !v.querySelector('[data-align-note]')) {
+      var note = h('p', { 'data-align-note': '1', class: 'muted small', style: 'unicode-bidi:plaintext' });
+      note.textContent = tx('This link opens a desk that belongs to the "' + owner[1] + '" field. Choose "' + owner[1] + '" at the top of this sector, then open the link again.',
+        'الرابط ده بيفتح مكتب تابع لمجال "' + owner[1] + '". اختار "' + owner[1] + '" من فوق في القطاع، وبعدها افتح الرابط تاني.');
+      v.insertBefore(note, v.firstChild);
+    }
   }
 
   /* ---------- the sector report, including the new desks ---------- */

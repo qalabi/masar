@@ -438,7 +438,7 @@
   };
 
   function paintReport() {
-    var m = /^#\/(education|health|government|business)\/reports$/.exec(location.hash || '');
+    var m = /^#\/(education|health|government|business)\/sectorreport$/.exec(location.hash || '');
     var v = document.getElementById('view');
     if (!v) return;
     if (!m) {
@@ -472,11 +472,32 @@
     btn.setAttribute('data-report-hook', sector);
     btn.onclick = function (e) {
       if (e && e.preventDefault) e.preventDefault();
-      location.hash = '#/' + sector + '/reports';
+      location.hash = '#/' + sector + '/sectorreport';
     };
   }
 
   var busy = false;
+  /* The router only keeps routes that belong to a registered module, so the
+     sector report is registered as one. */
+  function registerReports() {
+    var S = window.Schema;
+    if (!S || !S.sectors) return;
+    S.sectors.forEach(function (sec) {
+      if (!sec.modules) return;
+      var has = sec.modules.some(function (m) { return m.id === 'sectorreport'; });
+      if (has) return;
+      sec.modules.push({
+        id: 'sectorreport',
+        name: { en: 'Sector report', ar: 'تقرير القطاع' },
+        icon: 'chart',
+        custom: 'sectorreport',
+        fields: [{ id: 'title', label: { en: 'Title', ar: 'العنوان' }, type: 'text' }],
+        columns: ['title']
+      });
+    });
+  }
+  try { registerReports(); } catch (e) { /* keep the page alive */ }
+
   function pass() {
     if (busy) return;
     busy = true;

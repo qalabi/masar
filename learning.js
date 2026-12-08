@@ -507,7 +507,7 @@
    index.html, so it pulls in the health and government panels without another
    edit to the page. Order is kept, and each file is loaded once. */
 (function () {
-  var files = ['notice.js', 'health.js', 'government.js'];
+  var files = ['notice.js', 'why.js', 'health.js', 'government.js'];
   files.forEach(function (f) {
     if (document.querySelector('script[src^="' + f + '"]') ||
         document.querySelector('script[data-masar-extra="' + f + '"]')) return;

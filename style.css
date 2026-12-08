@@ -596,3 +596,6 @@ html[data-lang="ar"] .stat-card .k{letter-spacing:0;text-transform:none;font-siz
 
 /* the hidden attribute must win over component display rules */
 [hidden]{display:none !important}
+
+/* keep letter grades and numbers from flipping inside Arabic text */
+.data-table td,.data-table th,.kv dd,.stat .v,.big-number{unicode-bidi:plaintext}

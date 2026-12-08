@@ -1,0 +1,114 @@
+/* Masar — "Why Masar" page.
+   A plain comparison against general global systems, with no vendor names, built
+   only from what this prototype can already show on screen. */
+(function () {
+  'use strict';
+  var M = window.Masar;
+  if (!M) return;
+  var h = M.h;
+  function L() { return M.lang === 'ar' ? 'ar' : 'en'; }
+  function tx(en, ar) { return L() === 'ar' ? ar : en; }
+
+  var POINTS = [
+    {
+      t: { en: 'Arabic first', ar: 'عربي أول' },
+      them: { en: 'English-first screens, with Arabic added later as a translation.', ar: 'شاشات إنجليزي أول، والعربي يُضاف لاحقًا كترجمة.' },
+      us: { en: 'Every screen is built in Arabic and English from the start, right to left, with numbers and letter grades kept in place.', ar: 'كل شاشة مبنية بالعربي والإنجليزي من الأول، واتجاه من اليمين، والأرقام والدرجات في مكانها الصح.' }
+    },
+    {
+      t: { en: 'Try it without signing up', ar: 'تجرّبه من غير تسجيل' },
+      them: { en: 'A demo means booking a call with a sales team first.', ar: 'العرض التجريبي يعني حجز مكالمة مع فريق بيع الأول.' },
+      us: { en: 'The workspace opens in the browser and works immediately, with sample records already inside.', ar: 'مساحة العمل تفتح في المتصفح وتشتغل فورًا، وفيها بيانات نموذجية جاهزة.' }
+    },
+    {
+      t: { en: 'A published price', ar: 'سعر مكتوب' },
+      them: { en: 'Pricing is not on the site; you have to ask.', ar: 'السعر مش على الموقع؛ لازم تسأل.' },
+      us: { en: 'The price is written on the site, with no call required to see it.', ar: 'السعر مكتوب على الموقع، من غير أي مكالمة عشان تعرفه.' }
+    },
+    {
+      t: { en: 'Export and print everywhere', ar: 'تصدير وطباعة في كل شاشة' },
+      them: { en: 'Reports are a separate module that has to be configured.', ar: 'التقارير وحدة منفصلة محتاجة إعداد.' },
+      us: { en: 'Excel, CSV and print sit on every list, report and record, in the same place every time.', ar: 'Excel وCSV والطباعة موجودين في كل قائمة وتقرير وسجل، وفي نفس المكان كل مرة.' }
+    },
+    {
+      t: { en: 'A ready sector record', ar: 'سجل قطاع جاهز' },
+      them: { en: 'General apps that are shaped to your sector through a long setup.', ar: 'تطبيقات عامة تتظبط على قطاعك بإعداد طويل.' },
+      us: { en: 'Student, patient, citizen request and stock item records are already there, with their own fields and reports.', ar: 'سجل الطالب والمريض وطلب المواطن وصنف المخزون موجودين جاهزين، بحقولهم وتقاريرهم.' }
+    },
+    {
+      t: { en: 'One system, four sectors', ar: 'نظام واحد، أربعة قطاعات' },
+      them: { en: 'Separate systems per sector, each with its own login.', ar: 'أنظمة منفصلة لكل قطاع، ولكل واحد دخول لوحده.' },
+      us: { en: 'One switch, one login, one set of users and permissions across education, health, government and business.', ar: 'مفتاح واحد ودخول واحد ونفس المستخدمين والصلاحيات في التعليم والصحة والحكومة والأعمال.' }
+    }
+  ];
+
+  function paint(root) {
+    M.clear(root);
+    root.appendChild(h('div', { class: 'page-title' },
+      h('div', null,
+        h('h1', { text: tx('Why Masar', 'لماذا مسار') }),
+        h('p', { text: tx('A comparison with general global systems, without names.', 'مقارنة مع أنظمة عالمية عامة، من غير أسماء.') })
+      )
+    ));
+    root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
+      h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
+        'Each line below is something you can check on the screens of this workspace right now. Nothing here is a claim about a named vendor.',
+        'كل سطر تحت تقدر تشوفه بنفسك في شاشات مساحة العمل دي دلوقتي. مفيش هنا كلام عن شركة بالاسم.') })
+    )));
+
+    POINTS.forEach(function (p) {
+      var card = h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
+        h('h2', { style: 'margin:0 0 10px;font-size:1.05rem;unicode-bidi:plaintext', text: p.t[L()] }),
+        h('p', { class: 'small', style: 'margin:0 0 6px;color:#8a5a2b;unicode-bidi:plaintext', text: tx('Global systems: ', 'الأنظمة العالمية: ') + p.them[L()] }),
+        h('p', { class: 'small', style: 'margin:0;color:#2f6f5e;unicode-bidi:plaintext', text: tx('Masar: ', 'مسار: ') + p.us[L()] })
+      ));
+      root.appendChild(card);
+    });
+  }
+
+  /* ---------------- registration ---------------- */
+  try {
+    var S = window.Schema;
+    (S.sectors || []).forEach(function (s) {
+      if (s.modules.some(function (m) { return m.id === 'why'; })) return;
+      s.modules.push({
+        id: 'why',
+        name: { en: 'Why Masar', ar: 'لماذا مسار' },
+        icon: 'info',
+        custom: 'why',
+        fields: [{ id: 'title', label: { en: 'Title', ar: 'العنوان' }, type: 'text' }],
+        columns: ['title']
+      });
+    });
+  } catch (e) { /* schema not ready */ }
+
+  function onWhyRoute() {
+    return /^#\/(education|health|government|business)\/why\/?$/.test(location.hash || '');
+  }
+  var view = document.getElementById('view');
+  if (!view) return;
+  var painting = false;
+  function swap() {
+    if (painting || !onWhyRoute()) return;
+    var v = document.getElementById('view');
+    if (!v || v.getAttribute('data-why') === '1') return;
+    if (!M.currentUser()) return;
+    painting = true;
+    v.setAttribute('data-why', '1');
+    try { paint(v); } catch (e) { /* keep the page alive */ }
+    painting = false;
+  }
+  new MutationObserver(swap).observe(view, { childList: true });
+  window.addEventListener('hashchange', function () {
+    var v = document.getElementById('view');
+    if (v) v.removeAttribute('data-why');
+    setTimeout(swap, 0);
+  });
+  document.addEventListener('masar:lang', function () {
+    var v = document.getElementById('view');
+    if (!v || !onWhyRoute()) return;
+    v.removeAttribute('data-why');
+    setTimeout(swap, 0);
+  });
+  setTimeout(swap, 0);
+})();

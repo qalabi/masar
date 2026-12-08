@@ -513,10 +513,25 @@
   }
   try { registerReports(); } catch (e) { /* keep the page alive */ }
 
+  /* If the bookmarked desk's route was dropped before its field module
+     registered, put the person back on the desk once the module exists. */
+  function restoreDesk() {
+    var b = window.__bootHash;
+    if (!b) return;
+    var p = b.replace(/^#/, '').split('/').filter(Boolean);
+    if (p.length !== 2) { window.__bootHash = null; return; }
+    var nav = document.getElementById('side-nav');
+    if (!nav) return;
+    if (!nav.querySelector('a[href$="/' + p[1] + '"]')) return;
+    if (location.hash !== '#/' && location.hash !== '') return;
+    window.__bootHash = null;
+    location.hash = b;
+  }
+
   function pass() {
     if (busy) return;
     busy = true;
-    try { alignField(); fixTiles(); tidyNav(); interceptReports(); paintReport(); } catch (e) { /* keep the page alive */ }
+    try { restoreDesk(); alignField(); fixTiles(); tidyNav(); interceptReports(); paintReport(); } catch (e) { /* keep the page alive */ }
     busy = false;
   }
   new MutationObserver(pass).observe(document.body, { childList: true, subtree: true });

@@ -50,7 +50,7 @@
 
   function paint(root) {
     M.clear(root);
-    root.appendChild(h('div', { class: 'page-title' },
+    root.appendChild(h('div', { class: 'page-title', 'data-why-page': '1' },
       h('div', null,
         h('h1', { text: tx('Why Masar', 'لماذا مسار') }),
         h('p', { text: tx('A comparison with general global systems, without names.', 'مقارنة مع أنظمة عالمية عامة، من غير أسماء.') })
@@ -98,23 +98,20 @@
   function swap() {
     if (painting || !onWhyRoute()) return;
     var v = document.getElementById('view');
-    if (!v || v.getAttribute('data-why') === '1') return;
+    if (!v || v.querySelector('[data-why-page]')) return;
     if (!M.currentUser()) return;
     painting = true;
-    v.setAttribute('data-why', '1');
     try { paint(v); } catch (e) { /* keep the page alive */ }
     painting = false;
   }
   new MutationObserver(swap).observe(view, { childList: true });
   window.addEventListener('hashchange', function () {
-    var v = document.getElementById('view');
-    if (v) v.removeAttribute('data-why');
     setTimeout(swap, 0);
   });
   document.addEventListener('masar:lang', function () {
+    if (!onWhyRoute()) return;
     var v = document.getElementById('view');
-    if (!v || !onWhyRoute()) return;
-    v.removeAttribute('data-why');
+    if (v) v.removeAttribute('data-why-page');
     setTimeout(swap, 0);
   });
   setTimeout(swap, 0);

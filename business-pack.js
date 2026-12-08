@@ -341,6 +341,14 @@
       table([tx('Date', 'التاريخ'), tx('Product', 'المنتج'), tx('Planned', 'المخطط'), tx('Produced', 'المنتج'), tx('Gap', 'الفرق'), tx('Yield', 'المردود')],
         rows, tx('No runs recorded yet.', 'مفيش دورات مسجلة بعد.'))));
 
+    var totP = runs.reduce(function (a, r) { return a + num(r.planned); }, 0);
+    var totO = runs.reduce(function (a, r) { return a + num(r.produced); }, 0);
+    root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
+      'All ' + runs.length + ' runs together: ' + totP + ' planned, ' + totO + ' produced, ' +
+        (totP ? Math.round((totO / totP) * 100) : 0) + '% yield. The percentage on each row above is that run only.',
+      'كل الدورات (' + runs.length + ') مع بعض: مخطط ' + totP + '، منتج ' + totO + '، المردود ' +
+        (totP ? Math.round((totO / totP) * 100) : 0) + '%. النسبة في كل سطر فوق بتاعة الدورة دي لوحدها.') }));
+
     var byProduct = {};
     runs.forEach(function (r) {
       var k = r.product || '—';

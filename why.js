@@ -1,4 +1,4 @@
-/* Masar — "Why Masar" page.
+/* Madar — "Why Madar" page.
    A plain comparison against general global systems, with no vendor names, built
    only from what this prototype can already show on screen. */
 (function () {
@@ -52,7 +52,7 @@
     M.clear(root);
     root.appendChild(h('div', { class: 'page-title', 'data-why-page': '1' },
       h('div', null,
-        h('h1', { text: tx('Why Masar', 'لماذا مسار') }),
+        h('h1', { text: tx('Why Madar', 'لماذا مدار') }),
         h('p', { text: tx('A comparison with general global systems, without names.', 'مقارنة مع أنظمة عالمية عامة، من غير أسماء.') })
       )
     ));
@@ -66,7 +66,7 @@
       var card = h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
         h('h2', { style: 'margin:0 0 10px;font-size:1.05rem;unicode-bidi:plaintext', text: p.t[L()] }),
         h('p', { class: 'small', style: 'margin:0 0 6px;color:#8a5a2b;unicode-bidi:plaintext', text: tx('Global systems: ', 'الأنظمة العالمية: ') + p.them[L()] }),
-        h('p', { class: 'small', style: 'margin:0;color:#2f6f5e;unicode-bidi:plaintext', text: tx('Masar: ', 'مسار: ') + p.us[L()] }),
+        h('p', { class: 'small', style: 'margin:0;color:#2f6f5e;unicode-bidi:plaintext', text: tx('Madar: ', 'مدار: ') + p.us[L()] }),
         p.planned ? h('p', { class: 'small', style: 'margin:8px 0 0;padding:7px 10px;border-radius:9px;background:#fdf6e3;color:#8a5a2b;unicode-bidi:plaintext', text: p.planned[L()] }) : null
       ));
       root.appendChild(card);

@@ -104,7 +104,10 @@
     try { paint(v); } catch (e) { /* keep the page alive */ }
     painting = false;
   }
-  new MutationObserver(swap).observe(view, { childList: true });
+  /* The app may replace the #view node itself on a full render, which would
+     leave an observer on a detached node. Watch the body and re-query #view
+     inside swap() instead. */
+  new MutationObserver(swap).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('hashchange', function () {
     setTimeout(swap, 0);
   });
@@ -114,5 +117,9 @@
     if (v) v.removeAttribute('data-why-page');
     setTimeout(swap, 0);
   });
+  /* A visitor can land straight on the page, before the app has rendered the
+     route, so kick it a few times as well. */
   setTimeout(swap, 0);
+  setTimeout(swap, 400);
+  setTimeout(swap, 1200);
 })();

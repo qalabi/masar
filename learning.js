@@ -512,7 +512,7 @@
     if (document.querySelector('script[src^="' + f + '"]') ||
         document.querySelector('script[data-masar-extra="' + f + '"]')) return;
     var el = document.createElement('script');
-    el.src = f + '?v=9';
+    el.src = f + '?v=10';
     el.async = false;
     el.setAttribute('data-masar-extra', f);
     (document.body || document.documentElement).appendChild(el);

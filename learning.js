@@ -338,7 +338,7 @@
     }
     root.appendChild(h('div', null,
       h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Back to course', 'رجوع إلى الدورة'), onclick: function () {
-        state.mode = 'course'; state.set = null; state.res = null; paint(root);
+        state.mode = 'course'; state.set = null; state.res = null; state.answers = null; paint(root);
       } })));
     root.appendChild(title(l.title[L()] || l.title.en, tx('Practice set: ' + SET_SIZE + ' questions, pass mark ' + Math.round(PASS * 100) + '%', 'مجموعة تدريب: ' + SET_SIZE + ' أسئلة، درجة النجاح ' + Math.round(PASS * 100) + '%')));
 
@@ -347,20 +347,30 @@
     var body = h('div', { class: 'panel-body' });
     panel.appendChild(body);
     state.set.forEach(function (q, i) {
-      var inp = h('input', { type: 'text', inputmode: 'decimal', 'aria-label': tx('Answer ' + (i + 1), 'إجابة ' + (i + 1)), style: 'max-width:160px;unicode-bidi:plaintext' });
-      inputs.push(inp);
-      body.appendChild(h('div', { style: 'padding:10px 0;border-bottom:1px solid #eee' },
-        h('div', { style: 'margin-bottom:6px;unicode-bidi:plaintext' }, (i + 1) + '. ' + q.q),
-        inp));
+      var row = h('div', { style: 'padding:10px 0;border-bottom:1px solid #eee' },
+        h('div', { style: 'margin-bottom:6px;unicode-bidi:plaintext' }, (i + 1) + '. ' + q.q));
+      if (state.res) {
+        var given = (state.answers || [])[i];
+        var okk = state.res.marks[i];
+        row.appendChild(h('div', { class: 'small', style: 'unicode-bidi:plaintext;color:' + (okk ? '#2f6f5e' : '#a13d2b') },
+          tx('Your answer: ', 'إجابتك: ') + (given === '' || given === undefined ? '—' : given) + (okk ? '  ' + tx('(correct)', '(صحيحة)') : '  ' + tx('(correct answer: ' + q.a + ')', '(الإجابة الصحيحة: ' + q.a + ')'))));
+      } else {
+        var inp = h('input', { type: 'text', inputmode: 'decimal', 'aria-label': tx('Answer ' + (i + 1), 'إجابة ' + (i + 1)), style: 'max-width:160px;unicode-bidi:plaintext' });
+        inputs.push(inp);
+        row.appendChild(inp);
+      }
+      body.appendChild(row);
     });
-    root.appendChild(panel);
-
     if (state.res) {
       var r = state.res;
       root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
         h('h2', { style: 'margin:0 0 6px;unicode-bidi:plaintext', text: tx(r.score + ' / ' + SET_SIZE + ' correct (' + Math.round(r.pct * 100) + '%)', r.score + ' / ' + SET_SIZE + ' صحيحة (' + Math.round(r.pct * 100) + '%)') }),
         h('p', { class: 'small', style: 'margin:0', text: r.pass ? tx('Passed. This lesson is now mastered.', 'ناجح. أصبح هذا الدرس متقنًا.') : tx('Below the pass mark. Read the source again and retry.', 'أقل من درجة النجاح. اقرأ المصدر مرة أخرى وأعد المحاولة.') })
       )));
+    }
+    root.appendChild(panel);
+
+    if (state.res) {
       state.set.forEach(function (q, i) {
         var ok = r.marks[i];
         root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
@@ -373,11 +383,11 @@
       });
       root.appendChild(h('div', null,
         h('button', { class: 'btn btn-ghost', type: 'button', text: tx('New practice set', 'مجموعة جديدة'), onclick: function () {
-          state.set = null; state.res = null; paint(root);
+          state.set = null; state.res = null; state.answers = null; paint(root);
         } }),
         ' ',
         h('button', { class: 'btn btn-primary', type: 'button', text: tx('Back to course', 'رجوع إلى الدورة'), onclick: function () {
-          state.mode = 'course'; state.set = null; state.res = null; paint(root);
+          state.mode = 'course'; state.set = null; state.res = null; state.answers = null; paint(root);
         } })));
       return;
     }
@@ -385,6 +395,7 @@
     root.appendChild(h('div', { style: 'margin-top:12px' },
       h('button', { class: 'btn btn-primary', type: 'button', text: tx('Check answers', 'تحقّق من الإجابات'), onclick: function () {
         var marks = [], score = 0;
+        state.answers = inputs.map(function (x) { return x.value.trim(); });
         state.set.forEach(function (q, i) {
           var ok = correct(q, inputs[i].value);
           marks.push(ok);

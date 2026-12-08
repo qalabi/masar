@@ -501,3 +501,19 @@
   });
   setTimeout(swap, 0);
 })();
+
+
+/* Load the extra section modules from here: this file is already referenced by
+   index.html, so it pulls in the health and government panels without another
+   edit to the page. Order is kept, and each file is loaded once. */
+(function () {
+  var files = ['health.js', 'government.js'];
+  files.forEach(function (f) {
+    if (document.querySelector('script[data-masar-extra="' + f + '"]')) return;
+    var el = document.createElement('script');
+    el.src = f + '?v=1';
+    el.async = false;
+    el.setAttribute('data-masar-extra', f);
+    (document.body || document.documentElement).appendChild(el);
+  });
+})();

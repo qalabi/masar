@@ -80,7 +80,7 @@
       if (s.modules.some(function (m) { return m.id === 'why'; })) return;
       s.modules.push({
         id: 'why',
-        name: { en: 'Why Masar', ar: 'لماذا مسار' },
+        name: { en: 'Why Madar', ar: 'لماذا مدار' },
         icon: 'info',
         custom: 'why',
         fields: [{ id: 'title', label: { en: 'Title', ar: 'العنوان' }, type: 'text' }],
@@ -88,6 +88,17 @@
       });
     });
   } catch (e) { /* schema not ready */ }
+
+  /* The sidebar is drawn once at startup; if this file registers after that,
+     the new entry is missing until something re-renders. Nudge it. */
+  function ensureNav() {
+    try {
+      var nav = document.getElementById('side-nav');
+      if (nav && !nav.querySelector('a[href$="/why"]') && M.render) M.render();
+    } catch (e) { /* keep going */ }
+  }
+  setTimeout(ensureNav, 500);
+  setTimeout(ensureNav, 1400);
 
   function onWhyRoute() {
     return /^#\/(education|health|government|business)\/why\/?$/.test(location.hash || '');

@@ -511,7 +511,7 @@
   files.forEach(function (f) {
     if (document.querySelector('script[data-masar-extra="' + f + '"]')) return;
     var el = document.createElement('script');
-    el.src = f + '?v=1';
+    el.src = f + '?v=2';
     el.async = false;
     el.setAttribute('data-masar-extra', f);
     (document.body || document.documentElement).appendChild(el);

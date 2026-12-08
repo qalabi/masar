@@ -1149,6 +1149,8 @@
   /* ---------- generic list view ---------- */
 
   function listView(container, sector, module) {
+    if (module.custom === 'grades') { window.Custom.grades(container, sector, module); return; }
+    if (module.custom === 'attendance') { window.Custom.attendance(container, sector, module); return; }
     var user = M.currentUser();
     var rows = recs(sector.id, module.id);
     var state = { q: '', limit: 100 };
@@ -1172,8 +1174,8 @@
     actions.appendChild(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: t('exportPdf'), onclick: function () { M.printSection(module.name[lang()] || module.name.en); } }));
     container.appendChild(head);
 
-    if (module.custom === 'grades') { window.Custom.grades(container, sector, module); return; }
-    if (module.custom === 'attendance') { window.Custom.attendance(container, sector, module); return; }
+    if (module.custom === 'grades') { M.clear(container); window.Custom.grades(container, sector, module); return; }
+    if (module.custom === 'attendance') { M.clear(container); window.Custom.attendance(container, sector, module); return; }
 
     var cols = module.columns || module.fields.slice(0, 5).map(function (f) { return f.id; });
 

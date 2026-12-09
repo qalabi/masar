@@ -99,7 +99,17 @@
       var e = String(r.entry || '');
       if (entries.indexOf(e) < 0) entries.push(e);
     });
-    if (!entries.length) return null;
+    if (!entries.length) {
+      /* An empty ledger must still show that the balance check exists, otherwise a client
+         opening the screen for the first time sees no trace of it. */
+      return h('div', { class: 'panel', 'data-bal-panel': '1' },
+        h('div', { class: 'panel-head' }, h('h2', { text: tx('Entry balance', 'توازن القيود') }),
+          h('span', { class: 'badge', text: tx('No entries yet', 'لا توجد قيود بعد') })),
+        h('div', { class: 'panel-body tight' },
+          h('p', { class: 'small muted', text: tx('Every entry shows its debit and credit totals here, and an entry cannot be posted until the two sides match.',
+            'كل قيد هيظهر هنا بإجمالي المدين والدائن، والقيد ما ينفعش يترحّل غير لما الطرفين يتساووا.') }))
+      );
+    }
     var table = h('table', { class: 'data-table' },
       h('thead', null, h('tr', null,
         h('th', { text: tx('Entry', 'رقم القيد') }),

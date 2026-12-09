@@ -189,7 +189,7 @@
       columns: ['name', 'tag', 'location', 'cost', 'status']
     },
     {
-      id: 'leave', name: { en: 'Staff leave', ar: 'إجازات الموظفين' }, icon: 'calendar',
+      id: 'leave', name: { en: 'Leave requests', ar: 'طلبات الإجازة' }, icon: 'calendar',
       fields: [
         F('name', 'Employee', 'الموظف', 'text', { req: 1 }),
         F('kind', 'Type', 'النوع', 'select', { options: opt([['annual', 'Annual', 'سنوية'], ['sick', 'Sick', 'مرضية'], ['unpaid', 'Unpaid', 'بدون راتب']]) }),

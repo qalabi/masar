@@ -1,0 +1,14 @@
+/* Masar — phone widths.
+   Module tables carry up to nine columns; on a phone the money columns were scrolling
+   off-screen. Tighten the cells so they fit, and keep the panel itself scrollable as a
+   last resort rather than widening the page. */
+@media (max-width: 640px) {
+  .data-table th,
+  .data-table td { padding: 5px 5px; font-size: .7rem; }
+  .data-table th { font-size: .68rem; padding: 5px 5px; }
+  .panel-body.tight { padding: 6px 4px; }
+  .data-table td .btn-sm,
+  .data-table td button { padding: 2px 5px; font-size: .66rem; }
+  .page-title h1 { font-size: 1.15rem; }
+  .stat-row { gap: 6px; }
+}

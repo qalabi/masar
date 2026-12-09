@@ -1597,33 +1597,37 @@
 
   function seed() {
     var S = window.Schema;
+    /* بيانات النموذج بتطلع بلغة الواجهة: القيم البنيوية (صف/مادة/تخصص/حالة/نوع)
+       بتتبع اللغة، والأسماء الشخصية بتتكتب زي ما هي أو بتتنقل صوتيًا للعربي. */
+    var AR = (window.Masar && window.Masar.lang === 'ar');
+    function L(en, ar) { return AR ? ar : en; }
     if (E.recs('education', 'students').length || E.recs('business', 'products').length) return;
 
     var c1 = id('cl'), c2 = id('cl'), c3 = id('cl');
     E.setRecs('education', 'classes', [
-      { id: c1, name: 'Grade 7 — A', level: 'Grade 7', teacher: 'M. Haddad', room: 'B12', year: '2026' },
-      { id: c2, name: 'Grade 8 — B', level: 'Grade 8', teacher: 'S. Nakamura', room: 'C04', year: '2026' },
-      { id: c3, name: 'Grade 9 — A', level: 'Grade 9', teacher: 'A. Costa', room: 'A21', year: '2026' }
+      { id: c1, name: L('Grade 7 — A','الصف السابع — أ'), level: L('Grade 7','الصف السابع'), teacher: L('M. Haddad','م. حداد'), room: 'B12', year: '2026' },
+      { id: c2, name: L('Grade 8 — B','الصف الثامن — ب'), level: L('Grade 8','الصف الثامن'), teacher: L('S. Nakamura','س. ناكامورا'), room: 'C04', year: '2026' },
+      { id: c3, name: L('Grade 9 — A','الصف التاسع — أ'), level: L('Grade 9','الصف التاسع'), teacher: L('A. Costa','أ. كوستا'), room: 'A21', year: '2026' }
     ]);
 
-    var names = ['Layla Haddad', 'Omar Farouk', 'Sara Nakamura', 'Yusuf Demir', 'Mariam Costa',
-      'Idris Khan', 'Noor Rahimi', 'Tariq Osei', 'Amina Sow', 'Hasan Yilmaz', 'Elena Petrova', 'Bilal Nasser'];
+    var names = [L('Layla Haddad','ليلى حداد'), L('Omar Farouk','عمر فاروق'), L('Sara Nakamura','سارة ناكامورا'), L('Yusuf Demir','يوسف دمير'), L('Mariam Costa','مريم كوستا'),
+      L('Idris Khan','إدريس خان'), L('Noor Rahimi','نور رحيمي'), L('Tariq Osei','طارق أوسي'), L('Amina Sow','أمينة سو'), L('Hasan Yilmaz','حسن يلماز'), L('Elena Petrova','إيلينا بتروفا'), L('Bilal Nasser','بلال ناصر')];
     var students = names.map(function (nm, i) {
       return {
         id: id('st'), name: nm, classId: [c1, c1, c1, c2, c2, c2, c3, c3, c3, c1, c2, c3][i],
-        guardian: i % 3 === 0 ? 'Parent of ' + nm.split(' ')[0] : '', phone: '',
+        guardian: i % 3 === 0 ? L('Parent of ','ولي أمر ') + nm.split(' ')[0] : '', phone: '',
         status: 'active', createdAt: new Date().toISOString()
       };
     });
     E.setRecs('education', 'students', students);
 
-    var subjects = ['Mathematics', 'Science', 'English', 'History'];
+    var subjects = [L('Mathematics','الرياضيات'), L('Science','العلوم'), L('English','الإنجليزية'), L('History','التاريخ')];
     var grades = [];
     students.forEach(function (st, i) {
       subjects.forEach(function (sub, j) {
         grades.push({
           id: id('gr'), studentId: st.id, classId: st.classId, subject: sub,
-          assessment: 'Term test', score: 55 + ((i * 7 + j * 13) % 45), outOf: 100,
+          assessment: L('Term test','اختبار الفصل'), score: 55 + ((i * 7 + j * 13) % 45), outOf: 100,
           date: today(-14 + j), createdAt: new Date().toISOString()
         });
       });
@@ -1640,93 +1644,93 @@
     E.setRecs('education', 'attendance', att);
 
     E.setRecs('education', 'exams', [
-      { id: id('ex'), subject: 'Mathematics', classId: c1, date: today(3), time: '09:00', duration: 90, room: 'Hall 1', invigilator: 'M. Haddad' },
-      { id: id('ex'), subject: 'Science', classId: c2, date: today(4), time: '11:00', duration: 75, room: 'Lab 2', invigilator: 'S. Nakamura' },
-      { id: id('ex'), subject: 'English', classId: c3, date: today(5), time: '09:30', duration: 120, room: 'Hall 2', invigilator: 'A. Costa' }
+      { id: id('ex'), subject: L('Mathematics','الرياضيات'), classId: c1, date: today(3), time: '09:00', duration: 90, room: L('Hall 1','قاعة 1'), invigilator: L('M. Haddad','م. حداد') },
+      { id: id('ex'), subject: L('Science','العلوم'), classId: c2, date: today(4), time: '11:00', duration: 75, room: L('Lab 2','معمل 2'), invigilator: L('S. Nakamura','س. ناكامورا') },
+      { id: id('ex'), subject: L('English','الإنجليزية'), classId: c3, date: today(5), time: '09:30', duration: 120, room: L('Hall 2','قاعة 2'), invigilator: L('A. Costa','أ. كوستا') }
     ]);
 
     E.setRecs('education', 'fees', students.slice(0, 8).map(function (st, i) {
       return {
-        id: id('fe'), studentId: st.id, term: 'Term 1', amount: 1200, paid: i % 3 === 0 ? 1200 : i % 3 === 1 ? 600 : 0,
+        id: id('fe'), studentId: st.id, term: L('Term 1','الفصل الأول'), amount: 1200, paid: i % 3 === 0 ? 1200 : i % 3 === 1 ? 600 : 0,
         dueDate: today(10), method: i % 3 === 0 ? 'bank' : 'cash', createdAt: new Date().toISOString()
       };
     }));
 
     E.setRecs('education', 'parents', [
-      { id: id('pa'), name: 'Rania Haddad', phone: '', email: '', children: 'Layla Haddad', access: 'active' },
-      { id: id('pa'), name: 'Karim Farouk', phone: '', email: '', children: 'Omar Farouk', access: 'none' }
+      { id: id('pa'), name: L('Rania Haddad','رانيا حداد'), phone: '', email: '', children: L('Layla Haddad','ليلى حداد'), access: 'active' },
+      { id: id('pa'), name: L('Karim Farouk','كريم فاروق'), phone: '', email: '', children: L('Omar Farouk','عمر فاروق'), access: 'none' }
     ]);
 
     /* health */
     var d1 = id('dr'), d2 = id('dr');
     E.setRecs('health', 'doctors', [
-      { id: d1, name: 'Dr. Ines Barros', specialty: 'General medicine', schedule: 'Mon, Wed, Fri', room: '1A' },
-      { id: d2, name: 'Dr. Adel Mansour', specialty: 'Paediatrics', schedule: 'Tue, Thu', room: '2B' }
+      { id: d1, name: L('Dr. Ines Barros','د. إيناس باروس'), specialty: L('General medicine','طب عام'), schedule: L('Mon, Wed, Fri','الاثنين، الأربعاء، الجمعة'), room: '1A' },
+      { id: d2, name: L('Dr. Adel Mansour','د. عادل منصور'), specialty: L('Paediatrics','طب أطفال'), schedule: L('Tue, Thu','الثلاثاء، الخميس'), room: '2B' }
     ]);
     var p1 = id('pt'), p2 = id('pt'), p3 = id('pt');
     E.setRecs('health', 'patients', [
-      { id: p1, name: 'Huda Salem', dob: '1991-04-12', gender: 'f', phone: '', blood: 'O+', address: '' },
-      { id: p2, name: 'Kenji Mori', dob: '1985-11-02', gender: 'm', phone: '', blood: 'A−', address: '' },
-      { id: p3, name: 'Fatima Zahra', dob: '2016-06-20', gender: 'f', phone: '', blood: 'B+', address: '' }
+      { id: p1, name: L('Huda Salem','هدى سالم'), dob: '1991-04-12', gender: 'f', phone: '', blood: 'O+', address: '' },
+      { id: p2, name: L('Kenji Mori','كينجي موري'), dob: '1985-11-02', gender: 'm', phone: '', blood: 'A−', address: '' },
+      { id: p3, name: L('Fatima Zahra','فاطمة الزهراء'), dob: '2016-06-20', gender: 'f', phone: '', blood: 'B+', address: '' }
     ]);
     E.setRecs('health', 'appointments', [
-      { id: id('ap'), date: today(0), time: '09:30', patientId: p1, doctorId: d1, reason: 'Follow-up', status: 'checked' },
-      { id: id('ap'), date: today(0), time: '11:00', patientId: p3, doctorId: d2, reason: 'Vaccination review', status: 'booked' },
-      { id: id('ap'), date: today(1), time: '10:15', patientId: p2, doctorId: d1, reason: 'Blood pressure', status: 'booked' }
+      { id: id('ap'), date: today(0), time: '09:30', patientId: p1, doctorId: d1, reason: L('Follow-up','متابعة'), status: 'checked' },
+      { id: id('ap'), date: today(0), time: '11:00', patientId: p3, doctorId: d2, reason: L('Vaccination review','مراجعة تطعيم'), status: 'booked' },
+      { id: id('ap'), date: today(1), time: '10:15', patientId: p2, doctorId: d1, reason: L('Blood pressure','قياس ضغط'), status: 'booked' }
     ]);
     E.setRecs('health', 'visits', [
-      { id: id('vi'), patientId: p1, date: today(-7), doctorId: d1, complaint: 'Headache for three days', diagnosis: 'Tension headache', treatment: 'Rest, hydration, review in a week' }
+      { id: id('vi'), patientId: p1, date: today(-7), doctorId: d1, complaint: L('Headache for three days','صداع من تلات أيام'), diagnosis: L('Tension headache','صداع توتري'), treatment: L('Rest, hydration, review in a week','راحة وشرب سوائل ومراجعة بعد أسبوع') }
     ]);
     E.setRecs('health', 'prescriptions', [
-      { id: id('pr'), patientId: p1, date: today(-7), medicine: 'Paracetamol 500 mg', dose: '1 tablet, up to 3 a day', duration: '5 days', doctorId: d1 }
+      { id: id('pr'), patientId: p1, date: today(-7), medicine: L('Paracetamol 500 mg','باراسيتامول 500 مجم'), dose: L('1 tablet, up to 3 a day','قرص واحد، حتى 3 مرات يوميًا'), duration: L('5 days','5 أيام'), doctorId: d1 }
     ]);
     E.setRecs('health', 'invoices', [
-      { id: id('hi'), patientId: p1, date: today(-7), description: 'Consultation', amount: 80, insurance: 50, paid: 30, status: 'paid' },
-      { id: id('hi'), patientId: p3, date: today(0), description: 'Vaccination review', amount: 60, insurance: 0, paid: 0, status: 'unpaid' }
+      { id: id('hi'), patientId: p1, date: today(-7), description: L('Consultation','كشف'), amount: 80, insurance: 50, paid: 30, status: 'paid' },
+      { id: id('hi'), patientId: p3, date: today(0), description: L('Vaccination review','مراجعة تطعيم'), amount: 60, insurance: 0, paid: 0, status: 'unpaid' }
     ]);
 
     /* government */
     E.setRecs('government', 'requests', [
-      { id: id('rq'), code: 'REQ-1042', citizen: 'Samir Ayoub', type: 'Residence certificate', date: today(-2), assignee: 'Office 3', status: 'review' },
-      { id: id('rq'), code: 'REQ-1043', citizen: 'Nadia Kamal', type: 'Business permit', date: today(-1), assignee: 'Office 1', status: 'new' },
-      { id: id('rq'), code: 'REQ-1039', citizen: 'Peter Novak', type: 'Building permit', date: today(-9), assignee: 'Office 2', status: 'done' }
+      { id: id('rq'), code: 'REQ-1042', citizen: L('Samir Ayoub','سمير أيوب'), type: L('Residence certificate','شهادة إقامة'), date: today(-2), assignee: L('Office 3','مكتب 3'), status: 'review' },
+      { id: id('rq'), code: 'REQ-1043', citizen: L('Nadia Kamal','نادية كمال'), type: L('Business permit','ترخيص نشاط'), date: today(-1), assignee: L('Office 1','مكتب 1'), status: 'new' },
+      { id: id('rq'), code: 'REQ-1039', citizen: L('Peter Novak','بيتر نوفاك'), type: L('Building permit','ترخيص بناء'), date: today(-9), assignee: L('Office 2','مكتب 2'), status: 'done' }
     ]);
     E.setRecs('government', 'licences', [
-      { id: id('lc'), holder: 'Cedar Trading', type: 'Commercial', number: 'LIC-2201', issued: today(-400), expires: today(320), status: 'active' },
-      { id: id('lc'), holder: 'Blue Harbour Cafe', type: 'Food service', number: 'LIC-2202', issued: today(-740), expires: today(-20), status: 'active' }
+      { id: id('lc'), holder: L('Cedar Trading','سيدار للتجارة'), type: L('Commercial','تجاري'), number: 'LIC-2201', issued: today(-400), expires: today(320), status: 'active' },
+      { id: id('lc'), holder: L('Blue Harbour Cafe','مقهى المرفأ الأزرق'), type: L('Food service','خدمات غذائية'), number: 'LIC-2202', issued: today(-740), expires: today(-20), status: 'active' }
     ]);
     E.setRecs('government', 'registers', [
-      { id: id('rg'), entity: 'Cedar Trading', type: 'Companies register', number: 'REG-88121', registered: today(-400), status: 'active' }
+      { id: id('rg'), entity: L('Cedar Trading','سيدار للتجارة'), type: L('Companies register','سجل الشركات'), number: 'REG-88121', registered: today(-400), status: 'active' }
     ]);
     E.setRecs('government', 'complaints', [
-      { id: id('cm'), citizen: 'Hassan Ali', date: today(-3), subject: 'Street lighting on 4th avenue', status: 'answered', reply: 'Passed to the maintenance team, work scheduled this week.' }
+      { id: id('cm'), citizen: L('Hassan Ali','حسن علي'), date: today(-3), subject: L('Street lighting on 4th avenue','إنارة الشارع في شارع 4'), status: 'answered', reply: L('Passed to the maintenance team, work scheduled this week.','اتحوّلت لفريق الصيانة، والشغل متجدول الأسبوع ده.') }
     ]);
 
     /* business */
     var pr1 = id('pd'), pr2 = id('pd'), pr3 = id('pd');
     E.setRecs('business', 'products', [
-      { id: pr1, sku: 'SKU-001', name: 'Desk lamp', category: 'Lighting', cost: 12, price: 29, stock: 40, reorder: 10 },
-      { id: pr2, sku: 'SKU-002', name: 'Notebook A5', category: 'Stationery', cost: 1.2, price: 3.5, stock: 6, reorder: 20 },
-      { id: pr3, sku: 'SKU-003', name: 'Office chair', category: 'Furniture', cost: 48, price: 95, stock: 0, reorder: 5 }
+      { id: pr1, sku: 'SKU-001', name: L('Desk lamp','مصباح مكتب'), category: L('Lighting','إضاءة'), cost: 12, price: 29, stock: 40, reorder: 10 },
+      { id: pr2, sku: 'SKU-002', name: L('Notebook A5','دفتر A5'), category: L('Stationery','قرطاسية'), cost: 1.2, price: 3.5, stock: 6, reorder: 20 },
+      { id: pr3, sku: 'SKU-003', name: L('Office chair','كرسي مكتب'), category: L('Furniture','أثاث'), cost: 48, price: 95, stock: 0, reorder: 5 }
     ]);
     var cu1 = id('cu');
     E.setRecs('business', 'customers', [
-      { id: cu1, name: 'Northline Studio', phone: '', email: '', address: '' },
-      { id: id('cu'), name: 'Harbour School', phone: '', email: '', address: '' }
+      { id: cu1, name: L('Northline Studio','استوديو نورثلاين'), phone: '', email: '', address: '' },
+      { id: id('cu'), name: L('Harbour School','مدرسة المرفأ'), phone: '', email: '', address: '' }
     ]);
     E.setRecs('business', 'sales', [
       { id: id('sa'), date: today(-3), customerId: cu1, productId: pr1, qty: 4, unitPrice: 29, paid: 116 },
       { id: id('sa'), date: today(-1), customerId: cu1, productId: pr2, qty: 10, unitPrice: 3.5, paid: 35 }
     ]);
     E.setRecs('business', 'invoices', [
-      { id: id('bi'), number: 'INV-1001', customerId: cu1, date: today(-6), dueDate: today(8), description: 'Lighting order', amount: 116, paid: 116, status: 'paid' },
-      { id: id('bi'), number: 'INV-1002', customerId: cu1, date: today(-2), dueDate: today(12), description: 'Stationery', amount: 210, paid: 0, status: 'unpaid' }
+      { id: id('bi'), number: 'INV-1001', customerId: cu1, date: today(-6), dueDate: today(8), description: L('Lighting order','طلب إضاءة'), amount: 116, paid: 116, status: 'paid' },
+      { id: id('bi'), number: 'INV-1002', customerId: cu1, date: today(-2), dueDate: today(12), description: L('Stationery','قرطاسية'), amount: 210, paid: 0, status: 'unpaid' }
     ]);
     E.setRecs('business', 'suppliers', [
-      { id: id('su'), name: 'Delta Supplies', contact: 'R. Menon', phone: '', email: '', category: 'Stationery' }
+      { id: id('su'), name: L('Delta Supplies','دلتا للتوريدات'), contact: L('R. Menon','ر. مينون'), phone: '', email: '', category: L('Stationery','قرطاسية') }
     ]);
     E.setRecs('business', 'staff', [
-      { id: id('sf'), name: 'Ivan Petrov', role: 'Warehouse', phone: '', hired: today(-500), salary: 900, status: 'active' }
+      { id: id('sf'), name: L('Ivan Petrov','إيفان بتروف'), role: L('Warehouse','المخزن'), phone: '', hired: today(-500), salary: 900, status: 'active' }
     ]);
   }
 

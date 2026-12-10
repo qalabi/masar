@@ -1054,6 +1054,7 @@
       pill: 'M10 4a4 4 0 015.7 5.7l-6 6A4 4 0 014 10z',
       stethoscope: 'M6 4v5a4 4 0 008 0V4M10 13v3a4 4 0 008 0v-2',
       inbox: 'M4 13h4l2 3h4l2-3h4M4 13l2-8h12l2 8v6H4z',
+      mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
       badge: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',
       book: 'M4 5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z',
       alert: 'M12 4l9 16H3zM12 10v4M12 17h.01',
@@ -1086,6 +1087,10 @@
     nav.appendChild(dash);
     nav.appendChild(h('a', { href: '#/approvals', class: location.hash === '#/approvals' ? 'is-active' : '' },
       icon('inbox'), h('span', { text: lang() === 'ar' ? 'الاعتمادات' : 'Approvals' })));
+    if (user.role === 'owner') {
+      nav.appendChild(h('a', { href: '#/enquiries', class: location.hash === '#/enquiries' ? 'is-active' : '' },
+        icon('mail'), h('span', { text: lang() === 'ar' ? 'الاستفسارات' : 'Enquiries' })));
+    }
     visibleSectors(user).forEach(function (sec) {
       nav.appendChild(h('div', { class: 'side-label', text: sec.name[lang()] || sec.name.en }));
       sec.modules.forEach(function (mod) {
@@ -1098,6 +1103,10 @@
     nav.appendChild(h('div', { class: 'side-label', text: t('settings') }));
     nav.appendChild(h('a', { href: '#/settings/workspace', class: '' }, icon('cog'), h('span', { text: t('workspace') })));
     nav.appendChild(h('a', { href: '#/settings/users', class: '' }, icon('users'), h('span', { text: t('users') })));
+    nav.appendChild(h('a', { href: '#', class: '', onclick: function (e) {
+      e.preventDefault();
+      if (window.Enquiries) window.Enquiries.open();
+    } }, icon('file'), h('span', { text: lang() === 'ar' ? 'ابعت استفسار' : 'Send an enquiry' })));
   }
 
   function buildTopbar(user) {
@@ -1982,6 +1991,74 @@
         )
       )
     ));
+
+    container.appendChild(h('div', { class: 'panel' },
+      h('div', { class: 'panel-head' }, h('h2', { text: lang() === 'ar' ? 'حذف الحساب' : 'Delete account' })),
+      h('div', { class: 'panel-body' },
+        h('p', { class: 'small muted', text: lang() === 'ar'
+          ? 'بيمسح مساحة العمل من المتصفح ده، وبيمسح النسخة المتزامنة من قاعدة البيانات كمان. مش ممكن ترجع.'
+          : 'Removes the workspace from this browser and deletes the synced copy from the database. It cannot be undone.' }),
+        h('div', { class: 'row-actions' },
+          h('button', { class: 'btn btn-accent', type: 'button', text: lang() === 'ar' ? 'احذف حسابي وبياناتي' : 'Delete my account and data', onclick: deleteAccountFlow })
+        )
+      )
+    ));
+  }
+
+  function deleteAccountFlow() {
+    var word = lang() === 'ar' ? 'حذف' : 'DELETE';
+    var input = h('input', { type: 'text', placeholder: word, 'aria-label': word, autocomplete: 'off' });
+    var body = h('div', null,
+      h('p', { text: lang() === 'ar'
+        ? 'ده بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات. مفيش رجوع.'
+        : 'This removes the workspace from this browser and deletes the synced copy from the database. There is no undo.' }),
+      h('p', { class: 'small muted', text: lang() === 'ar'
+        ? 'تسجيل الدخول نفسه (البريد وكلمة السر) بيفضل لحد ما يتطلب حذفه.'
+        : 'The sign-in itself (email and password) stays until it is removed on request.' }),
+      h('div', { class: 'field' },
+        h('label', { text: lang() === 'ar' ? 'اكتب ' + word + ' للتأكيد' : 'Type ' + word + ' to confirm' }), input)
+    );
+    M.modal({
+      title: lang() === 'ar' ? 'حذف الحساب والبيانات' : 'Delete account and data',
+      body: body,
+      buttons: [
+        { label: lang() === 'ar' ? 'إلغاء' : 'Cancel' },
+        { label: lang() === 'ar' ? 'احذف' : 'Delete', kind: 'danger', onClick: function () {
+          if (String(input.value || '').trim().toUpperCase() !== word.toUpperCase()) {
+            M.toast(lang() === 'ar' ? 'اكتب الكلمة زي ما هي للتأكيد.' : 'Type the word exactly to confirm.', 'err');
+            input.focus();
+            return false;
+          }
+          runDeleteAccount();
+          return true;
+        } }
+      ]
+    });
+    setTimeout(function () { input.focus(); }, 60);
+  }
+
+  function runDeleteAccount() {
+    var SB = 'https://looepytttvyowhtenmnp.supabase.co';
+    var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem('madar.cloud.session') || 'null'); } catch (e) {}
+    function localOnly() {
+      M.store.wipe();
+      try { localStorage.removeItem('madar.cloud.session'); } catch (e) {}
+      location.reload();
+    }
+    if (!raw || !raw.uid || !raw.at) { localOnly(); return; }
+    fetch(SB + '/rest/v1/madar_workspaces?user_id=eq.' + encodeURIComponent(raw.uid), {
+      method: 'DELETE',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + raw.at }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      localOnly();
+    }).catch(function () {
+      M.toast(lang() === 'ar'
+        ? 'مش قادر يمسح النسخة المتزامنة، فمحصلش حذف. جرّب تاني.'
+        : 'Could not delete the synced copy, so nothing was removed. Try again.', 'err');
+    });
   }
 
   function usersSettings(container) {
@@ -2113,6 +2190,7 @@
 
   M.route([], guard(function (p, c) { dashboard(c); }));
   M.route(['approvals'], guard(function (p, c) { if (window.Approvals) window.Approvals.view(c); }));
+  M.route(['enquiries'], guard(function (p, c) { if (window.Enquiries) window.Enquiries.inbox(c); }));
   M.route(['*'], guard(function (p, c) {
     if (p[0] === 'settings') { M.navigate('/settings/workspace'); return; }
     sectorHome(c, p[0]);

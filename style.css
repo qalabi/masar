@@ -648,3 +648,24 @@ html[data-lang="ar"] .stat-card .k{letter-spacing:0;text-transform:none;font-siz
   .view{padding-bottom:64px}
   body:has(#login:not([hidden])) #mcloud-btn{display:none}
 }
+
+/* ============ enquiries: public form and the owner's inbox ============ */
+.enq-open{
+  display:block;width:100%;margin:10px 0 4px;padding:10px 14px;border-radius:10px;
+  border:1px dashed var(--line);background:transparent;color:var(--ink-2);
+  font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+}
+.enq-open:hover{border-color:#cfc8b9;color:var(--ink);background:#f6f4ee}
+.enq-form .field{margin-bottom:12px}
+.enq-form textarea{width:100%;resize:vertical;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.enq-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.enq-status{min-height:20px;font-size:.86rem;color:var(--muted)}
+.enq-status.err{color:#a4342a}
+.enq-status.ok{color:#1f6b46}
+.enq-bar{justify-content:space-between;align-items:center;margin:4px 0 12px}
+.enq-list{display:grid;gap:12px}
+.enq-item .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.enq-item .panel-head h2{font-size:1rem;margin:0}
+.enq-reach{margin:0 0 6px;color:var(--muted);word-break:break-word}
+.enq-text{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
+.enq-item.is-handled{opacity:.62}

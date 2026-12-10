@@ -382,6 +382,7 @@
       + '<label><input type="checkbox" id="stm-edit" checked> ' + t('يقدر يعدّل', 'Can edit') + '</label>'
       + '<div class="row"><button type="button" id="stm-add">' + t('أضف', 'Add') + '</button>'
       + '<button type="button" class="ghost" id="stm-publish">' + t('انشر المساحة للفريق', 'Publish workspace to team') + '</button></div>'
+      + '<div class="row" style="margin-top:8px"><button type="button" class="ghost" id="stm-history">' + t('السجل والاسترجاع', 'History & restore') + '</button></div>'
       + '<div class="msg"></div>');
     function refresh() {
       fetch(SB + '/rest/v1/madar_members?select=id,email,role,sectors,can_edit,member_id&owner_id=eq.' + encodeURIComponent(c.uid), {
@@ -442,9 +443,72 @@
         });
       }).catch(function (e) { msg(d, e.message, 'bad'); });
     });
+    d.querySelector('#stm-history').addEventListener('click', historyPanel);
     d.querySelector('#stm-publish').addEventListener('click', function () {
       publishAll().then(function () { msg(d, t('اتنشرت المساحة للفريق.', 'Workspace published to the team.'), 'ok'); });
     });
+  }
+
+  /* ---------- owner: who changed what, and restore ---------- */
+  function describe(sum) {
+    var parts = [];
+    Object.keys(sum || {}).forEach(function (k) {
+      var v = sum[k] || {}, bits = [];
+      if (v.added) bits.push('+' + v.added);
+      if (v.changed) bits.push('~' + v.changed);
+      if (v.removed) bits.push('-' + v.removed);
+      parts.push(k + (bits.length ? ' ' + bits.join(' ') : ''));
+    });
+    return parts.join(' · ') || '—';
+  }
+  function applyRestored(sector, data) {
+    var S = store(), ks = S.keys(), pre = 'data.' + sector + '.';
+    pulling = true;
+    if (sector === '_meta') { if (data && data.settings) S.set('settings', data.settings); }
+    else {
+      ks.forEach(function (k) {
+        if (k.indexOf(pre) === 0 && !(data && Object.prototype.hasOwnProperty.call(data, k.slice(pre.length)))) {
+          /* emptied with set(), not remove(), so the owner's cloud copy is overwritten too and cannot bring it back */
+          S.set(k, Array.isArray(S.get(k, null)) ? [] : null);
+        }
+      });
+      Object.keys(data || {}).forEach(function (mod) { S.set(pre + mod, data[mod]); });
+    }
+    pulling = false;
+  }
+  function historyPanel() {
+    var c = cloud(); if (!c || !c.uid) return;
+    var d = modal('<h3>' + t('سجل التعديلات', 'Change history') + '</h3>'
+      + '<p>' + t('مين عدّل إيه وامتى، متسجل على السيرفر ومينفعش حد يمسحه. الاسترجاع بيرجّع القسم لحالته بعد التعديل ده.',
+        'Who changed what and when, recorded by the server and not removable by anyone. Restore puts the section back as it was after that change.') + '</p>'
+      + '<div id="st-hist">…</div><div class="msg"></div>');
+    var box = d.querySelector('#st-hist');
+    fetch(SB + '/rest/v1/madar_audit?select=id,sector,actor_email,actor_role,action,summary,created_at&owner_id=eq.' + encodeURIComponent(c.uid) + '&order=id.desc&limit=60', {
+      headers: { apikey: KEY, Authorization: 'Bearer ' + c.at }
+    }).then(function (r) { return r.json(); }).then(function (rows) {
+      box.textContent = '';
+      if (!Array.isArray(rows) || !rows.length) { box.textContent = t('مفيش تعديلات متسجلة لسه.', 'No changes recorded yet.'); return; }
+      rows.forEach(function (a) {
+        var row = document.createElement('div'); row.className = 'member';
+        var left = document.createElement('span');
+        var b = document.createElement('b'); b.setAttribute('dir', 'ltr'); b.textContent = a.actor_email || '—';
+        var sm = document.createElement('small');
+        sm.textContent = (a.actor_role || '') + ' · ' + a.sector + ' · ' + a.action + ' · ' + describe(a.summary) + ' · ' + new Date(a.created_at).toLocaleString(ar() ? 'ar' : 'en');
+        left.appendChild(b); left.appendChild(document.createElement('br')); left.appendChild(sm);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost'; btn.textContent = t('استرجع', 'Restore');
+        btn.style.flex = 'none'; btn.style.padding = '6px 10px';
+        btn.addEventListener('click', function () {
+          if (!window.confirm(t('ترجّع قسم ' + a.sector + ' لنسخة ' + new Date(a.created_at).toLocaleString('ar') + '؟ هيتسجل كتعديل جديد.', 'Restore ' + a.sector + ' to the version from ' + new Date(a.created_at).toLocaleString('en') + '? This is recorded as a new change.'))) return;
+          fetch(SB + '/rest/v1/rpc/madar_restore_version', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + c.at },
+            body: JSON.stringify({ p_id: a.id })
+          }).then(function (r) { return r.ok ? r.json() : r.text().then(function (x) { throw new Error('HTTP ' + r.status + ' ' + x.slice(0, 100)); }); })
+            .then(function (res) { applyRestored(res.sector, res.data); msg(d, t('اترجّع. استنى ثواني لحد ما يتزامن…', 'Restored. Syncing, one moment…'), 'ok'); setTimeout(function () { location.reload(); }, 3200); })
+            .catch(function (e) { msg(d, e.message, 'bad'); });
+        });
+        row.appendChild(left); row.appendChild(btn); box.appendChild(row);
+      });
+    }).catch(function () { box.textContent = t('مش قادر أقرا السجل', 'Could not read the history'); });
   }
 
   function publishAll() {

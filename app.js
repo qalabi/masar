@@ -1728,11 +1728,43 @@
       { id: id('bi'), number: 'INV-1001', customerId: cu1, date: today(-6), dueDate: today(8), description: L('Lighting order','طلب إضاءة'), amount: 116, paid: 116, status: 'paid' },
       { id: id('bi'), number: 'INV-1002', customerId: cu1, date: today(-2), dueDate: today(12), description: L('Stationery','قرطاسية'), amount: 210, paid: 0, status: 'unpaid' }
     ]);
+    var bsu = id('su');
     E.setRecs('business', 'suppliers', [
-      { id: id('su'), name: L('Delta Supplies','دلتا للتوريدات'), contact: L('R. Menon','ر. مينون'), phone: '', email: '', category: L('Stationery','قرطاسية') }
+      { id: bsu, name: L('Delta Supplies','دلتا للتوريدات'), contact: L('R. Menon','ر. مينون'), phone: '', email: '', category: L('Stationery','قرطاسية') }
     ]);
+    var bsf = id('sf');
     E.setRecs('business', 'staff', [
-      { id: id('sf'), name: L('Ivan Petrov','إيفان بتروف'), role: L('Warehouse','المخزن'), phone: '', hired: today(-500), salary: 900, status: 'active' }
+      { id: bsf, name: L('Ivan Petrov','إيفان بتروف'), role: L('Warehouse','المخزن'), phone: '', hired: today(-500), salary: 900, status: 'active' }
+    ]);
+
+    /* records waiting on a decision, so the approvals inbox shows what it is for */
+    var eduStaff = id('sf');
+    E.setRecs('education', 'staff', [
+      { id: eduStaff, name: L('Nadia Fahmy','نادية فهمي'), role: 'teacher', subject: L('Mathematics','الرياضيات'), phone: '', hired: today(-820), status: 'active' },
+      { id: id('sf'), name: L('Karim Saleh','كريم صالح'), role: 'admin', subject: L('Registrar office','مكتب التسجيل'), phone: '', hired: today(-430), status: 'active' }
+    ]);
+    E.setRecs('education', 'payroll', [
+      { id: id('py'), month: today(-1), date: today(-1), employee: eduStaff, basic: 3200, allowances: 450, deductions: 120, status: 'draft' }
+    ]);
+    E.setRecs('business', 'expenses', [
+      { id: id('xp'), date: today(-2), employee: bsf, category: 'travel', amount: 184.5, status: 'submitted',
+        notes: L('Airport transfer and parking for the Delta Supplies pickup.','مشاوير المطار والباركنج عند استلام توريد دلتا.') }
+    ]);
+    E.setRecs('business', 'purchaseOrders', [
+      { id: id('po'), date: today(-1), supplier: bsu, item: L('Office chair','كرسي مكتب'), qty: 6, unitPrice: 95, expected: today(6), status: 'sent' }
+    ]);
+    E.setRecs('business', 'leave', [
+      { id: id('lv'), employee: bsf, kind: 'annual', from: today(14), to: today(18), days: 5, status: 'requested',
+        notes: L('Family visit, the warehouse team covers the week.','زيارة عائلية، وفريق المخزن بيغطي الأسبوع.') }
+    ]);
+    E.setRecs('business', 'taxReturns', [
+      { id: id('tr'), period: L('Q4 2026','الربع الرابع 2026'), kind: 'vat', date: today(-1), due: today(20), amount: 3820, status: 'draft' }
+    ]);
+    E.setRecs('government', 'procurement', [
+      { id: id('pc'), date: today(-1), ref: 'PR-2207', item: L('Archive shelving, 6 units','أرفف أرشيف، 6 وحدات'), unit: L('Records office','مكتب السجلات'), supplier: L('Cedar Trading','سيدار للتجارة'), amount: 1450, status: 'sent' }
+    ]);
+    E.setRecs('health', 'discharges', [
+      { id: id('dc'), patient: p2, admitted: today(-3), discharged: today(0), date: today(0), diagnosis: L('Community-acquired pneumonia','التهاب رئوي مكتسب من المجتمع'), plan: L('Antibiotics for five more days, clinic review next week.','مضاد حيوي خمسة أيام كمان، ومراجعة العيادة الأسبوع الجاي.'), status: 'draft' }
     ]);
   }
 

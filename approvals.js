@@ -50,7 +50,7 @@
     for (var i = 0; i < refs.length; i++) {
       if (row[refs[i].id]) return E.rowLabel(secId, refs[i].ref, row[refs[i].id]);
     }
-    var keys = ['name', 'number', 'subject', 'title', 'item', 'code', 'description', 'notes'];
+    var keys = ['name', 'number', 'subject', 'title', 'item', 'code', 'period', 'description', 'notes'];
     for (var k = 0; k < keys.length; k++) { if (row[keys[k]]) return String(row[keys[k]]); }
     return n2(mod.name) + ' · ' + dateOf(row);
   }

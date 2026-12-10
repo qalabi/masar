@@ -82,7 +82,7 @@
     sections: { en: 'Sections', ar: 'الأقسام' },
     addUser: { en: 'Add a user', ar: 'إضافة مستخدم' },
     lastActive: { en: 'Last activity', ar: 'آخر نشاط' },
-    deviceOnly: { en: 'This workspace is stored in this browser on this device. Cloud accounts and sync across devices come with the platform service.', ar: 'مساحة العمل محفوظة في هذا المتصفح على هذا الجهاز. الحسابات السحابية والمزامنة بين الأجهزة تأتي مع خدمة المنصة.' },
+    deviceOnly: { en: 'This workspace is stored in this browser on this device. Sign in to cloud sync to keep it in your account and open it on your other devices.', ar: 'مساحة العمل محفوظة في هذا المتصفح على هذا الجهاز. سجّل الدخول للمزامنة السحابية لتحتفظ بها في حسابك وتفتحها على أجهزتك التانية.' },
     localNote: { en: 'Sign-in protects the interface, not the data: anyone with this browser profile can read the stored records. Keep it on a managed device.', ar: 'تسجيل الدخول يحمي الواجهة لا البيانات: أي شخص يستخدم ملف المتصفح هذا يمكنه قراءة السجلات المحفوظة. احتفظ به على جهاز مُدار.' },
     demo: { en: 'Fill with sample data', ar: 'تعبئة ببيانات تجريبية' },
     sampleDone: { en: 'Sample data added', ar: 'أُضيفت بيانات تجريبية' },

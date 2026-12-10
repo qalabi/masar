@@ -1,6 +1,6 @@
-/* مدار — مزامنة مساحة العمل على حساب المستخدم.
+/* مسار — مزامنة مساحة العمل على حساب المستخدم.
    البيانات بتتخزن في قاعدة البيانات، والمتصفح بيبقى نسخة شغالة منها.
-   من غير تسجيل دخول، مدار بيشتغل زي الأول على الجهاز. */
+   من غير تسجيل دخول، مسار بيشتغل زي الأول على الجهاز. */
 (function () {
   'use strict';
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
@@ -205,7 +205,7 @@
 
   function signInHTML() {
     return '<div class="box"><h3>' + t('احفظ مساحة العمل على حسابك', 'Save this workspace to your account') + '</h3>'
-      + '<p>' + t('سجّل دخولك بالبريد وكلمة السر، ومساحة العمل هتتحفظ في حسابك وتفتح على أي جهاز. من غير تسجيل دخول، مدار شغال على الجهاز ده بس زي الأول.',
+      + '<p>' + t('سجّل دخولك بالبريد وكلمة السر، ومساحة العمل هتتحفظ في حسابك وتفتح على أي جهاز. من غير تسجيل دخول، مسار شغال على الجهاز ده بس زي الأول.',
         'Sign in with an email and password and the workspace is saved to your account and opens on any device. Without signing in, Masar keeps working on this device only, as before.') + '</p>'
       + '<label>' + t('البريد', 'Email') + '</label><input id="mc-email" type="email" autocomplete="email" dir="ltr">'
       + '<label>' + t('كلمة السر (٦ حروف على الأقل)', 'Password (6 characters or more)') + '</label><input id="mc-pass" type="password" autocomplete="current-password" dir="ltr">'

@@ -489,11 +489,208 @@
     ]
   };
 
+
+  /* ---------------- fourth wave: staff, money and the public counter ---------------- */
+
+  var more4 = {
+    education: [
+      {
+        id: 'staff', name: { en: 'Staff', ar: 'الموظفون' }, icon: 'user',
+        roles: ['registrar'],
+        fields: [
+          F('name', 'Name', 'الاسم', 'text', { req: 1 }),
+          F('role', 'Role', 'الوظيفة', 'select', { options: opt([['teacher', 'Teacher', 'معلم'], ['admin', 'Administration', 'إداري'], ['technician', 'Technician', 'فني'], ['driver', 'Driver', 'سائق'], ['other', 'Other', 'أخرى']]) }),
+          F('subject', 'Subject or unit', 'المادة أو الوحدة'),
+          F('phone', 'Phone', 'الهاتف', 'tel'),
+          F('hired', 'Hired on', 'تاريخ التعيين', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'In service', 'على رأس العمل'], ['leave', 'On leave', 'في إجازة'], ['ended', 'Left', 'انتهت الخدمة']]) })
+        ],
+        columns: ['name', 'role', 'subject', 'phone', 'hired', 'status']
+      },
+      {
+        id: 'payroll', name: { en: 'Payroll', ar: 'مسير الرواتب' }, icon: 'users',
+        roles: ['registrar'],
+        fields: [
+          F('month', 'Month', 'الشهر', 'date', { req: 1 }),
+          F('employee', 'Employee', 'الموظف', 'ref', { ref: 'staff', req: 1 }),
+          F('basic', 'Basic', 'الأساسي', 'money', { req: 1, def: 0 }),
+          F('allowances', 'Allowances', 'البدلات', 'money', { def: 0 }),
+          F('deductions', 'Deductions', 'الاستقطاعات', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'draft', options: opt([['draft', 'Draft', 'مسودة'], ['approved', 'Approved', 'معتمد'], ['paid', 'Paid', 'مدفوع']]) })
+        ],
+        columns: ['month', 'employee', 'basic', 'allowances', 'deductions', 'status']
+      },
+      {
+        id: 'staffReview', name: { en: 'Staff review', ar: 'تقييم الأداء' }, icon: 'chart',
+        roles: ['registrar'],
+        fields: [
+          F('employee', 'Employee', 'الموظف', 'ref', { ref: 'staff', req: 1 }),
+          F('period', 'Period', 'الفترة', 'text', { req: 1 }),
+          F('score', 'Score out of 100', 'الدرجة من 100', 'number', { def: 0 }),
+          F('note', 'Notes', 'ملاحظات', 'textarea'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'draft', options: opt([['draft', 'Draft', 'مسودة'], ['agreed', 'Agreed with the employee', 'تم الاتفاق'], ['closed', 'Closed', 'مغلق']]) })
+        ],
+        columns: ['employee', 'period', 'score', 'status']
+      },
+      {
+        id: 'events', name: { en: 'Events', ar: 'الفعاليات' }, icon: 'calendar',
+        roles: ['registrar', 'teacher'],
+        fields: [
+          F('title', 'Event', 'الفعالية', 'text', { req: 1 }),
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('time', 'Time', 'الوقت', 'time'),
+          F('place', 'Place', 'المكان'),
+          F('audience', 'For', 'لمن', 'select', { options: opt([['students', 'Students', 'الطلاب'], ['parents', 'Parents', 'أولياء الأمور'], ['staff', 'Staff', 'الموظفون'], ['public', 'Open to the public', 'مفتوح للجمهور']]) }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'planned', options: opt([['planned', 'Planned', 'مخطط'], ['open', 'Registration open', 'التسجيل مفتوح'], ['done', 'Held', 'انعقدت'], ['cancelled', 'Cancelled', 'ملغاة']]) })
+        ],
+        columns: ['title', 'date', 'time', 'place', 'audience', 'status']
+      }
+    ],
+    health: [
+      {
+        id: 'prices', name: { en: 'Service prices', ar: 'أسعار الخدمات' }, icon: 'chart',
+        roles: ['reception', 'doctor'],
+        fields: [
+          F('code', 'Code', 'الرمز'),
+          F('service', 'Service', 'الخدمة', 'text', { req: 1 }),
+          F('category', 'Category', 'الفئة', 'select', { options: opt([['consult', 'Consultation', 'استشارة'], ['lab', 'Laboratory', 'تحاليل'], ['imaging', 'Imaging', 'أشعة'], ['procedure', 'Procedure', 'إجراء'], ['other', 'Other', 'أخرى']]) }),
+          F('price', 'Price', 'السعر', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'Active', 'سارٍ'], ['retired', 'Retired', 'موقوف']]) })
+        ],
+        columns: ['code', 'service', 'category', 'price', 'status']
+      },
+      {
+        id: 'discharges', name: { en: 'Discharge summaries', ar: 'ملخصات الخروج' }, icon: 'file',
+        roles: ['doctor'],
+        fields: [
+          F('patient', 'Patient', 'المريض', 'ref', { ref: 'patients', req: 1 }),
+          F('admitted', 'Admitted', 'تاريخ الدخول', 'date'),
+          F('discharged', 'Discharged', 'تاريخ الخروج', 'date', { def: 'today' }),
+          F('diagnosis', 'Diagnosis', 'التشخيص', 'text'),
+          F('plan', 'Follow-up plan', 'خطة المتابعة', 'textarea'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'draft', options: opt([['draft', 'Draft', 'مسودة'], ['final', 'Final', 'نهائي'], ['given', 'Given to the patient', 'تم التسليم']]) })
+        ],
+        columns: ['patient', 'admitted', 'discharged', 'diagnosis', 'status']
+      },
+      {
+        id: 'feedback', name: { en: 'Patient feedback', ar: 'تقييم المرضى' }, icon: 'alert',
+        roles: ['reception', 'doctor'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('patient', 'Patient', 'المريض', 'ref', { ref: 'patients' }),
+          F('score', 'Score out of 5', 'الدرجة من 5', 'number', { def: 0 }),
+          F('comment', 'Comment', 'التعليق', 'textarea'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'new', options: opt([['new', 'New', 'جديد'], ['read', 'Read', 'تم الاطلاع'], ['closed', 'Handled', 'تمت المعالجة']]) })
+        ],
+        columns: ['date', 'patient', 'score', 'status']
+      },
+      {
+        id: 'ambulance', name: { en: 'Ambulance runs', ar: 'رحلات الإسعاف' }, icon: 'truck',
+        roles: ['reception', 'doctor'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('time', 'Time', 'الوقت', 'time'),
+          F('vehicle', 'Vehicle', 'المركبة'),
+          F('crew', 'Crew', 'الطاقم'),
+          F('from', 'From', 'من'),
+          F('to', 'To', 'إلى'),
+          F('patient', 'Patient', 'المريض', 'ref', { ref: 'patients' }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'dispatched', options: opt([['dispatched', 'Dispatched', 'في الطريق'], ['returned', 'Returned', 'عادت'], ['cancelled', 'Cancelled', 'ملغاة']]) })
+        ],
+        columns: ['date', 'time', 'vehicle', 'from', 'to', 'status']
+      }
+    ],
+    government: [
+      {
+        id: 'procurement', name: { en: 'Procurement', ar: 'المشتريات' }, icon: 'cart',
+        roles: ['officer'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('ref', 'Reference', 'الرقم'),
+          F('item', 'Item', 'الصنف', 'text', { req: 1 }),
+          F('unit', 'Requesting unit', 'الوحدة الطالبة'),
+          F('supplier', 'Supplier', 'المورد'),
+          F('amount', 'Amount', 'المبلغ', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'draft', options: opt([['draft', 'Draft', 'مسودة'], ['sent', 'Sent to supplier', 'أُرسل للمورد'], ['received', 'Received', 'مستلم'], ['cancelled', 'Cancelled', 'ملغى']]) })
+        ],
+        columns: ['date', 'ref', 'item', 'unit', 'amount', 'status']
+      },
+      {
+        id: 'fines', name: { en: 'Fines', ar: 'المخالفات' }, icon: 'alert',
+        roles: ['officer'],
+        fields: [
+          F('number', 'Number', 'الرقم', 'text', { req: 1 }),
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('subject', 'Issued to', 'المخالف', 'text', { req: 1 }),
+          F('reason', 'Reason', 'السبب'),
+          F('amount', 'Amount', 'المبلغ', 'money', { def: 0 }),
+          F('due', 'Pay by', 'أخر موعد للسداد', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'issued', options: opt([['issued', 'Issued', 'صادرة'], ['paid', 'Paid', 'مسددة'], ['waived', 'Waived', 'معفاة'], ['appealed', 'Under appeal', 'تحت الطعن']]) })
+        ],
+        columns: ['number', 'date', 'subject', 'amount', 'due', 'status']
+      },
+      {
+        id: 'fleet', name: { en: 'Vehicles', ar: 'المركبات' }, icon: 'truck',
+        roles: ['officer'],
+        fields: [
+          F('plate', 'Plate', 'اللوحة', 'text', { req: 1 }),
+          F('model', 'Model', 'الطراز'),
+          F('driver', 'Driver', 'السائق'),
+          F('odometer', 'Odometer', 'العداد', 'number', { def: 0 }),
+          F('service', 'Next service', 'الصيانة القادمة', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'In service', 'قيد التشغيل'], ['shop', 'In workshop', 'في الورشة'], ['idle', 'Idle', 'متوقفة'], ['sold', 'Disposed', 'مستبعدة']]) })
+        ],
+        columns: ['plate', 'model', 'driver', 'odometer', 'service', 'status']
+      }
+    ],
+    business: [
+      {
+        id: 'priceLists', name: { en: 'Price lists', ar: 'قوائم الأسعار' }, icon: 'cart',
+        roles: ['sales'],
+        fields: [
+          F('name', 'List name', 'اسم القائمة', 'text', { req: 1 }),
+          F('product', 'Item', 'الصنف', 'ref', { ref: 'products' }),
+          F('price', 'Price', 'السعر', 'money', { def: 0 }),
+          F('validFrom', 'Valid from', 'سارية من', 'date', { def: 'today' }),
+          F('validTo', 'Valid to', 'سارية حتى', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'Active', 'سارية'], ['expired', 'Expired', 'منتهية']]) })
+        ],
+        columns: ['name', 'product', 'price', 'validFrom', 'validTo', 'status']
+      },
+      {
+        id: 'taxReturns', name: { en: 'Tax returns', ar: 'الإقرارات الضريبية' }, icon: 'file',
+        roles: ['sales'],
+        fields: [
+          F('period', 'Period', 'الفترة', 'text', { req: 1 }),
+          F('kind', 'Type', 'النوع', 'select', { options: opt([['vat', 'VAT', 'ضريبة القيمة المضافة'], ['income', 'Income', 'دخل'], ['payroll', 'Payroll tax', 'ضريبة الرواتب'], ['other', 'Other', 'أخرى']]) }),
+          F('due', 'Due', 'تاريخ الاستحقاق', 'date'),
+          F('filed', 'Filed on', 'تاريخ التقديم', 'date'),
+          F('amount', 'Amount', 'المبلغ', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'draft', options: opt([['draft', 'Draft', 'مسودة'], ['filed', 'Filed', 'مقدَّم'], ['paid', 'Paid', 'مسدد'], ['late', 'Late', 'متأخر']]) })
+        ],
+        columns: ['period', 'kind', 'due', 'filed', 'amount', 'status']
+      },
+      {
+        id: 'bankRec', name: { en: 'Bank reconciliation', ar: 'التسويات البنكية' }, icon: 'chart',
+        roles: ['sales'],
+        fields: [
+          F('account', 'Account', 'الحساب', 'text', { req: 1 }),
+          F('statement', 'Statement date', 'تاريخ الكشف', 'date', { def: 'today' }),
+          F('book', 'Balance in the books', 'الرصيد بالدفاتر', 'money', { def: 0 }),
+          F('bank', 'Balance on the statement', 'الرصيد بالكشف', 'money', { def: 0 }),
+          F('note', 'Difference explained by', 'تفسير الفرق', 'textarea'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'open', options: opt([['open', 'Open', 'مفتوح'], ['balanced', 'Balanced', 'مطابق']]) })
+        ],
+        columns: ['account', 'statement', 'book', 'bank', 'status']
+      }
+    ]
+  };
+
   var add = {
-    education: education.concat(more.education),
-    health: health.concat(more.health),
-    government: government.concat(more.government),
-    business: business.concat(more.business)
+    education: education.concat(more.education).concat(more4.education),
+    health: health.concat(more.health).concat(more4.health),
+    government: government.concat(more.government).concat(more4.government),
+    business: business.concat(more.business).concat(more4.business)
   };
 
   Object.keys(add).forEach(function (sid) {

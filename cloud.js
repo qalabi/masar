@@ -141,6 +141,7 @@
   var CSS = '#mcloud-btn{position:fixed;bottom:16px;' + (isAr() ? 'left' : 'right') + ':16px;z-index:9000;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid #12233a22;background:#fff;color:#12233a;font:600 13px/1 system-ui,Segoe UI,Tahoma,sans-serif;box-shadow:0 6px 24px #12233a2b;cursor:pointer}'
     + '#mcloud-btn .dot{width:9px;height:9px;border-radius:50%;background:#b9c2cc}'
     + '#mcloud-btn.on .dot{background:#1f9d63}#mcloud-btn.sync .dot{background:#e0a33e}#mcloud-btn.err .dot{background:#d84a3a}'
+    + '@media (max-width:900px){#mcloud-btn{bottom:10px;padding:0;width:36px;height:36px;justify-content:center;border-radius:50%;box-shadow:0 4px 14px #12233a2e;opacity:.95}#mcloud-btn .lbl{display:none}}'
     + '#mcloud{position:fixed;inset:0;z-index:9001;background:#0d1a2bcc;display:flex;align-items:center;justify-content:center;padding:16px}'
     + '#mcloud[hidden]{display:none}'
     + '#mcloud .box{background:#fff;color:#12233a;border-radius:16px;max-width:400px;width:100%;padding:22px;font:14px/1.6 system-ui,Segoe UI,Tahoma,sans-serif;box-shadow:0 20px 60px #0006}'

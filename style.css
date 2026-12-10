@@ -317,6 +317,7 @@ html[data-lang="ar"] .report-section h4{letter-spacing:0;text-transform:none;fon
 .footer-note{flex:1 1 260px;color:var(--muted);font-size:.84rem;max-width:34em}
 
 /* ---------- print ---------- */
+
 @media print{
   @page{size:A4;margin:13mm}
   html,body{background:#fff !important;font-size:11pt;color:#000}
@@ -599,3 +600,51 @@ html[data-lang="ar"] .stat-card .k{letter-spacing:0;text-transform:none;font-siz
 
 /* keep letter grades and numbers from flipping inside Arabic text */
 .data-table td,.data-table th,.kv dd,.stat .v,.big-number{unicode-bidi:plaintext}
+
+/* ---------- buyer entry point + phone layout ---------- */
+.demo-cta{display:block;margin:10px 0 16px;padding:12px 14px;border:1px solid #cfe0d8;border-radius:12px;background:#eef6f1;text-decoration:none;color:var(--ink);line-height:1.45}
+.demo-cta b{display:block;font-size:.98rem;color:#14684a}
+.demo-cta span span{display:block;font-size:.84rem;color:var(--ink-2);margin-top:3px}
+.demo-cta:hover{background:#e4f0e9;border-color:#b7d3c5}
+.login-mobile-intro{display:none}
+
+@media (max-width:900px){
+  .login-mobile-intro{display:block;margin:12px 0 14px;font-size:.95rem;color:var(--ink-2);line-height:1.55}
+  .login-mobile-intro p{margin:0}
+  .login-mobile-intro b{color:var(--ink)}
+
+  /* the table keeps its natural width and the panel scrolls sideways; the cells get
+     tighter so fewer tables need to scroll at all */
+  .data-table{width:100%;min-width:max-content}
+  .data-table th,.data-table td{padding:9px 10px;font-size:.82rem}
+  .data-table th{font-size:.68rem}
+  .panel-body.tight{max-width:100%;box-sizing:border-box;min-width:0}
+  .panel,.panel-body,.view{min-width:0}
+  .panel-body.tight.is-scrollable::before{
+    content:"Swipe the table sideways for the rest of the columns →";
+    position:sticky;left:0;display:block;width:max-content;max-width:100%;
+    padding:7px 12px 6px;font-size:11.5px;letter-spacing:.02em;color:#6d7b8a;background:#faf8f3;
+    border-bottom:1px solid var(--line-2);
+  }
+  html[lang="ar"] .panel-body.tight.is-scrollable::before{
+    content:"اسحب الجدول جانبًا لباقي الأعمدة ←";
+  }
+
+  /* a phone can tell that the table continues sideways */
+  .panel-body.tight,.grid-scroll{
+    background:
+      linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left center/40px 100% no-repeat local,
+      linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right center/40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%,rgba(18,35,58,.30),rgba(18,35,58,0)) left center/18px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%,rgba(18,35,58,.30),rgba(18,35,58,0)) right center/18px 100% no-repeat scroll;
+    -webkit-overflow-scrolling:touch;
+  }
+  .panel-body.tight::-webkit-scrollbar,.grid-scroll::-webkit-scrollbar{height:9px}
+  .panel-body.tight::-webkit-scrollbar-thumb,.grid-scroll::-webkit-scrollbar-thumb{background:#b9b3a6;border-radius:9px}
+  .panel-body.tight::-webkit-scrollbar-track,.grid-scroll::-webkit-scrollbar-track{background:#eeeae0;border-radius:9px}
+
+  /* the cloud button shrinks to a dot on a phone (its size is set in cloud.js) and the
+     page keeps room at the bottom so nothing important ends up underneath it */
+  .view{padding-bottom:64px}
+  body:has(#login:not([hidden])) #mcloud-btn{display:none}
+}

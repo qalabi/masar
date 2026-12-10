@@ -25,7 +25,12 @@
     { sector: 'business', module: 'payroll', waiting: ['pending'], approve: 'paid', reject: null },
     { sector: 'education', module: 'purchases', waiting: ['draft', 'sent'], approve: 'received', reject: 'cancelled' },
     { sector: 'government', module: 'notices', waiting: ['draft'], approve: 'published', reject: 'withdrawn' },
-    { sector: 'health', module: 'claims', waiting: ['submitted', 'review'], approve: 'approved', reject: 'rejected' }
+    { sector: 'health', module: 'claims', waiting: ['submitted', 'review'], approve: 'approved', reject: 'rejected' },
+    { sector: 'education', module: 'payroll', waiting: ['draft'], approve: 'approved', reject: null },
+    { sector: 'education', module: 'staffReview', waiting: ['draft'], approve: 'agreed', reject: null },
+    { sector: 'government', module: 'procurement', waiting: ['draft', 'sent'], approve: 'received', reject: 'cancelled' },
+    { sector: 'business', module: 'taxReturns', waiting: ['draft'], approve: 'filed', reject: null },
+    { sector: 'health', module: 'discharges', waiting: ['draft'], approve: 'final', reject: null }
   ];
 
   function queueOf(q) {
@@ -118,7 +123,7 @@
       container.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
         h('div', { class: 'empty' },
           h('strong', { text: tx('Nothing waiting', 'لا شيء بانتظار قرار') }),
-          h('span', { text: tx('Expense claims, purchase orders, leave requests, quotations, timesheets, sales orders and insurance claims appear here as soon as they are submitted.', 'مطالبات المصروفات وأوامر الشراء وطلبات الإجازة وعروض الأسعار وكشوف الساعات وأوامر البيع ومطالبات التأمين تظهر هنا أول ما تتقدّم.') })
+          h('span', { text: tx('Expense claims, purchase orders, leave requests, quotations, timesheets, sales orders, payroll lines, procurement orders, tax returns, discharge summaries and insurance claims appear here as soon as they are submitted.', 'مطالبات المصروفات وأوامر الشراء وطلبات الإجازة وعروض الأسعار وكشوف الساعات وأوامر البيع ومسير الرواتب وأوامر المشتريات والإقرارات الضريبية وملخصات الخروج ومطالبات التأمين تظهر هنا أول ما تتقدّم.') })
         )
       )));
       return;

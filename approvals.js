@@ -22,6 +22,9 @@
     { sector: 'business', module: 'quotations', waiting: ['draft', 'sent'], approve: 'accepted', reject: 'rejected' },
     { sector: 'business', module: 'timesheets', waiting: ['submitted'], approve: 'approved', reject: 'rejected' },
     { sector: 'business', module: 'salesOrders', waiting: ['new'], approve: 'confirmed', reject: 'cancelled' },
+    { sector: 'business', module: 'payroll', waiting: ['pending'], approve: 'paid', reject: null },
+    { sector: 'education', module: 'purchases', waiting: ['draft', 'sent'], approve: 'received', reject: 'cancelled' },
+    { sector: 'government', module: 'notices', waiting: ['draft'], approve: 'published', reject: 'withdrawn' },
     { sector: 'health', module: 'claims', waiting: ['submitted', 'review'], approve: 'approved', reject: 'rejected' }
   ];
 
@@ -138,7 +141,7 @@
           acts.firstChild.appendChild(h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: tx('Approve', 'اعتماد'), onclick: function () {
             decide(item.q, row, item.q.approve);
           } }));
-          acts.firstChild.appendChild(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Reject', 'رفض'), onclick: function () {
+          if (item.q.reject) acts.firstChild.appendChild(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Reject', 'رفض'), onclick: function () {
             decide(item.q, row, item.q.reject);
           } }));
         }

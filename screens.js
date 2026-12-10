@@ -1,4 +1,4 @@
-/* Masar — the second wave of sector screens.
+/* Masar — the second wave of sector screens, plus the third wave of desks below.
    Same pattern as catalog.js and catalog2.js: append modules to window.Schema after app.js
    boots, no change to the engine, every screen uses the shared list, form, report and export.
    Records live under data.<sector>.<module>. Nothing here is country-specific. */
@@ -277,7 +277,224 @@
     }
   ];
 
-  var add = { education: education, health: health, government: government, business: business };
+
+  /* ---------------- third wave: the desks these sectors still lacked ---------------- */
+
+  var more = {
+    education: [
+      {
+        id: 'scholarships', name: { en: 'Scholarships', ar: 'المنح الدراسية' }, icon: 'chart',
+        roles: ['registrar'],
+        fields: [
+          F('student', 'Student', 'الطالب', 'ref', { ref: 'students', req: 1 }),
+          F('kind', 'Type', 'النوع', 'select', { options: opt([['merit', 'Merit', 'تميّز'], ['need', 'Financial need', 'احتياج مالي'], ['sibling', 'Sibling', 'أخ أو أخت'], ['staff', 'Staff child', 'ابن موظف'], ['sport', 'Sport', 'رياضة']]) }),
+          F('percent', 'Coverage %', 'نسبة التغطية', 'number', { def: 0 }),
+          F('amount', 'Amount', 'المبلغ', 'money', { def: 0 }),
+          F('term', 'Term', 'الفصل', 'text'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'applied', options: opt([['applied', 'Applied', 'مقدَّم'], ['review', 'Under review', 'قيد المراجعة'], ['approved', 'Approved', 'معتمد'], ['paid', 'Disbursed', 'تم الصرف'], ['rejected', 'Rejected', 'مرفوض']]) })
+        ],
+        columns: ['student', 'kind', 'percent', 'amount', 'term', 'status']
+      },
+      {
+        id: 'canteen', name: { en: 'Canteen plans', ar: 'خطط المقصف' }, icon: 'cart',
+        roles: ['registrar'],
+        fields: [
+          F('student', 'Student', 'الطالب', 'ref', { ref: 'students', req: 1 }),
+          F('plan', 'Plan', 'الخطة', 'select', { options: opt([['meal', 'Daily meal', 'وجبة يومية'], ['snack', 'Snack', 'وجبة خفيفة'], ['monthly', 'Monthly package', 'باقة شهرية']]) }),
+          F('from', 'From', 'من', 'date'),
+          F('to', 'To', 'إلى', 'date'),
+          F('amount', 'Amount', 'المبلغ', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'Active', 'سارٍ'], ['paused', 'Paused', 'موقوف'], ['ended', 'Ended', 'منتهٍ']]) })
+        ],
+        columns: ['student', 'plan', 'from', 'to', 'amount', 'status']
+      },
+      {
+        id: 'hostel', name: { en: 'Boarding', ar: 'السكن الداخلي' }, icon: 'box',
+        roles: ['registrar'],
+        fields: [
+          F('student', 'Student', 'الطالب', 'ref', { ref: 'students', req: 1 }),
+          F('building', 'Building', 'المبنى'),
+          F('room', 'Room', 'الغرفة', 'text', { req: 1 }),
+          F('bed', 'Bed', 'السرير'),
+          F('checkin', 'Checked in', 'تاريخ الدخول', 'date'),
+          F('fee', 'Term fee', 'رسم الفصل', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'resident', options: opt([['resident', 'Resident', 'مقيم'], ['left', 'Left', 'غادر'], ['hold', 'On hold', 'موقوف']]) })
+        ],
+        columns: ['student', 'building', 'room', 'bed', 'checkin', 'status']
+      },
+      {
+        id: 'alumni', name: { en: 'Alumni', ar: 'الخريجون' }, icon: 'user',
+        roles: ['registrar'],
+        fields: [
+          F('name', 'Name', 'الاسم', 'text', { req: 1 }),
+          F('year', 'Graduation year', 'سنة التخرج', 'number'),
+          F('contact', 'Contact', 'بيانات التواصل'),
+          F('now', 'Now doing', 'يعمل الآن'),
+          F('member', 'Alumni association', 'عضو رابطة الخريجين', 'select', { def: 'no', options: opt([['yes', 'Member', 'عضو'], ['no', 'Not a member', 'غير عضو']]) }),
+          F('note', 'Note', 'ملاحظة', 'textarea')
+        ],
+        columns: ['name', 'year', 'contact', 'now', 'member']
+      },
+      {
+        id: 'certificates', name: { en: 'Certificates', ar: 'الشهادات' }, icon: 'file',
+        roles: ['registrar'],
+        fields: [
+          F('student', 'Student', 'الطالب', 'ref', { ref: 'students', req: 1 }),
+          F('kind', 'Certificate', 'الشهادة', 'select', { options: opt([['enrol', 'Enrolment letter', 'إفادة قيد'], ['grades', 'Grade report', 'بيان درجات'], ['graduate', 'Graduation', 'تخرج'], ['attend', 'Attendance', 'حضور'], ['good', 'Good conduct', 'حسن سيرة']]) }),
+          F('ref', 'Reference', 'الرقم المرجعي'),
+          F('issued', 'Issued on', 'تاريخ الإصدار', 'date', { def: 'today' }),
+          F('copies', 'Copies', 'عدد النسخ', 'number', { def: 1 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'issued', options: opt([['draft', 'Draft', 'مسودة'], ['issued', 'Issued', 'صادرة'], ['collected', 'Collected', 'تم التسليم'], ['cancelled', 'Cancelled', 'ملغاة']]) })
+        ],
+        columns: ['student', 'kind', 'ref', 'issued', 'copies', 'status']
+      }
+    ],
+    health: [
+      {
+        id: 'equipment', name: { en: 'Equipment', ar: 'الأجهزة' }, icon: 'box',
+        roles: ['doctor', 'reception'],
+        fields: [
+          F('name', 'Device', 'الجهاز', 'text', { req: 1 }),
+          F('serial', 'Serial', 'الرقم التسلسلي'),
+          F('place', 'Location', 'الموقع'),
+          F('installed', 'Installed', 'تاريخ التركيب', 'date'),
+          F('service', 'Last service', 'آخر صيانة', 'date'),
+          F('next', 'Next service', 'الصيانة القادمة', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'working', options: opt([['working', 'Working', 'يعمل'], ['service', 'In service', 'قيد الصيانة'], ['fault', 'Faulty', 'معطل'], ['retired', 'Retired', 'خارج الخدمة']]) })
+        ],
+        columns: ['name', 'serial', 'place', 'service', 'next', 'status']
+      },
+      {
+        id: 'bloodbank', name: { en: 'Blood bank', ar: 'بنك الدم' }, icon: 'pill',
+        roles: ['doctor'],
+        fields: [
+          F('type', 'Blood type', 'فصيلة الدم', 'select', { req: 1, options: opt([['apos', 'A+', 'A+'], ['aneg', 'A-', 'A-'], ['bpos', 'B+', 'B+'], ['bneg', 'B-', 'B-'], ['opos', 'O+', 'O+'], ['oneg', 'O-', 'O-'], ['abpos', 'AB+', 'AB+'], ['abneg', 'AB-', 'AB-']]) }),
+          F('units', 'Units', 'عدد الوحدات', 'number', { def: 0 }),
+          F('donor', 'Donor', 'المتبرع'),
+          F('taken', 'Collected', 'تاريخ السحب', 'date'),
+          F('expires', 'Expires', 'تاريخ الانتهاء', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'available', options: opt([['available', 'Available', 'متاح'], ['reserved', 'Reserved', 'محجوز'], ['used', 'Used', 'مستخدم'], ['discarded', 'Discarded', 'مستبعد']]) })
+        ],
+        columns: ['type', 'units', 'donor', 'taken', 'expires', 'status']
+      },
+      {
+        id: 'triage', name: { en: 'Triage queue', ar: 'قائمة الفرز' }, icon: 'alert',
+        roles: ['reception', 'doctor'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('patient', 'Patient', 'المريض', 'ref', { ref: 'patients', req: 1 }),
+          F('arrived', 'Arrived at', 'وقت الوصول', 'time'),
+          F('acuity', 'Priority', 'الأولوية', 'select', { def: 'green', options: opt([['red', 'Immediate', 'فوري'], ['orange', 'Urgent', 'عاجل'], ['yellow', 'Soon', 'قريبًا'], ['green', 'Standard', 'عادي']]) }),
+          F('complaint', 'Complaint', 'الشكوى', 'text'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'waiting', options: opt([['waiting', 'Waiting', 'في الانتظار'], ['seen', 'Being seen', 'تحت الفحص'], ['done', 'Finished', 'انتهى'], ['left', 'Left', 'انصرف']]) })
+        ],
+        columns: ['date', 'patient', 'arrived', 'acuity', 'complaint', 'status']
+      }
+    ],
+    government: [
+      {
+        id: 'assets', name: { en: 'Public assets', ar: 'الأصول العامة' }, icon: 'box',
+        roles: ['officer'],
+        fields: [
+          F('tag', 'Asset tag', 'رقم الأصل', 'text', { req: 1 }),
+          F('name', 'Description', 'الوصف', 'text', { req: 1 }),
+          F('kind', 'Type', 'النوع', 'select', { options: opt([['building', 'Building', 'مبنى'], ['vehicle', 'Vehicle', 'مركبة'], ['it', 'IT equipment', 'أجهزة'], ['furniture', 'Furniture', 'أثاث'], ['land', 'Land', 'أرض']]) }),
+          F('place', 'Location', 'الموقع'),
+          F('value', 'Value', 'القيمة', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'inuse', options: opt([['inuse', 'In use', 'قيد الاستخدام'], ['store', 'In store', 'في المخزن'], ['repair', 'Under repair', 'قيد الإصلاح'], ['disposed', 'Disposed', 'مستبعد']]) })
+        ],
+        columns: ['tag', 'name', 'kind', 'place', 'value', 'status']
+      },
+      {
+        id: 'staff', name: { en: 'Staff', ar: 'الموظفون' }, icon: 'user',
+        roles: ['officer'],
+        fields: [
+          F('name', 'Name', 'الاسم', 'text', { req: 1 }),
+          F('role', 'Role', 'الوظيفة', 'text'),
+          F('unit', 'Unit', 'الوحدة'),
+          F('grade', 'Grade', 'الدرجة'),
+          F('hired', 'Hired on', 'تاريخ التعيين', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'In service', 'على رأس العمل'], ['leave', 'On leave', 'في إجازة'], ['seconded', 'Seconded', 'منتدب'], ['ended', 'Left service', 'انتهت الخدمة']]) })
+        ],
+        columns: ['name', 'role', 'unit', 'grade', 'hired', 'status']
+      },
+      {
+        id: 'budget', name: { en: 'Budget lines', ar: 'بنود الموازنة' }, icon: 'chart',
+        roles: ['officer'],
+        fields: [
+          F('year', 'Year', 'السنة', 'number', { def: 2026 }),
+          F('unit', 'Unit', 'الوحدة', 'text', { req: 1 }),
+          F('line', 'Line', 'البند', 'text', { req: 1 }),
+          F('allocated', 'Allocated', 'المخصص', 'money', { def: 0 }),
+          F('spent', 'Spent', 'المنصرف', 'money', { def: 0 }),
+          F('status', 'Status', 'الحالة', 'select', { def: 'open', options: opt([['open', 'Open', 'مفتوح'], ['closed', 'Closed', 'مغلق'], ['frozen', 'Frozen', 'مجمّد']]) })
+        ],
+        columns: ['year', 'unit', 'line', 'allocated', 'spent', 'status']
+      },
+      {
+        id: 'meetings', name: { en: 'Meetings', ar: 'الاجتماعات' }, icon: 'calendar',
+        roles: ['officer'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('time', 'Time', 'الوقت', 'time'),
+          F('title', 'Title', 'العنوان', 'text', { req: 1 }),
+          F('place', 'Place', 'المكان'),
+          F('attendees', 'Attendees', 'الحضور', 'number', { def: 0 }),
+          F('decisions', 'Decisions', 'القرارات', 'textarea'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'scheduled', options: opt([['scheduled', 'Scheduled', 'مجدول'], ['held', 'Held', 'انعقد'], ['cancelled', 'Cancelled', 'ملغى']]) })
+        ],
+        columns: ['date', 'time', 'title', 'place', 'attendees', 'status']
+      },
+      {
+        id: 'archives', name: { en: 'Archive', ar: 'الأرشيف' }, icon: 'file',
+        roles: ['officer'],
+        fields: [
+          F('ref', 'Reference', 'الرقم', 'text', { req: 1 }),
+          F('title', 'Title', 'العنوان', 'text', { req: 1 }),
+          F('year', 'Year', 'السنة', 'number'),
+          F('place', 'Where kept', 'مكان الحفظ'),
+          F('retention', 'Retain until', 'تاريخ الاستبعاد', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'Active', 'نشط'], ['semi', 'Semi-current', 'شبه نشط'], ['destroyed', 'Destroyed', 'مستبعد']]) })
+        ],
+        columns: ['ref', 'title', 'year', 'place', 'retention', 'status']
+      }
+    ],
+    business: [
+      {
+        id: 'fleet', name: { en: 'Vehicles', ar: 'المركبات' }, icon: 'truck',
+        roles: ['sales'],
+        fields: [
+          F('plate', 'Plate', 'اللوحة', 'text', { req: 1 }),
+          F('model', 'Model', 'الطراز'),
+          F('driver', 'Driver', 'السائق'),
+          F('odometer', 'Odometer', 'العداد', 'number', { def: 0 }),
+          F('service', 'Next service', 'الصيانة القادمة', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'active', options: opt([['active', 'In service', 'قيد التشغيل'], ['shop', 'In workshop', 'في الورشة'], ['idle', 'Idle', 'متوقفة'], ['sold', 'Sold', 'مباعة']]) })
+        ],
+        columns: ['plate', 'model', 'driver', 'odometer', 'service', 'status']
+      },
+      {
+        id: 'quality', name: { en: 'Quality findings', ar: 'ملاحظات الجودة' }, icon: 'alert',
+        roles: ['sales'],
+        fields: [
+          F('date', 'Date', 'التاريخ', 'date', { def: 'today' }),
+          F('area', 'Area', 'المجال', 'text', { req: 1 }),
+          F('finding', 'Finding', 'الملاحظة', 'textarea', { req: 1 }),
+          F('owner', 'Owner', 'المسؤول', 'ref', { ref: 'staff' }),
+          F('due', 'Due', 'تاريخ الاستحقاق', 'date'),
+          F('status', 'Status', 'الحالة', 'select', { def: 'open', options: opt([['open', 'Open', 'مفتوحة'], ['fix', 'Being fixed', 'قيد المعالجة'], ['closed', 'Closed', 'مغلقة']]) })
+        ],
+        columns: ['date', 'area', 'owner', 'due', 'status']
+      }
+    ]
+  };
+
+  var add = {
+    education: education.concat(more.education),
+    health: health.concat(more.health),
+    government: government.concat(more.government),
+    business: business.concat(more.business)
+  };
 
   Object.keys(add).forEach(function (sid) {
     var sec = S.findSector(sid);

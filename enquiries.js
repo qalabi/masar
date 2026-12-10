@@ -157,11 +157,21 @@
 
   /* ---------- the owner's inbox ---------- */
 
+  /* Reading and updating enquiries needs the signed-in user's token, not the publishable
+     key: the table lets anonymous visitors insert and nothing else. */
   function api(path, opt) {
     opt = opt || {};
+    var at = token();
+    if (!at) {
+      var noSession = new Error('no session');
+      noSession.status = 401;
+      return Promise.reject(noSession);
+    }
+    var h = { apikey: KEY, Authorization: 'Bearer ' + at, 'Content-Type': 'application/json' };
+    if (opt.prefer) h.Prefer = opt.prefer;
     return fetch(SB + '/rest/v1/' + path, {
       method: opt.method || 'GET',
-      headers: headers(opt.prefer ? { Prefer: opt.prefer } : null),
+      headers: h,
       body: opt.body
     }).then(function (r) {
       if (!r.ok) {
@@ -284,6 +294,7 @@
           card.className = 'panel enq-item' + (item.handled ? ' is-handled' : '');
           toggle.textContent = item.handled ? tx('Reopen', 'إرجاع') : tx('Mark handled', 'تم التعامل');
           toggle.className = 'btn ' + (item.handled ? 'btn-ghost' : 'btn-primary') + ' btn-sm';
+          toggle.disabled = false;
           paintCount();
         }).catch(function () {
           toggle.disabled = false;

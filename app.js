@@ -1084,6 +1084,8 @@
     var dash = h('a', { href: '#/', class: (location.hash === '#/' || location.hash === '') ? 'is-active' : '' },
       icon('grid'), h('span', { text: t('dashboard') }));
     nav.appendChild(dash);
+    nav.appendChild(h('a', { href: '#/approvals', class: location.hash === '#/approvals' ? 'is-active' : '' },
+      icon('inbox'), h('span', { text: lang() === 'ar' ? 'الاعتمادات' : 'Approvals' })));
     visibleSectors(user).forEach(function (sec) {
       nav.appendChild(h('div', { class: 'side-label', text: sec.name[lang()] || sec.name.en }));
       sec.modules.forEach(function (mod) {
@@ -1785,6 +1787,10 @@
     if (E.canView(user, 'government', 'requests')) stats.appendChild(tile(n({ en: 'Open requests', ar: 'طلبات مفتوحة' }), String(openReq)));
     if (E.canView(user, 'business', 'products')) stats.appendChild(tile(n({ en: 'Items at reorder level', ar: 'أصناف عند حد الطلب' }), String(lowStock)));
     container.appendChild(stats);
+    if (window.Approvals && window.Approvals.panel) {
+      var inbox = window.Approvals.panel();
+      if (inbox) container.appendChild(inbox);
+    }
 
     var grid = h('div', { class: 'sector-grid' });
     sectors.forEach(function (sec) {
@@ -2074,6 +2080,7 @@
   }
 
   M.route([], guard(function (p, c) { dashboard(c); }));
+  M.route(['approvals'], guard(function (p, c) { if (window.Approvals) window.Approvals.view(c); }));
   M.route(['*'], guard(function (p, c) {
     if (p[0] === 'settings') { M.navigate('/settings/workspace'); return; }
     sectorHome(c, p[0]);

@@ -541,7 +541,7 @@ html[data-lang="ar"] .stat-card .k{letter-spacing:0;text-transform:none;font-siz
 .login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
 .login-art{
   background:linear-gradient(160deg,#12233a,#22415f 60%,#2f6b73);color:#e7eef3;
-  padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px;
 }
 .login-art h1{color:#fff;font-size:clamp(1.7rem,3vw,2.5rem);max-width:16em}
 .login-art p{color:#c3d2df;max-width:30em}

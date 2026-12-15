@@ -10,7 +10,7 @@
 
   var NAME = { en: 'Madar', ar: 'مدار' };
   var OLD = { en: 'Masar', ar: 'مسار' };
-  var TEAL = '#20c6b2';
+  var TEAL = '#20C6B2';
   var NAVY = '#123358';
   var TITLE = {
     en: 'Madar — one system for every institution',

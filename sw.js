@@ -1,5 +1,5 @@
 /* service worker عام: صفحات الشبكة أولًا، والملفات الثابتة كاش ثم تحديث بالخلفية. بيانات JSON دايمًا من الشبكة أولًا. */
-const VER = 'v1';
+const VER = 'v2';
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(['./']).catch(() => null)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

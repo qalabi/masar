@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="مدار — Madar"><title>مدار — Madar</title>
-<rect x="4" y="4" width="17.5" height="17.5" rx="4.2" fill="#123358"/>
-<rect x="26.5" y="4" width="17.5" height="17.5" rx="4.2" fill="#123358"/>
-<rect x="4" y="26.5" width="17.5" height="17.5" rx="4.2" fill="#123358"/>
-<rect x="26.5" y="26.5" width="17.5" height="17.5" rx="4.2" fill="#123358"/>
-<circle cx="24" cy="24" r="7.6" fill="#20C6B2"/>
+<circle cx="24" cy="24" r="14.5" fill="none" stroke="#123358" stroke-width="3.6"/>
+<circle cx="24" cy="24" r="6.4" fill="#123358"/>
+<circle cx="35.5" cy="13.5" r="4.2" fill="#20C6B2"/>
 </svg>

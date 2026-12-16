@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="15" fill="#123358"/><rect x="10" y="10" width="18" height="18" rx="4" fill="#fff"/><rect x="36" y="10" width="18" height="18" rx="4" fill="#fff"/><rect x="10" y="36" width="18" height="18" rx="4" fill="#fff"/><rect x="36" y="36" width="18" height="18" rx="4" fill="#fff"/><circle cx="32" cy="32" r="8" fill="#20C6B2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="مدار — Madar"><title>مدار — Madar</title>
+<circle cx="24" cy="24" r="14.5" fill="none" stroke="#123358" stroke-width="3.6"/>
+<circle cx="24" cy="24" r="6.4" fill="#123358"/>
+<circle cx="35.5" cy="13.5" r="4.2" fill="#20C6B2"/>
+</svg>

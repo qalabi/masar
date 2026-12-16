@@ -38,3 +38,13 @@
 .ws-badge.local{color:#0B5C52;background:var(--accent-soft)}
 .brand .brand-mark{width:34px;height:34px;flex:0 0 34px}
 .brand .brand-name{font-family:var(--serif);font-weight:600}
+
+/* طبقة المكوّنات: حافة الفيروزي هي توقيع مدار */
+header,header.top{border-bottom:3px solid var(--id-accent)}
+.kicker{color:#0E6B60;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.card:hover{border-color:var(--id-accent)}
+.btn{border-radius:10px}
+.pill,.tag{border-radius:999px}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+a{color:#0E6B60}

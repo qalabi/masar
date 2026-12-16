@@ -28,8 +28,8 @@
   --line:#DCE3E8;--line-2:#E8EDF1;
   --brand:#123358;--brand-2:#20C6B2;
   --accent:#20C6B2;--accent-soft:#E4F8F4;
-  --sans:'Sora','Reem Kufi',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --serif:'Reem Kufi','Sora',"Iowan Old Style",Palatino,Georgia,serif;
+  --sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --serif:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
 }
 /* الفيروزي فاتح: النص فوقه غامق حتى يُقرأ (تباين 8.4:1 بدل 1.9:1 على الأبيض) */
 .btn-accent{background:var(--accent);color:#062A26}

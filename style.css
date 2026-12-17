@@ -209,7 +209,7 @@ html[data-lang="ar"] .hero-card h3{letter-spacing:0;text-transform:none;font-siz
 .field:last-child{margin-bottom:0}
 .field label,.label{font-size:.85rem;font-weight:650;color:var(--ink-2)}
 .field .hint{font-size:.8rem;color:var(--muted)}
-input[type="text"],input[type="number"],input[type="date"],select,textarea{
+input[type="text"],input[type="number"],input[type="date"],input[type="password"],input[type="tel"],input[type="email"],input[type="time"],input[type="search"],select,textarea{
   font:inherit;font-size:.96rem;color:var(--ink);background:#fff;
   border:1px solid #d7d1c5;border-radius:9px;padding:9px 11px;width:100%;
   min-width:0;

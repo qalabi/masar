@@ -977,7 +977,7 @@
   function optLabel(field, value) {
     if (!field.options) return value;
     var o = field.options.filter(function (x) { return x.v === value; })[0];
-    return o ? (o.label[lang()] || o.label.en) : value;
+    return o ? ((o.label || o.t || {})[lang()] || (o.label || o.t || {}).en || value) : value;
   }
 
   /* ---------- computed values ---------- */
@@ -1289,7 +1289,7 @@
         input = h('select', { id: id });
         input.appendChild(h('option', { value: '', text: '—' }));
         (f.options || []).forEach(function (o) {
-          input.appendChild(h('option', { value: o.v, text: o.label[lang()] || o.label.en, selected: data[f.id] === o.v }));
+          input.appendChild(h('option', { value: o.v, text: (o.label || o.t || {})[lang()] || (o.label || o.t || {}).en || o.v, selected: data[f.id] === o.v }));
         });
         input.value = data[f.id] || '';
       } else if (f.type === 'ref') {

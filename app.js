@@ -67,6 +67,9 @@
     exportXls: { en: 'Export Excel (.xls)', ar: 'تصدير Excel (.xls)' },
     exportPdf: { en: 'Print / PDF', ar: 'طباعة / PDF' },
     print: { en: 'Print', ar: 'طباعة' },
+    recent: { en: 'Recently opened', ar: 'آخر ما فتحته' },
+    recentClear: { en: 'Clear', ar: 'مسح' },
+    searchShortcut: { en: 'Search (Ctrl+K)', ar: 'بحث (Ctrl+K)' },
     showing: { en: 'Showing', ar: 'المعروض' },
     of: { en: 'of', ar: 'من' },
     all: { en: 'All', ar: 'الكل' },
@@ -1121,6 +1124,16 @@
       document.getElementById('side').classList.toggle('open');
     } }));
     bar.appendChild(h('div', { class: 'searchbox' }, icon('search'), input));
+    /* اختصار البحث العالمي Ctrl/⌘+K — زي NetSuite وOdoo */
+    if (!window.__masarSearchKey) {
+      window.__masarSearchKey = true;
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+          var box = document.querySelector('.topbar .searchbox input');
+          if (box) { e.preventDefault(); box.focus(); box.select(); }
+        }
+      });
+    }
     bar.appendChild(h('div', { class: 'spacer' }));
 
     var sw = h('div', { class: 'sector-switch' });
@@ -1805,6 +1818,18 @@
 
   /* ---------- dashboard ---------- */
 
+  /* آخر ما فتحته: زي «Recent» في NetSuite/Odoo — بيفضل في المتصفح، من غير سيرفر */
+  var RECENT_KEY = 'masar:recent:v1';
+  function recentList() {
+    try { var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function pushRecent(hash, label) {
+    if (!hash || !label) return;
+    var a = recentList().filter(function (x) { return x.hash !== hash; });
+    a.unshift({ hash: hash, label: label, at: new Date().toISOString() });
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(a.slice(0, 6))); } catch (e) {}
+  }
+
   function dashboard(container) {
     var user = M.currentUser();
     var s = M.settings();
@@ -1828,6 +1853,26 @@
     if (E.canView(user, 'government', 'requests')) stats.appendChild(tile(n({ en: 'Open requests', ar: 'طلبات مفتوحة' }), String(openReq)));
     if (E.canView(user, 'business', 'products')) stats.appendChild(tile(n({ en: 'Items at reorder level', ar: 'أصناف عند حد الطلب' }), String(lowStock)));
     container.appendChild(stats);
+
+    /* آخر ما فتحته — زيه زي Recent في NetSuite/Odoo */
+    var recents = recentList().filter(function (r) { return r && r.hash && r.label; });
+    if (recents.length) {
+      var panel = h('div', { class: 'panel' },
+        h('div', { class: 'panel-head' },
+          h('h2', { text: t('recent') }),
+          h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: t('recentClear'), onclick: function () {
+            try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+            M.render();
+          } })
+        ),
+        h('div', { class: 'panel-body' },
+          h('div', { class: 'recent-list' }, recents.map(function (r) {
+            return h('a', { class: 'recent-item', href: r.hash, text: r.label });
+          }))
+        )
+      );
+      container.appendChild(panel);
+    }
     if (window.Approvals && window.Approvals.panel) {
       var inbox = window.Approvals.panel();
       if (inbox) container.appendChild(inbox);
@@ -1891,6 +1936,7 @@
     var sec = S.findSector(sectorId), mod = S.findModule(sectorId, moduleId);
     if (!sec || !mod) { M.navigate('/'); return; }
     if (!E.canView(user, sectorId, moduleId)) { container.appendChild(need(user, sectorId, moduleId)); return; }
+    pushRecent('#/' + sectorId + '/' + moduleId, (mod.name[lang()] || mod.name.en) + ' — ' + (sec.name[lang()] || sec.name.en));
     E.listView(container, sec, mod);
   }
 

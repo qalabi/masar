@@ -69,12 +69,15 @@
 
   function memberships() {
     if (!S.session) return Promise.resolve([]);
-    return api('/rest/v1/masar_members?select=site,email,opt_in,created_at&order=created_at').then(function (r) { return (r.ok && r.data) ? r.data : []; });
+    return api('/rest/v1/masar_members?select=site,email,opt_in,confirmed,created_at&order=created_at').then(function (r) { return (r.ok && r.data) ? r.data : []; });
   }
 
+  /* ملاحظة مؤقتة: المشروع دلوقتي mailer_autoconfirm=true، يعني أي إيميل بيتقبل من غير تأكيد.
+     أول ما نضيف خدمة إيميل، التأكيد يرجع إجباري، وأي إيميل غير مؤكد يتحسب «مش جاهز للإرسال» مش «مشترك».
+     عشان كده بنسجّل confirmed من email_confirmed_at مع كل انضمام، والقايمة بتتقري منه مش من وجود الصف. */
   function join(site) {
     if (!S.session) return Promise.resolve({ error: 'no session' });
-    var row = [{ user_id: S.session.user.id, site: site, email: S.session.user.email, opt_in: true }];
+    var row = [{ user_id: S.session.user.id, site: site, email: S.session.user.email, opt_in: true, confirmed: !!S.session.user.email_confirmed_at }];
     return api('/rest/v1/masar_members?on_conflict=user_id,site', { method: 'POST', body: row, headers: { Prefer: 'resolution=merge-duplicates' } })
       .then(function (r) { return r.ok ? { ok: true } : { error: (r.data && (r.data.message || r.data.hint)) || ('HTTP ' + r.status) }; });
   }

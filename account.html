@@ -60,6 +60,7 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
       <div class="av" id="av">؟</div>
       <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
     </div>
+    <p class="muted" id="conf-note" hidden>الإيميل ده لسه <b>غير مؤكد</b>. مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.</p>
     <h2>المواقع</h2>
     <div class="sites" id="sites"></div>
     <h2 style="margin-top:18px">بياناتك</h2>
@@ -77,7 +78,7 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
   </footer>
 </div>
 
-<script src="masar-auth.js?v=1"></script>
+<script src="masar-auth.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -102,12 +103,14 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
     $('who').textContent = email.split('@')[0];
     $('mail').textContent = email;
     $('av').textContent = (email[0] || '؟').toUpperCase();
+    var confirmed = !!(session.user && session.user.email_confirmed_at);
+    $('conf-note').hidden = confirmed;
     A.memberships().then(function (rows) {
       var have = {};
       rows.forEach(function (r) { have[r.site] = r; });
       $('sites').innerHTML = SITES.map(function (s) {
         var joined = !!have[s.id];
-        return '<div class="site"><div><b>' + s.name + '</b><a href="' + s.url + '" target="_blank" rel="noopener">' + s.url.replace('https://', '') + '</a></div>'
+        return '<div class="site"><div><b>' + s.name + '</b><a href="' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
           + (joined ? '<span class="pill">مشترك</span>' : '<button type="button" data-join="' + s.id + '">انضم</button>')
           + '</div>';
       }).join('');

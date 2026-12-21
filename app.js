@@ -1993,6 +1993,54 @@
 
   /* ---------- settings ---------- */
 
+  /* نسخة احتياطية — زي Database backup في Odoo وERPNext: كل بيانات مساحة العمل في ملف JSON واحد.
+     الاستعادة بتسأل الأول، ومش بتمسح أي حاجة غير بعد ما الزائر يوافق. */
+  function backupDump() {
+    var out = { app: 'masar', v: 2, at: new Date().toISOString(), data: {} };
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0) out.data[k.slice(PREFIX.length)] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function backupDownload() {
+    var dump = backupDump();
+    var n = Object.keys(dump.data).length;
+    if (!n) { M.toast(lang() === 'ar' ? 'مفيش بيانات تتحفظ لسه.' : 'There is no data to back up yet.', 'warn'); return; }
+    var blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'masar-backup-' + todayISO() + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode && a.parentNode.removeChild(a); }, 1500);
+    M.toast(lang() === 'ar' ? 'اتنزّل الملف — فيه ' + n + ' مجموعة بيانات.' : 'File downloaded with ' + n + ' data sets.', 'ok');
+  }
+  function backupRestore(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var dump = null;
+      try { dump = JSON.parse(String(fr.result)); } catch (e) {}
+      if (!dump || dump.app !== 'masar' || !dump.data) {
+        M.toast(lang() === 'ar' ? 'الملف ده مش نسخة احتياطية من مسار.' : 'That file is not a Masar backup.', 'warn');
+        return;
+      }
+      var keys = Object.keys(dump.data);
+      var msg = lang() === 'ar'
+        ? 'الاستعادة هتكتب ' + keys.length + ' مجموعة بيانات من النسخة الاحتياطية فوق اللي موجود دلوقتي. تحب نكمل؟'
+        : 'Restoring will write ' + keys.length + ' data sets from the backup over the current ones. Continue?';
+      if (!confirm(msg)) return;
+      try {
+        for (var i = 0; i < keys.length; i++) localStorage.setItem(PREFIX + keys[i], dump.data[keys[i]]);
+      } catch (e) {}
+      M.toast(lang() === 'ar' ? 'تمت الاستعادة.' : 'Restored.', 'ok');
+      location.reload();
+    };
+    fr.readAsText(file);
+  }
+
   function workspaceSettings(container) {
     var user = M.currentUser();
     var s = M.settings();
@@ -2027,6 +2075,12 @@
       h('div', { class: 'panel-head' }, h('h2', { text: lang() === 'ar' ? 'البيانات' : 'Data' })),
       h('div', { class: 'panel-body' },
         h('div', { class: 'row-actions' },
+          h('button', { class: 'btn btn-ghost', type: 'button', text: lang() === 'ar' ? 'نسخة احتياطية (JSON)' : 'Backup (JSON)', onclick: function () { backupDownload(); } }),
+          (function () {
+            var inp = h('input', { type: 'file', accept: 'application/json,.json', style: 'display:none', onchange: function (e) { backupRestore(e.target.files && e.target.files[0]); } });
+            var b = h('button', { class: 'btn btn-ghost', type: 'button', text: lang() === 'ar' ? 'استعادة من ملف' : 'Restore from file', onclick: function () { inp.click(); } });
+            return h('span', { style: 'display:inline-flex' }, b, inp);
+          })(),
           h('button', { class: 'btn btn-ghost', type: 'button', text: t('demo'), onclick: function () {
             window.Custom.seed(); M.toast(t('sampleDone'), 'ok'); M.render();
           } }),

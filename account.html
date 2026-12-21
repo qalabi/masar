@@ -1,0 +1,156 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابك في مجموعة مسار</title>
+<meta name="description" content="حساب واحد لمجموعة مسار: شوف المواقع اللي أنت مشترك فيها، طلّع بياناتك، أو امسح حسابك بنفسك.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#12233a;--ink2:#5b6470;--line:#dfe3e8;--bg:#f7f8f9;--brand:#0f5f4a;--soft:#e9f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0 0 6px}
+h2{font-size:1.02rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--ink2);font-size:.92rem}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.danger{background:#fff;border-color:#c0483c;color:#b3261e;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sites{display:grid;gap:10px;margin-top:6px}
+.site{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.site b{display:block}
+.site a{color:var(--brand);font-size:.9rem}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--brand)}
+.pill.off{background:#f1f2f4;color:var(--ink2)}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:46px;height:46px;border-radius:50%;background:#12233a;color:#fff;display:grid;place-items:center;font-weight:700}
+.msg{min-height:20px;font-size:.9rem;color:#b3261e;margin-top:8px}
+.msg.ok{color:var(--brand)}
+footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">مسار <small>مجموعة مسار</small></a>
+    <button type="button" id="top-btn">دخول</button>
+  </header>
+
+  <div class="card" id="guest">
+    <h1>حساب واحد لكل مواقع المجموعة</h1>
+    <p>بحساب واحد تقدر تدخل على المنتدى ومدقّق ونطاق وحِصن ووظائف والمتجر — بنفس البريد وكلمة السر.</p>
+    <p class="muted">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</p>
+    <div class="row">
+      <button class="primary" type="button" id="signin">دخول</button>
+      <button type="button" id="signup">حساب جديد</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="me">
+      <div class="av" id="av">؟</div>
+      <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
+    </div>
+    <h2>المواقع</h2>
+    <div class="sites" id="sites"></div>
+    <h2 style="margin-top:18px">بياناتك</h2>
+    <p class="muted">قايمة البريد ملكك: تقدر تنزّلها كاملة أو تمسح حسابك من غير ما تكلم حد.</p>
+    <div class="row">
+      <button type="button" id="export">طلّع بياناتي (JSON)</button>
+      <button class="danger" type="button" id="del">امسح حسابي</button>
+      <button type="button" id="out">خروج</button>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <footer>
+    <div>من مجموعة مسار — <a href="./" style="color:var(--brand)">بوابة مسار</a></div>
+  </footer>
+</div>
+
+<script src="masar-auth.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var SITES = [
+    { id: 'jobs',   name: 'وظائف',   url: 'https://qalabi.github.io/jobs-site/' },
+    { id: 'madq',   name: 'مدقّق',   url: 'https://qalabi.github.io/invoice-check/' },
+    { id: 'nitaq',  name: 'نطاق',    url: 'https://qalabi.github.io/channel-frequencies/' },
+    { id: 'hisn',   name: 'حِصن',    url: 'https://qalabi.github.io/hisn/' },
+    { id: 'forum',  name: 'المنتدى', url: 'https://qalabi.github.io/books-forum/' },
+    { id: 'store',  name: 'المتجر',  url: 'https://naseej.pages.dev/' }
+  ];
+  var A = window.MasarAuth;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render(session) {
+    var on = !!session;
+    $('guest').hidden = on;
+    $('panel').hidden = !on;
+    $('top-btn').textContent = on ? 'حسابي' : 'دخول';
+    if (!on) return;
+    var email = (session.user && session.user.email) || '';
+    $('who').textContent = email.split('@')[0];
+    $('mail').textContent = email;
+    $('av').textContent = (email[0] || '؟').toUpperCase();
+    A.memberships().then(function (rows) {
+      var have = {};
+      rows.forEach(function (r) { have[r.site] = r; });
+      $('sites').innerHTML = SITES.map(function (s) {
+        var joined = !!have[s.id];
+        return '<div class="site"><div><b>' + s.name + '</b><a href="' + s.url + '" target="_blank" rel="noopener">' + s.url.replace('https://', '') + '</a></div>'
+          + (joined ? '<span class="pill">مشترك</span>' : '<button type="button" data-join="' + s.id + '">انضم</button>')
+          + '</div>';
+      }).join('');
+      $('sites').querySelectorAll('[data-join]').forEach(function (b) {
+        b.onclick = function () {
+          b.disabled = true;
+          A.join(b.getAttribute('data-join')).then(function (r) {
+            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || 'مش عارف.'; }
+          });
+        };
+      });
+    });
+  }
+
+  A.init().then(function () { render(A.session); });
+  A.onChange(render);
+
+  $('top-btn').onclick = function () { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); };
+  $('signin').onclick = function () { A.open('in'); };
+  $('signup').onclick = function () { A.open('up'); };
+  $('out').onclick = function () { A.signOut(); };
+  $('export').onclick = function () {
+    A.exportData().then(function (data) {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'masar-account-' + Date.now() + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      $('msg2').className = 'msg ok';
+      $('msg2').textContent = 'اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.';
+    });
+  };
+  $('del').onclick = function () {
+    if (!confirm('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟')) return;
+    $('del').disabled = true;
+    A.deleteMe().then(function (r) {
+      $('del').disabled = false;
+      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = 'اتمسح حسابك.'; }
+      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || 'مش عارف أمسح الحساب دلوقتي.'; }
+    });
+  };
+})();
+</script>
+</body>
+</html>

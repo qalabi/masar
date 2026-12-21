@@ -24,7 +24,7 @@
       bar = document.createElement('div');
       bar.setAttribute('role', 'status');
       bar.setAttribute('aria-live', 'polite');
-      bar.style.cssText = 'position:fixed;inset-block-start:12px;inset-inline-start:50%;transform:translateX(-50%);z-index:90;' +
+      bar.style.cssText = 'position:fixed;inset-block-end:18px;inset-inline-start:50%;transform:translateX(-50%);z-index:90;' +
         'max-width:min(92vw,640px);padding:10px 16px;border-radius:12px;font:inherit;font-size:.88rem;line-height:1.5;' +
         'box-shadow:0 10px 30px rgba(10,20,40,.28);text-align:center;transition:opacity .2s ease';
       document.body.appendChild(bar);

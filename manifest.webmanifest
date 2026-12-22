@@ -1,8 +1,8 @@
 {
-  "name": "Masar — one system for every institution",
-  "short_name": "Masar",
-  "lang": "en",
-  "dir": "ltr",
+  "name": "مدار Madar — نظام واحد للمؤسسة كلها",
+  "short_name": "مدار",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

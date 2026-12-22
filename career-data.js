@@ -799,7 +799,7 @@ window.MASAR_CAREER_DATA = {
      "ar": "كتابة تقارير أخطاء واضحة",
      "en": "Writing clear bug reports",
      "tier": "extra",
-     "probe": "design",
+     "probe": "soft",
      "level": 1
     }
    ],
@@ -1045,15 +1045,15 @@ window.MASAR_CAREER_DATA = {
      "ar": "فهم المستخدم والمشكلة",
      "en": "Understanding users and problems",
      "tier": "core",
-     "probe": "design",
-     "level": 2
+     "probe": "soft",
+     "level": 3
     },
     {
      "ar": "كتابة مواصفات ومتطلبات واضحة",
      "en": "Writing clear specs and requirements",
      "tier": "core",
-     "probe": "design",
-     "level": 2
+     "probe": "soft",
+     "level": 3
     },
     {
      "ar": "أولويات ومقاييس نجاح",
@@ -1073,8 +1073,8 @@ window.MASAR_CAREER_DATA = {
      "ar": "العمل مع المطورين والمصممين",
      "en": "Working with engineers and designers",
      "tier": "important",
-     "probe": "design",
-     "level": 2
+     "probe": "soft",
+     "level": 3
     },
     {
      "ar": "فهم تقني للـAPIs والمنصات",
@@ -1087,8 +1087,8 @@ window.MASAR_CAREER_DATA = {
      "ar": "إدارة الإصدارات والتواصل",
      "en": "Release management and communication",
      "tier": "extra",
-     "probe": "design",
-     "level": 2
+     "probe": "soft",
+     "level": 3
     }
    ],
    "stages": [
@@ -1616,6 +1616,68 @@ window.MASAR_CAREER_DATA = {
    "people": 0.6,
    "design": 0.3,
    "data": 0.4
+  }
+ },
+ "workAffinity": {
+  "build": {
+   "backend": 1,
+   "frontend": 1,
+   "qa": 0.5,
+   "devops": 0.6,
+   "security": 0.4,
+   "data-analysis": 0.4,
+   "uiux": 0.5,
+   "product": 0.5
+  },
+  "analyze": {
+   "data-analysis": 1,
+   "product": 0.7,
+   "qa": 0.6,
+   "backend": 0.5,
+   "security": 0.5,
+   "devops": 0.4,
+   "frontend": 0.3,
+   "uiux": 0.3
+  },
+  "design": {
+   "uiux": 1,
+   "frontend": 0.8,
+   "product": 0.6,
+   "qa": 0.3,
+   "backend": 0.2,
+   "data-analysis": 0.3,
+   "devops": 0.1,
+   "security": 0.1
+  },
+  "operate": {
+   "devops": 1,
+   "security": 0.8,
+   "qa": 0.6,
+   "backend": 0.5,
+   "data-analysis": 0.3,
+   "frontend": 0.3,
+   "uiux": 0.1,
+   "product": 0.2
+  },
+  "protect": {
+   "security": 1,
+   "devops": 0.8,
+   "qa": 0.6,
+   "backend": 0.5,
+   "data-analysis": 0.3,
+   "frontend": 0.2,
+   "uiux": 0.1,
+   "product": 0.2
+  },
+  "assure": {
+   "qa": 1,
+   "data-analysis": 0.6,
+   "devops": 0.6,
+   "security": 0.6,
+   "backend": 0.5,
+   "frontend": 0.5,
+   "product": 0.5,
+   "uiux": 0.4
   }
  },
  "likeBonus": {

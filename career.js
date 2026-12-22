@@ -63,7 +63,9 @@
 
   /* ---------- التقييم ---------- */
   function probes(A) {
-    return { prog: +A.prog, db: +A.db, net: +A.net, design: +A.design, math: +A.math };
+    /* soft = مهارات التعامل والتوثيق والتواصل، مبنية على إجابة «طريقة الشغل» */
+    var soft = A.style === 'people' ? 3 : A.style === 'mix' ? 2 : 1;
+    return { prog: +A.prog, db: +A.db, net: +A.net, design: +A.design, math: +A.math, soft: soft };
   }
 
   function hoursFit(hours, intensity) {
@@ -73,11 +75,16 @@
     return intensity === 1 ? 1 : intensity === 2 ? 0.75 : 0.6;
   }
 
-  function styleFit(traits, work) {
+  function styleFit(career, work) {
+    var traits = career.traits || {};
     var w = (D.traitByWork || {})[work] || { code: 0.5, people: 0.5, design: 0.5, data: 0.5 };
     var keys = ['code', 'people', 'design', 'data'], sum = 0;
     keys.forEach(function (k) { sum += Math.abs((traits[k] || 0) - (w[k] || 0)); });
-    return Math.max(0, 1 - sum / keys.length);
+    var shape = Math.max(0, 1 - sum / keys.length);
+    /* نوع الشغل اللي اختاره (بناء/تحليل/تصميم/تشغيل/حماية/تأكيد) بيوزن المسار مباشرة */
+    var aff = ((D.workAffinity || {})[work] || {})[career.id];
+    if (aff == null) aff = 0.5;
+    return shape * (0.4 + 0.6 * aff);
   }
 
   function missingFor(career, A) {
@@ -109,7 +116,7 @@
     var like = ((D.likeBonus || {})[A.like] || {})[career.id] || 0;
     var field = ((D.fieldBonus || {})[A.field] || {})[career.id] || 0;
     var interest = 0.6 * like + 0.4 * field;
-    var style = styleFit(career.traits || {}, A.work);
+    var style = styleFit(career, A.work);
     var hours = hoursFit(+A.hours, career.intensity || 2);
     var goal = (career.goal || {})[A.goal] || 0.5;
     var english = +A.english >= (career.english || 1) ? 1 : 0.72;
@@ -462,7 +469,7 @@
       var json = JSON.stringify(buildJSON(R), null, 2);
       html += '<div class="panel-x"><h3>' + T('النتيجة كـJSON', 'The result as JSON') + '</h3><p class="sub">' +
         T('نفس الشكل الثابت: career وfit_score وreasons وmissing_skills وplan.', 'The fixed shape: career, fit_score, reasons, missing_skills, plan.') + '</p>' +
-        '<div class="jsonbox"><button class="copy" type="button" id="copy">' + T('انسخ', 'Copy') + '</button><pre id="json">' + esc(json) + '</pre></div></div>';
+        '<div class="jsonbox"><button class="copy" type="button" id="copy">' + T('انسخ', 'Copy') + '</button><pre id="json" dir="ltr">' + esc(json) + '</pre></div></div>';
     }
 
     html += '<p class="note">' + T('الخطة إرشادية مش ضمان وظيفي، ومفيش توصيات دينية أو نفسية أو مالية.', 'The plan is guidance, not a job guarantee. No religious, psychological or financial advice.') + '</p>';

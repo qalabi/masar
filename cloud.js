@@ -9,6 +9,8 @@
   var PREFIX = 'masar.v2.';
 
   var s = readSession();
+  /* لحد ما أول سحب يخلص، مفيش دفع للسيرفر: الدفع قبل السحب بيمسح نسخة السيرفر */
+  if (s) window.__madarReady = false;
   var timer = null, busy = false, lastSync = null, lastErr = '', panel = null;
   var dead = false;
   /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
@@ -119,6 +121,7 @@
 
   function pull() {
     if (!s || !M()) return Promise.resolve(0);
+    window.__madarReady = false;
     return api('madar_workspaces?select=data&user_id=eq.' + encodeURIComponent(s.uid)).then(function (rows) {
       var remote = (rows && rows[0] && rows[0].data) || {};
       var local = snapshot(), merged = {}, k;
@@ -145,6 +148,7 @@
         });
         return changed;
       }).catch(function () { return changed; }).then(function (c) {
+        window.__madarReady = true;
         return push(true).then(function () { return c; });
       });
     });

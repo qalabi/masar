@@ -650,7 +650,14 @@
       var b = e.target && e.target.closest ? e.target.closest('#retest') : null;
       if (!b) return;
       var f = document.getElementById('career-form');
-      if (f) f.reset();
+      if (f) {
+        /* الحاوية مش <form> حقيقي، فـreset مش موجودة دايمًا: نصفّر الحقول بأنفسنا */
+        if (typeof f.reset === 'function') f.reset();
+        else {
+          Array.prototype.forEach.call(f.querySelectorAll('input[type=radio], input[type=checkbox]'), function (i) { i.checked = false; });
+          Array.prototype.forEach.call(f.querySelectorAll('input[type=text], input[type=number], textarea'), function (i) { i.value = ''; });
+        }
+      }
       state.ranked = null;
       var res = document.getElementById('result');
       if (res) res.hidden = true;

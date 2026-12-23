@@ -133,7 +133,20 @@
           changed++;
         }
       }
-      return push(true).then(function () { return changed; });
+      /* كل قسم بيقرا سجلاته من جدول القطاع بتاعه */
+      return api('madar_sector_data?select=sector,data&owner_id=eq.' + encodeURIComponent(s.uid)).then(function (rows2) {
+        (rows2 || []).forEach(function (r) {
+          if (r.sector === '_meta') {
+            if (r.data && r.data.settings) { M().store.set('settings', r.data.settings); changed++; }
+            return;
+          }
+          var d = r.data || {};
+          Object.keys(d).forEach(function (mod) { M().store.set('data.' + r.sector + '.' + mod, d[mod]); changed++; });
+        });
+        return changed;
+      }).catch(function () { return changed; }).then(function (c) {
+        return push(true).then(function () { return c; });
+      });
     });
   }
 

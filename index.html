@@ -106,10 +106,37 @@ small,.note,.muted{font-size:13px}
         <p data-i18n-lang="en"><b>Madar</b> — one system for the whole institution: education, health, government and business in one account, in Arabic and English.</p>
         <p data-i18n-lang="ar"><b>مدار</b> — نظام واحد للمؤسسة كلها: التعليم والصحة والحكومة والأعمال في حساب واحد، بالعربي والإنجليزي.</p>
       </div>
-      <h2 data-i18n-lang="en">Sign in</h2>
-      <h2 data-i18n-lang="ar">تسجيل الدخول</h2>
-      <p class="small muted" data-cloud-hide="1" data-i18n-lang="en">Create the workspace once, then add your team with a role for each section. It runs in this browser; signing in to sync opens it on your other devices.</p>
-      <p class="small muted" data-cloud-hide="1" data-i18n-lang="ar">أنشئ مساحة العمل مرة، ثم أضف فريقك بدور لكل قسم. بتشتغل في المتصفح ده، ولما تسجّل الدخول للمزامنة تفتح على أجهزتك التانية.</p>
+      <h2 data-i18n-lang="en">Sign in with a real account</h2>
+      <h2 data-i18n-lang="ar">دخول بحساب حقيقي</h2>
+      <p class="small muted" data-i18n-lang="en">Email and password. Your institution's records are kept in your account on the server, each section in its own table, and open on any device.</p>
+      <p class="small muted" data-i18n-lang="ar">بريد وكلمة سر. سجلات مؤسستك بتتحفظ في حسابك على السيرفر، وكل قسم في جدوله، وتفتح على أي جهاز.</p>
+      <form id="form-real" autocomplete="on">
+        <div class="field">
+          <label for="ra-email" data-i18n-lang="en">Email</label>
+          <label for="ra-email" data-i18n-lang="ar">البريد</label>
+          <input id="ra-email" type="email" dir="ltr" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="ra-pass" data-i18n-lang="en">Password (6 characters or more)</label>
+          <label for="ra-pass" data-i18n-lang="ar">كلمة السر (٦ حروف على الأقل)</label>
+          <input id="ra-pass" type="password" dir="ltr" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="ra-inst" data-i18n-lang="en">Institution name (new accounts only)</label>
+          <label for="ra-inst" data-i18n-lang="ar">اسم المؤسسة (للحساب الجديد بس)</label>
+          <input id="ra-inst" type="text" autocomplete="organization">
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%" id="ra-in" data-i18n-lang="en">Sign in</button>
+        <button class="btn btn-primary" type="submit" style="width:100%" id="ra-in-ar" data-i18n-lang="ar">دخول</button>
+        <button class="btn btn-ghost" type="button" style="width:100%;margin-top:8px" id="ra-up" data-i18n-lang="en">Create a real account</button>
+        <button class="btn btn-ghost" type="button" style="width:100%;margin-top:8px" id="ra-up-ar" data-i18n-lang="ar">أنشئ حسابًا حقيقيًا</button>
+        <div id="ra-msg" class="small" style="margin-top:10px;min-height:18px"></div>
+      </form>
+
+      <h3 style="margin:18px 0 4px" data-i18n-lang="en">Demo sign-in</h3>
+      <h3 style="margin:18px 0 4px" data-i18n-lang="ar">دخول تجريبي</h3>
+      <p class="small muted" data-cloud-hide="1" data-i18n-lang="en">A workspace on this browser only, no email. The sample data stays as it is.</p>
+      <p class="small muted" data-cloud-hide="1" data-i18n-lang="ar">مساحة عمل على المتصفح ده بس، من غير بريد. البيانات التجريبية زي ما هي.</p>
 
       <div class="login-tabs" role="tablist">
         <button type="button" id="tab-signin" role="tab" aria-selected="true" data-i18n-lang="en">Sign in</button>
@@ -202,7 +229,8 @@ small,.note,.muted{font-size:13px}
   <script src="catalog.js?v=21"></script>
   <script src="catalog2.js?v=21"></script>
   <script src="balance.js?v=21"></script>
-  <script src="cloud.js?v=21"></script>
+  <script src="cloud.js?v=22"></script>
+  <script src="account.js?v=1"></script>
   <script src="screens.js?v=21"></script>
   <script src="approvals.js?v=21"></script>
   <script src="enquiries.js?v=21"></script>

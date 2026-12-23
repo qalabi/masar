@@ -366,7 +366,8 @@
     if (!s) return Promise.resolve(false);
     var payload = {
       'masar.v2.career.progress': readJSON(LS.progress, {}),
-      'masar.v2.career.last': readJSON(LS.last, null)
+      'masar.v2.career.last': readJSON(LS.last, null),
+      'masar.v2.career.answers': readJSON(LS.answers, null)
     };
     return rest('madar_workspaces?select=data&user_id=eq.' + encodeURIComponent(s.uid)).then(function (rows) {
       var data = (rows && rows[0] && rows[0].data) || {};
@@ -643,6 +644,19 @@
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang'), true); if (state.ranked) renderResult(); });
     });
     document.addEventListener('masar:lang', function () { if (state.ranked) renderResult(); });
+
+    /* زرار إعادة الاختبار بيتعاد رسمه مع كل نتيجة، فالتفويض هنا بيضمن إنه يشتغل دايمًا */
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('#retest') : null;
+      if (!b) return;
+      var f = document.getElementById('career-form');
+      if (f) f.reset();
+      state.ranked = null;
+      var res = document.getElementById('result');
+      if (res) res.hidden = true;
+      var t = document.getElementById('test');
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     var form = document.getElementById('career-form');
     if (form) {

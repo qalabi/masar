@@ -29,10 +29,10 @@
   function paint(box) {
     var lead = box.querySelector('[data-notice-lead]');
     var body = box.querySelector('[data-notice-body]');
-    if (lead) lead.textContent = tx('Sample prototype. ', 'نموذج تجريبي. ');
+    if (lead) lead.textContent = tx('Two ways in. ', 'طريقتين للدخول. ');
     if (body) body.textContent = tx(
-      'All records are fictitious examples. Sign in and the workspace is saved to your account; without signing in it stays in this browser. Do not enter real patient, student or citizen data.',
-      'كل السجلات أمثلة افتراضية. لو سجّلت دخولك مساحة العمل بتتحفظ في حسابك، ومن غير تسجيل دخول بتفضل في المتصفح ده. لا تُدخل بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
+      'Demo sign-in opens sample records that stay in this browser. A real account keeps your institution\u2019s records in your account on the server, one table per section, and opens them on any device. The sample records are still examples, not real patient, student or citizen data.',
+      'الدخول التجريبي بيفتح سجلات أمثلة بتفضل على المتصفح ده. الحساب الحقيقي بيحفظ سجلات مؤسستك في حسابك على السيرفر، جدول لكل قسم، وبتفتح على أي جهاز. سجلات الأمثلة تفضل أمثلة، مش بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
     );
   }
 

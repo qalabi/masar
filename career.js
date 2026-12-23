@@ -379,6 +379,35 @@
     }).then(function () { return true; });
   }
 
+  /* بنقرا نسخة الحساب الأول: التقدم اللي اتحفظ على جهاز تاني لازم يرجع هنا */
+  function loadCloud() {
+    var s = session();
+    if (!s || !s.at || !s.uid) return Promise.resolve(false);
+    return rest('madar_workspaces?select=data&user_id=eq.' + encodeURIComponent(s.uid)).then(function (rows) {
+      var data = (rows && rows[0] && rows[0].data) || {};
+      var changed = false;
+      ['masar.v2.career.progress', 'masar.v2.career.last', 'masar.v2.career.answers'].forEach(function (k) {
+        if (data[k] === undefined || data[k] === null) return;
+        var local = readJSON(k, null);
+        if (JSON.stringify(local) === JSON.stringify(data[k])) return;
+        var remoteT = (data[k] && data[k].updated) || (data[k] && data[k].at) || '';
+        var localT = (local && local.updated) || (local && local.at) || '';
+        if (!local || String(remoteT) >= String(localT)) { writeJSON(k, data[k]); changed = true; }
+      });
+      return changed;
+    }).catch(function () { return false; });
+  }
+
+  function applyLoaded() {
+    var last = readJSON(LS.last, null);
+    if (!last || !last.career) return;
+    var ans = readJSON(LS.answers, null);
+    if (!ans) return;
+    state.answers = ans;
+    try { state.ranked = rankAll(ans); } catch (e) { state.ranked = null; }
+    if (state.ranked) renderResult();
+  }
+
   /* ---------- التقدم ---------- */
   function progressOf(careerId) {
     var all = readJSON(LS.progress, {});
@@ -562,7 +591,8 @@
     var p = mode === 'up'
       ? authPost('signup', { email: mail, password: pass })
       : authPost('token?grant_type=password', { email: mail, password: pass });
-    p.then(function (j) { adopt(j, mail); return saveCloud(); })
+    p.then(function (j) { adopt(j, mail); return loadCloud(); })
+      .then(function (changed) { if (changed) applyLoaded(); return saveCloud(); })
       .then(function () { renderResult(); })
       .catch(function (e) {
         if (msg) { msg.className = 'msg bad'; msg.textContent = e.message || T('حصل خطأ', 'Something went wrong'); }
@@ -608,6 +638,7 @@
   /* ---------- التشغيل ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang(), false);
+    if (signedIn()) loadCloud().then(function (changed) { if (changed) applyLoaded(); }).catch(function () {});
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang'), true); if (state.ranked) renderResult(); });
     });

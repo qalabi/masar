@@ -189,7 +189,7 @@
     var set = store().set, remove = store().remove, wipe = store().wipe;
     function watch(k) {
       if (pulling) return;
-      if (window.__madarReady === false) return;
+      if (window.__madarSync && window.__madarSync !== 'ready') return;
       var p = String(k || '').split('.');
       if (p[0] === 'data' && p[1]) { if (me) queuePush(p[1]); else if (cloud()) queuePush(p[1], true); }
       else if (k === 'settings' && !me && cloud()) queuePush('_meta', true);

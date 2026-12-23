@@ -9,11 +9,17 @@
   var PREFIX = 'masar.v2.';
 
   var s = readSession();
-  /* لحد ما أول سحب يخلص، مفيش دفع للسيرفر: الدفع قبل السحب بيمسح نسخة السيرفر */
+  /* حالة المزامنة: pending = بنسحب، ready = نقدر نكتب، failed = السحب ما تمّش فمفيش كتابة.
+     قاعدة: مفيش كتابة على السيرفر قبل ما نعرف إن السحب تم. الكتابة على العميان بتمسح نسخة السيرفر. */
+  window.__madarSync = s ? 'pending' : 'ready';
   if (s) {
-    window.__madarReady = false;
-    /* أمان: لو السحب ما خلصش لأي سبب، الدفع يرجع بعد ٨ ثواني بدل ما الحفظ يتقفل خالص */
-    setTimeout(function () { window.__madarReady = true; }, 8000);
+    setTimeout(function () {
+      if (window.__madarSync === 'pending') {
+        window.__madarSync = 'failed';
+        paint('err');
+        warnStuck();
+      }
+    }, 20000);
   }
   var timer = null, busy = false, lastSync = null, lastErr = '', panel = null;
   var dead = false;
@@ -103,6 +109,8 @@
 
   function push(immediate) {
     if (!s || dead || !M()) return Promise.resolve();
+    /* مفيش كتابة قبل ما نعرف إن السحب تم */
+    if (window.__madarSync !== 'ready') return Promise.resolve();
     if (!immediate) {
       clearTimeout(timer);
       timer = setTimeout(function () { push(true); }, 1600);
@@ -125,7 +133,7 @@
 
   function pull() {
     if (!s || !M()) return Promise.resolve(0);
-    window.__madarReady = false;
+    if (window.__madarSync !== 'ready') window.__madarSync = 'pending';
     return api('madar_workspaces?select=data&user_id=eq.' + encodeURIComponent(s.uid)).then(function (rows) {
       var remote = (rows && rows[0] && rows[0].data) || {};
       var local = snapshot(), merged = {}, k;
@@ -152,8 +160,14 @@
         });
         return changed;
       }).catch(function () { return changed; }).then(function (c) {
-        window.__madarReady = true;
+        window.__madarSync = 'ready';
+        hideStuck();
         return push(true).then(function () { return c; });
+      }).catch(function (e) {
+        window.__madarSync = 'failed';
+        paint('err');
+        warnStuck();
+        throw e;
       });
     });
   }
@@ -292,6 +306,24 @@
     if (outBtn) outBtn.addEventListener('click', function () {
       s = null; writeSession(null); d.remove(); paint();
     });
+  }
+
+  /* ---------- تنبيه وقف الحفظ ---------- */
+  function warnStuck() {
+    var id = 'madar-sync-stuck';
+    if (document.getElementById(id)) return;
+    var d = document.createElement('div');
+    d.id = id;
+    d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;inset-block-end:64px;inset-inline-start:50%;transform:translateX(-50%);z-index:9500;max-width:min(94vw,560px);'
+      + 'background:#8c1d13;color:#fff;border-radius:12px;padding:12px 16px;font:600 13px/1.6 system-ui,Tahoma,sans-serif;text-align:center;box-shadow:0 10px 30px #0003';
+    d.textContent = t('بياناتك ما اتسحبتش من السيرفر، فالحفظ متوقف دلوقتي. اللي بتكتبه محفوظ على الجهاز. اضغط «زامن الآن» أو حدّث الصفحة.',
+      'Your data could not be loaded from the server, so saving is paused. What you type stays on this device. Press "Sync now" or reload the page.');
+    document.body.appendChild(d);
+  }
+  function hideStuck() {
+    var d = document.getElementById('madar-sync-stuck');
+    if (d) d.remove();
   }
 
   /* ---------- التشغيل ---------- */

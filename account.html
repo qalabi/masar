@@ -35,22 +35,29 @@ button.danger{background:#fff;border-color:#c0483c;color:#b3261e;font-weight:700
 .msg{min-height:20px;font-size:.9rem;color:#b3261e;margin-top:8px}
 .msg.ok{color:var(--brand)}
 footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
+html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang="en"]{display:none !important}
+.langsw{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.langsw button{border:0;background:none;padding:5px 11px;border-radius:999px;font-size:.82rem;color:var(--ink2)}
+.langsw button[aria-pressed="true"]{background:var(--soft);color:var(--brand);font-weight:700}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="./">مسار <small>مجموعة مسار</small></a>
-    <button type="button" id="top-btn">دخول</button>
+    <a class="brand" href="./"><span data-i18n-lang="en">Masar <small>Masar group</small></span><span data-i18n-lang="ar">مسار <small>مجموعة مسار</small></span></a>
+    <div class="row" style="gap:8px">
+      <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><button type="button" data-set-lang="en">EN</button></div>
+      <button type="button" id="top-btn" data-i18n-lang="ar">دخول</button><button type="button" id="top-btn2" data-i18n-lang="en">Sign in</button>
+    </div>
   </header>
 
   <div class="card" id="guest">
-    <h1>حساب واحد لكل مواقع المجموعة</h1>
-    <p>بحساب واحد تقدر تدخل على المنتدى ومدقّق ونطاق وحِصن ووظائف والمتجر — بنفس البريد وكلمة السر.</p>
-    <p class="muted">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</p>
+    <h1><span data-i18n-lang="ar">حساب واحد لكل مواقع المجموعة</span><span data-i18n-lang="en">One account across the group sites</span></h1>
+    <p><span data-i18n-lang="ar">بحساب واحد تقدر تدخل على المنتدى ومدقّق ونطاق وحِصن ووظائف والمتجر — بنفس البريد وكلمة السر.</span><span data-i18n-lang="en">With one account you can sign in to the forum, Mudaqqiq, Nitaq, Hisn, Jobs and the store — same email and password.</span></p>
+    <p class="muted"><span data-i18n-lang="ar">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</span><span data-i18n-lang="en">The sites you join appear here, and your email is kept in one list you can export or delete yourself at any time.</span></p>
     <div class="row">
-      <button class="primary" type="button" id="signin">دخول</button>
-      <button type="button" id="signup">حساب جديد</button>
+      <button class="primary" type="button" id="signin"><span data-i18n-lang="ar">دخول</span><span data-i18n-lang="en">Sign in</span></button>
+      <button type="button" id="signup"><span data-i18n-lang="ar">حساب جديد</span><span data-i18n-lang="en">New account</span></button>
     </div>
     <div class="msg" id="msg"></div>
   </div>
@@ -60,21 +67,21 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
       <div class="av" id="av">؟</div>
       <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
     </div>
-    <p class="muted" id="conf-note" hidden>الإيميل ده لسه <b>غير مؤكد</b>. مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.</p>
-    <h2>المواقع</h2>
+    <p class="muted" id="conf-note" hidden><span data-i18n-lang="ar">الإيميل ده لسه <b>غير مؤكد</b>. مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.</span><span data-i18n-lang="en">This email is <b>not confirmed</b> yet. You will not get any mail from us until it is — the account works normally.</span></p>
+    <h2><span data-i18n-lang="ar">المواقع</span><span data-i18n-lang="en">Sites</span></h2>
     <div class="sites" id="sites"></div>
-    <h2 style="margin-top:18px">بياناتك</h2>
-    <p class="muted">قايمة البريد ملكك: تقدر تنزّلها كاملة أو تمسح حسابك من غير ما تكلم حد.</p>
+    <h2 style="margin-top:18px"><span data-i18n-lang="ar">بياناتك</span><span data-i18n-lang="en">Your data</span></h2>
+    <p class="muted"><span data-i18n-lang="ar">قايمة البريد ملكك: تقدر تنزّلها كاملة أو تمسح حسابك من غير ما تكلم حد.</span><span data-i18n-lang="en">The email list is yours: you can export it whole, or delete your account without asking anyone.</span></p>
     <div class="row">
-      <button type="button" id="export">طلّع بياناتي (JSON)</button>
-      <button class="danger" type="button" id="del">امسح حسابي</button>
-      <button type="button" id="out">خروج</button>
+      <button type="button" id="export"><span data-i18n-lang="ar">طلّع بياناتي (JSON)</span><span data-i18n-lang="en">Export my data (JSON)</span></button>
+      <button class="danger" type="button" id="del"><span data-i18n-lang="ar">امسح حسابي</span><span data-i18n-lang="en">Delete my account</span></button>
+      <button type="button" id="out"><span data-i18n-lang="ar">خروج</span><span data-i18n-lang="en">Sign out</span></button>
     </div>
     <div class="msg" id="msg2"></div>
   </div>
 
   <footer>
-    <div>من مجموعة مسار — <a href="./" style="color:var(--brand)">بوابة مسار</a></div>
+    <div><span data-i18n-lang="ar">من مجموعة مسار — <a href="./" style="color:var(--brand)">بوابة مسار</a></span><span data-i18n-lang="en">From the Masar group — <a href="./" style="color:var(--brand)">Masar portal</a></span></div>
   </footer>
 </div>
 
@@ -82,13 +89,36 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
 <script>
 (function () {
   'use strict';
+  var LANG = (function () {
+    var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'ar') return q;
+    var keys = ['masar-lang', 'masar:lang', 'lang'];
+    for (var i = 0; i < keys.length; i++) {
+      try { var v = localStorage.getItem(keys[i]); if (v === 'en' || v === 'ar') return v; } catch (e) {}
+    }
+    return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  })();
+  function T(a, b) { return LANG === 'en' ? b : a; }
+  function applyLang(l) {
+    LANG = l === 'ar' ? 'ar' : 'en';
+    var h = document.documentElement;
+    h.setAttribute('data-lang', LANG); h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+    try { localStorage.setItem('masar-lang', LANG); } catch (e) {}
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === LANG));
+    });
+    document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', T('حساب واحد لمجموعة مسار: شوف المواقع اللي أنت مشترك فيها، طلّع بياناتك، أو امسح حسابك بنفسك.', 'One account for the Masar group: see the sites you joined, export your data, or delete your account yourself.'));
+    render(window.MasarAuth && window.MasarAuth.session);
+  }
   var SITES = [
-    { id: 'jobs',   name: 'وظائف',   url: 'https://qalabi.github.io/jobs-site/' },
-    { id: 'madq',   name: 'مدقّق',   url: 'https://qalabi.github.io/invoice-check/' },
-    { id: 'nitaq',  name: 'نطاق',    url: 'https://qalabi.github.io/channel-frequencies/' },
-    { id: 'hisn',   name: 'حِصن',    url: 'https://qalabi.github.io/hisn/' },
-    { id: 'forum',  name: 'المنتدى', url: 'https://qalabi.github.io/books-forum/' },
-    { id: 'store',  name: 'المتجر',  url: 'https://naseej.pages.dev/' }
+    { id: 'jobs',   name: 'وظائف',   nameEn: 'Jobs',      url: 'https://qalabi.github.io/jobs-site/' },
+    { id: 'madq',   name: 'مدقّق',   nameEn: 'Mudaqqiq',  url: 'https://qalabi.github.io/invoice-check/' },
+    { id: 'nitaq',  name: 'نطاق',    nameEn: 'Nitaq',     url: 'https://qalabi.github.io/channel-frequencies/' },
+    { id: 'hisn',   name: 'حِصن',    nameEn: 'Hisn',      url: 'https://qalabi.github.io/hisn/' },
+    { id: 'forum',  name: 'المنتدى', nameEn: 'Forum',     url: 'https://qalabi.github.io/books-forum/' },
+    { id: 'store',  name: 'المتجر',  nameEn: 'Store',     url: 'https://naseej.pages.dev/' }
   ];
   var A = window.MasarAuth;
   var $ = function (id) { return document.getElementById(id); };
@@ -97,7 +127,10 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
     var on = !!session;
     $('guest').hidden = on;
     $('panel').hidden = !on;
-    $('top-btn').textContent = on ? 'حسابي' : 'دخول';
+    var tb = on ? T('حسابي', 'My account') : T('دخول', 'Sign in');
+    $('top-btn').textContent = tb; if ($('top-btn2')) $('top-btn2').textContent = tb;
+    if ($('top-btn2')) $('top-btn2').style.display = LANG === 'en' ? '' : 'none';
+    $('top-btn').style.display = LANG === 'en' ? 'none' : '';
     if (!on) return;
     var email = (session.user && session.user.email) || '';
     $('who').textContent = email.split('@')[0];
@@ -110,25 +143,31 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
       rows.forEach(function (r) { have[r.site] = r; });
       $('sites').innerHTML = SITES.map(function (s) {
         var joined = !!have[s.id];
-        return '<div class="site"><div><b>' + s.name + '</b><a href="' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
-          + (joined ? '<span class="pill">مشترك</span>' : '<button type="button" data-join="' + s.id + '">انضم</button>')
+        return '<div class="site"><div><b>' + T(s.name, s.nameEn) + '</b><a href="' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
+          + (joined ? '<span class="pill">' + T('مشترك', 'Joined') + '</span>' : '<button type="button" data-join="' + s.id + '">' + T('انضم', 'Join') + '</button>')
           + '</div>';
       }).join('');
       $('sites').querySelectorAll('[data-join]').forEach(function (b) {
         b.onclick = function () {
           b.disabled = true;
           A.join(b.getAttribute('data-join')).then(function (r) {
-            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || 'مش عارف.'; }
+            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('مش عارف.', 'Not sure.'); }
           });
         };
       });
     });
   }
 
+  applyLang(LANG);
   A.init().then(function () { render(A.session); });
   A.onChange(render);
 
-  $('top-btn').onclick = function () { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); };
+  function topClick() { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); }
+  $('top-btn').onclick = topClick;
+  if ($('top-btn2')) $('top-btn2').onclick = topClick;
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang')); });
+  });
   $('signin').onclick = function () { A.open('in'); };
   $('signup').onclick = function () { A.open('up'); };
   $('out').onclick = function () { A.signOut(); };
@@ -141,16 +180,16 @@ footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       $('msg2').className = 'msg ok';
-      $('msg2').textContent = 'اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.';
+      $('msg2').textContent = T('اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.', 'A file with your account and the sites you joined has been downloaded.');
     });
   };
   $('del').onclick = function () {
-    if (!confirm('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟')) return;
+    if (!confirm(T('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟', 'Your account and all your memberships across the group sites will be deleted permanently. Are you sure?'))) return;
     $('del').disabled = true;
     A.deleteMe().then(function (r) {
       $('del').disabled = false;
-      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = 'اتمسح حسابك.'; }
-      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || 'مش عارف أمسح الحساب دلوقتي.'; }
+      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = T('اتمسح حسابك.', 'Your account has been deleted.'); }
+      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('مش عارف أمسح الحساب دلوقتي.', 'Could not delete the account right now.'); }
     });
   };
 })();

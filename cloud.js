@@ -10,7 +10,11 @@
 
   var s = readSession();
   /* لحد ما أول سحب يخلص، مفيش دفع للسيرفر: الدفع قبل السحب بيمسح نسخة السيرفر */
-  if (s) window.__madarReady = false;
+  if (s) {
+    window.__madarReady = false;
+    /* أمان: لو السحب ما خلصش لأي سبب، الدفع يرجع بعد ٨ ثواني بدل ما الحفظ يتقفل خالص */
+    setTimeout(function () { window.__madarReady = true; }, 8000);
+  }
   var timer = null, busy = false, lastSync = null, lastErr = '', panel = null;
   var dead = false;
   /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،

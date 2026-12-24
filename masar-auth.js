@@ -5,7 +5,7 @@
   'use strict';
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
-  var SK = 'masar.session';
+  var SK = 'madar.session'; /* حساب مدار منفصل عن باقي المواقع */
   var S = { session: null, cbs: [] };
   var L = function (ar, en) { return (document.documentElement.lang === 'en') ? en : ar; };
 
@@ -47,12 +47,34 @@
     return Promise.resolve(s);
   }
 
+
+  /* ---------- فصل الحساب: كل حساب بيتسجّل على التطبيق اللي اتعمل فيه ---------- */
+  var APP = 'madar';
+  function gate(app) {
+    if (!S.session || !S.session.user) return Promise.resolve({ error: L('تعذّر التحقق من الحساب.', 'Could not check the account.') });
+    var uid = S.session.user.id;
+    return api('/rest/v1/app_accounts?select=app&user_id=eq.' + uid).then(function (r) {
+      if (!r.ok) return { error: L('تعذّر التحقق من الحساب.', 'Could not check the account.') };
+      var rows = r.data || [];
+      if (rows.length && rows[0].app !== app) {
+        signOut();
+        return { error: L('الحساب ده مش حساب مدار. مدار ليه حساباته لوحده — استخدم حساب مدار أو اعمل واحد جديد.',
+                          'This is not a Madar account. Madar has its own accounts — sign in with a Madar account or create one.') };
+      }
+      if (!rows.length) {
+        return api('/rest/v1/app_accounts', { method: 'POST', body: [{ user_id: uid, app: app }], headers: { Prefer: 'resolution=merge-duplicates' } })
+          .then(function (r2) { return r2.ok ? { ok: true } : { error: L('تعذّر تسجيل الحساب في مدار.', 'Could not register the account for Madar.') }; });
+      }
+      return { ok: true };
+    });
+  }
+
   function signIn(email, password) {
     return api('/auth/v1/token?grant_type=password', { method: 'POST', auth: false, body: { email: email, password: password } })
       .then(function (r) {
         if (!r.ok) return { error: r.data && (r.data.error_description || r.data.msg || r.data.error) || ('HTTP ' + r.status) };
         adopt(r.data);
-        return { ok: true };
+        return gate(APP);
       });
   }
 
@@ -60,7 +82,7 @@
     return api('/auth/v1/signup', { method: 'POST', auth: false, body: { email: email, password: password } })
       .then(function (r) {
         if (!r.ok) return { error: r.data && (r.data.msg || r.data.error_description || r.data.error) || ('HTTP ' + r.status) };
-        if (r.data && r.data.access_token) { adopt(r.data); return { ok: true }; }
+        if (r.data && r.data.access_token) { adopt(r.data); return gate(APP); }
         return { ok: true, needsConfirm: true };
       });
   }
@@ -169,7 +191,12 @@
     setTimeout(function () { var e = document.getElementById('ma-email'); if (e) e.focus(); }, 30);
   }
 
-  function init() { return restore(); }
+  function init() {
+    return restore().then(function (s) {
+      if (!s) return null;
+      return gate(APP).then(function (g) { return g.error ? null : s; });
+    });
+  }
 
   window.MasarAuth = {
     init: init, open: open, close: close,

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حسابك في مجموعة مسار</title>
-<meta name="description" content="حساب واحد لمجموعة مسار: شوف المواقع اللي أنت مشترك فيها، طلّع بياناتك، أو امسح حسابك بنفسك.">
+<meta name="description" content="حساب مدار لوحده عن باقي المواقع: طلّع بياناتك أو امسح حسابك بنفسك.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <style>
@@ -52,8 +52,8 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   </header>
 
   <div class="card" id="guest">
-    <h1><span data-i18n-lang="ar">حساب واحد لكل مواقع المجموعة</span><span data-i18n-lang="en">One account across the group sites</span></h1>
-    <p><span data-i18n-lang="ar">بحساب واحد تقدر تدخل على المنتدى ومدقّق ونطاق وحِصن ووظائف والمتجر — بنفس البريد وكلمة السر.</span><span data-i18n-lang="en">With one account you can sign in to the forum, Mudaqqiq, Nitaq, Hisn, Jobs and the store — same email and password.</span></p>
+    <h1><span data-i18n-lang="ar">حساب مدار، لوحده عن باقي المواقع</span><span data-i18n-lang="en">A Madar account, separate from the other sites</span></h1>
+    <p><span data-i18n-lang="ar">مدار ليه حساباته لوحده: الحساب اللي بتعمله هنا بيدخل مدار بس، ومش بيدخل المنتدى ولا مدقّق ولا حِصن ولا وظائف ولا المتجر. والحسابات اللي على المواقع التانية مش بتدخل مدار.</span><span data-i18n-lang="en">Madar has its own accounts: an account you create here works on Madar only, not on the forum, Mudaqqiq, Hisn, Jobs or the store. And accounts from the other sites do not work here.</span></p>
     <p class="muted"><span data-i18n-lang="ar">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</span><span data-i18n-lang="en">The sites you join appear here, and your email is kept in one list you can export or delete yourself at any time.</span></p>
     <div class="row">
       <button class="primary" type="button" id="signin"><span data-i18n-lang="ar">دخول</span><span data-i18n-lang="en">Sign in</span></button>
@@ -85,7 +85,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   </footer>
 </div>
 
-<script src="masar-auth.js?v=3"></script>
+<script src="masar-auth.js?v=4"></script>
 <script>
 (function () {
   'use strict';
@@ -109,7 +109,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     });
     document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', T('حساب واحد لمجموعة مسار: شوف المواقع اللي أنت مشترك فيها، طلّع بياناتك، أو امسح حسابك بنفسك.', 'One account for the Masar group: see the sites you joined, export your data, or delete your account yourself.'));
+    if (md) md.setAttribute('content', T('حساب مدار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Madar account: export your data or delete your account yourself.'));
     render(window.MasarAuth && window.MasarAuth.session);
   }
   var SITES = [

@@ -172,8 +172,8 @@
       + '<label class="ma-f">' + esc(L('كلمة السر', 'Password')) + '<input id="ma-pass" type="password" dir="ltr" autocomplete="current-password"></label>'
       + '<button class="ma-go" id="ma-submit" type="button">' + esc(up ? L('أنشئ الحساب', 'Create account') : L('دخول', 'Sign in')) + '</button>'
       + '<div class="ma-msg" id="ma-msg"></div>'
-      + '<div class="ma-note">' + esc(L('حساب واحد بيشتغل على كل مواقع المجموعة. تقدر تطلّع بياناتك أو تمسح حسابك في أي وقت من صفحة حسابك.',
-        'One account works across every site in the group. You can export your data or delete your account any time from your account page.')) + '</div></div>';
+      + '<div class="ma-note">' + esc(L('حساب مدار منفصل عن باقي مواقع المجموعة. تقدر تطلّع بياناتك أو تمسح حسابك في أي وقت من صفحة حسابك.',
+        'A Madar account is separate from the other group sites. You can export your data or delete your account any time from your account page.')) + '</div></div>';
     card.querySelector('.ma-x').onclick = close;
     card.querySelectorAll('.ma-tab').forEach(function (t) { t.onclick = function () { open(t.getAttribute('data-m') === 'up' ? 'up' : 'in'); }; });
     card.querySelector('#ma-submit').onclick = function () {

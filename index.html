@@ -6,6 +6,9 @@
 <title>مدار Madar — نظام واحد للمؤسسة كلها</title>
 <meta name="description" content="One system for schools, clinics, public offices and businesses: records, reports, exports and accounts in Arabic and English, running in the browser.">
 <link rel="canonical" href="https://qalabi.github.io/masar/">
+<link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/">
+<link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/">
 <link rel="stylesheet" href="style.css?v=23">
   <link rel="stylesheet" href="catalog-phone.css?v=21">
 <meta name="theme-color" content="#123358">
@@ -87,7 +90,7 @@ small,.note,.muted{font-size:13px}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="ar" aria-pressed="false">ع</button>
+          <button type="button" onclick="location.href='ar.html'" aria-pressed="false">ع</button>
         </div>
       </div>
       <a class="demo-cta" href="?demo=1">
@@ -218,7 +221,7 @@ small,.note,.muted{font-size:13px}
 </div>
 
 <script>(function(){window.__bootHash=location.hash;try{var M={"timetable": ["vertical.education", "schools"], "admissions": ["vertical.education", "schools"], "registration": ["vertical.education", "universities"], "results": ["vertical.education", "universities"], "cohorts": ["vertical.education", "training"], "completion": ["vertical.education", "training"], "servicedesk": ["vertical.government", "municipalities"], "complaintsdesk": ["vertical.government", "municipalities"], "filings": ["vertical.government", "tax"], "taxdues": ["vertical.government", "tax"], "renewals": ["vertical.government", "licensing"], "licenceaudit": ["vertical.government", "licensing"], "projects": ["vertical.business", "contracting"], "contractdue": ["vertical.business", "contracting"], "reorder": ["vertical.business", "retail"], "sellthrough": ["vertical.business", "retail"], "menucost": ["vertical.business", "restaurants"], "daytakings": ["vertical.business", "restaurants"], "runs": ["vertical.business", "factories"], "materials": ["vertical.business", "factories"], "dentistry": ["vertical.health", "dentistry"], "dermlog": ["vertical.health", "dermatology"], "growth": ["vertical.health", "pediatrics"], "chronic": ["vertical.health", "internal"]},h=location.hash||'',p=h.replace(/^#/,'').split('/').filter(Boolean);if(p.length!==2)return;var o=M[p[1]];if(!o)return;localStorage.setItem('masar.v2.'+o[0],JSON.stringify(o[1]));}catch(e){}})();</script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 <script src="a11y-fill.js"></script>
 <script src="net.js?v=2" defer></script>
   <script src="learning.js?v=25"></script>

@@ -136,6 +136,8 @@
     if (q === 'ar' || q === 'en') return q;
     var saved = store.get('lang', null);
     if (saved === 'ar' || saved === 'en') return saved;
+    var declared = document.documentElement.getAttribute('data-lang');
+    if (declared === 'ar' || declared === 'en') return declared;
     return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
   }
 

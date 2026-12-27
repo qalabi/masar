@@ -102,16 +102,16 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   })();
   function T(a, b) { return LANG === 'en' ? b : a; }
   function applyLang(l) {
-    LANG = l === 'ar' ? 'ar' : 'en';
+    LANG = (/\/fr\//.test(location.pathname)) ? 'fr' : (l === 'ar' ? 'ar' : 'en');
     var h = document.documentElement;
     h.setAttribute('data-lang', LANG); h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
     try { localStorage.setItem('masar-lang', LANG); } catch (e) {}
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === LANG));
     });
-    document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
+    document.title = (LANG === 'fr') ? 'Votre compte dans le groupe Masar' : T('حسابك في مجموعة مسار', 'Your Masar group account');
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', T('حساب مدار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Madar account: export your data or delete your account yourself.'));
+    if (md) md.setAttribute('content', (LANG === 'fr') ? 'Votre compte Madar à part : exportez vos données ou supprimez votre compte vous-même.' : T('حساب مدار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Madar account: export your data or delete your account yourself.'));
     render(window.MasarAuth && window.MasarAuth.session);
   }
   var SITES = [

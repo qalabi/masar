@@ -255,7 +255,22 @@ window.MASAR_CAREER_I18N = {
   "A three-month roadmap with metrics": "Una hoja de ruta de tres meses con métricas",
   "Five user interviews and a clear problem statement": "Cinco entrevistas de usuarios y un enunciado claro del problema",
   "Ship a small feature from idea to measurement": "Lanza una función pequeña desde la idea hasta la medición",
-  "Analyse launch results and decide the next step": "Analiza los resultados del lanzamiento y decide el siguiente paso"
+  "Analyse launch results and decide the next step": "Analiza los resultados del lanzamiento y decide el siguiente paso",
+  "Your current level covers {covered} of {core} core skills on this path ({pct}% of the requirements).": "Tu nivel actual cubre {covered} de {core} competencias clave de este itinerario ({pct}% de los requisitos).",
+  "You already have {covered} of {core} core skills; the rest is first in the plan.": "Ya tienes {covered} de {core} competencias clave; el resto va primero en el plan.",
+  "You picked \"{answer}\" as what you enjoy most, which is the core of this path.": "Elegiste «{answer}» como lo que más disfrutas, y es el corazón de este itinerario.",
+  "Your work style, \"{style}\", matches the path.": "Tu forma de trabajar, «{style}», encaja con el itinerario.",
+  "The time you set ({hours} hours a week) fits a {weeks}-week plan.": "El tiempo que marcaste ({hours} horas a la semana) da para un plan de {weeks} semanas.",
+  "Small drill: apply {skill} to one small example and write down what you learned.": "Un ejercicio pequeño: aplica {skill} a un ejemplo pequeño y anota lo que aprendiste.",
+  " and ": " y ",
+  "Builds the APIs, databases and business logic behind every product, with attention to security and performance.": "Construye las API, las bases de datos y la lógica de negocio detrás de cada producto, con atención a la seguridad y al rendimiento.",
+  "Turns designs into fast, usable interfaces that work on every device.": "Convierte diseños en interfaces rápidas y usables que funcionan en cualquier dispositivo.",
+  "Turns numbers into answers: clean the data, analyse it, present a decision.": "Convierte números en respuestas: limpia los datos, analízalos y presenta una decisión.",
+  "Gets code to production safely: automation, containers, monitoring and incident response.": "Lleva el código a producción con seguridad: automatización, contenedores, monitorización y respuesta a incidentes.",
+  "Find holes before someone else does, close them, and build defences that are actually tested.": "Encuentra los fallos antes que nadie, ciérralos y construye defensas realmente probadas.",
+  "Makes sure what was built actually works before a user finds out it does not.": "Se asegura de que lo construido funciona de verdad antes de que el usuario descubra que no.",
+  "Understands the user and turns the need into a clear interface, tested with real people.": "Entiende al usuario y convierte la necesidad en una interfaz clara, probada con personas reales.",
+  "Decides what is worth building and for whom, then leads the team to ship and measure it.": "Decide qué merece la pena construir y para quién, y luego lleva al equipo a entregarlo y medirlo."
  },
  "fr": {
   "Core": "Essentiel",
@@ -512,6 +527,21 @@ window.MASAR_CAREER_I18N = {
   "A three-month roadmap with metrics": "Une feuille de route de trois mois avec des indicateurs",
   "Five user interviews and a clear problem statement": "Cinq entretiens utilisateurs et un énoncé de problème clair",
   "Ship a small feature from idea to measurement": "Livrez une petite fonctionnalité, de l'idée à la mesure",
-  "Analyse launch results and decide the next step": "Analysez les résultats du lancement et décidez de la suite"
+  "Analyse launch results and decide the next step": "Analysez les résultats du lancement et décidez de la suite",
+  "Your current level covers {covered} of {core} core skills on this path ({pct}% of the requirements).": "Votre niveau actuel couvre {covered} sur {core} compétences clés de ce parcours ({pct} % des exigences).",
+  "You already have {covered} of {core} core skills; the rest is first in the plan.": "Vous avez déjà {covered} sur {core} compétences clés ; le reste passe en premier dans le plan.",
+  "You picked \"{answer}\" as what you enjoy most, which is the core of this path.": "Vous avez choisi « {answer} » comme ce que vous aimez le plus, et c'est le cœur de ce parcours.",
+  "Your work style, \"{style}\", matches the path.": "Votre façon de travailler, « {style} », correspond au parcours.",
+  "The time you set ({hours} hours a week) fits a {weeks}-week plan.": "Le temps que vous avez indiqué ({hours} heures par semaine) permet un plan de {weeks} semaines.",
+  "Small drill: apply {skill} to one small example and write down what you learned.": "Un petit exercice : appliquez {skill} à un petit exemple et notez ce que vous avez appris.",
+  " and ": " et ",
+  "Builds the APIs, databases and business logic behind every product, with attention to security and performance.": "Construit les API, les bases de données et la logique métier derrière chaque produit, avec le souci de la sécurité et de la performance.",
+  "Turns designs into fast, usable interfaces that work on every device.": "Transforme des maquettes en interfaces rapides et utilisables sur tous les appareils.",
+  "Turns numbers into answers: clean the data, analyse it, present a decision.": "Transforme des chiffres en réponses : nettoyer les données, les analyser, présenter une décision.",
+  "Gets code to production safely: automation, containers, monitoring and incident response.": "Amène le code en production sans risque : automatisation, conteneurs, supervision et réponse aux incidents.",
+  "Find holes before someone else does, close them, and build defences that are actually tested.": "Trouve les failles avant les autres, les referme et construit des défenses réellement testées.",
+  "Makes sure what was built actually works before a user finds out it does not.": "Vérifie que ce qui a été construit fonctionne vraiment avant que l'utilisateur ne découvre le contraire.",
+  "Understands the user and turns the need into a clear interface, tested with real people.": "Comprend l'utilisateur et transforme le besoin en une interface claire, testée avec de vraies personnes.",
+  "Decides what is worth building and for whom, then leads the team to ship and measure it.": "Décide ce qui vaut la peine d'être construit et pour qui, puis mène l'équipe jusqu'à la livraison et la mesure."
  }
 };

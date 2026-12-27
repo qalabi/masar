@@ -5,7 +5,7 @@
   'use strict';
 
   var D = window.MASAR_CAREER_DATA || { careers: [], questions: [] };
-  function localiseData(o){ if(!o||typeof o!=='object') return; if(typeof o.en==='string'){ o.en = tr(o.en); } for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k) && typeof o[k]==='object') localiseData(o[k]); } }
+  function localiseData(o){ if(!o||typeof o!=='object') return; if(typeof o.en==='string'){ o.en = tr(o.en); } for(var k in o){ if(!Object.prototype.hasOwnProperty.call(o,k)) continue; if(typeof o[k]==='string' && /_en$/.test(k)) o[k]=tr(o[k]); else if(typeof o[k]==='object') localiseData(o[k]); } }
   var CAREERS = D.careers || [];
   var BY_ID = {};
   CAREERS.forEach(function (c) { BY_ID[c.id] = c; });
@@ -24,6 +24,7 @@
   function OV(){ try { var k = pathLang() || lang; return (window.MASAR_CAREER_I18N||{})[k]||{}; } catch(e){ return {}; } }
   function tr(en){ var o=OV(); return (o && o[en]) || en; }
   function T(ar, en) { return isAr() ? ar : tr(en); }
+  function TF(key, vars){ var s=tr(key); for(var k in vars){ s=s.split('{'+k+'}').join(vars[k]); } return s; }
 
   function readJSON(k, fb) { try { var r = localStorage.getItem(k); return r === null ? fb : JSON.parse(r); } catch (e) { return fb; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -219,23 +220,23 @@
     var core = c.skills.filter(function (s) { return s.tier === 'core'; });
     var covered = core.filter(function (s) { var p = probes(A)[s.probe]; return p != null && p >= s.level; }).length;
     if (R.parts[0].v >= 0.7) {
-      out.push(T('مستواك الحالي يغطي ' + covered + ' من ' + core.length + ' مهارات أساسية في المسار ده (' + pct(R.parts[0].v) + '٪ من المتطلبات).',
-                 'Your current level covers ' + covered + ' of ' + core.length + ' core skills on this path (' + pct(R.parts[0].v) + '% of the requirements).'));
+      out.push(isAr() ? ('مستواك الحالي يغطي ' + covered + ' من ' + core.length + ' مهارات أساسية في المسار ده (' + pct(R.parts[0].v) + '٪ من المتطلبات).')
+                 : TF('Your current level covers {covered} of {core} core skills on this path ({pct}% of the requirements).', {covered: covered, core: core.length, pct: pct(R.parts[0].v)}));
     } else if (covered > 0) {
-      out.push(T('عندك ' + covered + ' من ' + core.length + ' مهارات أساسية، والباقي داخل الخطة كأولوية.',
-                 'You already have ' + covered + ' of ' + core.length + ' core skills; the rest is first in the plan.'));
+      out.push(isAr() ? ('عندك ' + covered + ' من ' + core.length + ' مهارات أساسية، والباقي داخل الخطة كأولوية.')
+                 : TF('You already have {covered} of {core} core skills; the rest is first in the plan.', {covered: covered, core: core.length}));
     }
     if (R.parts[1].v >= 0.65) {
-      out.push(T('اخترت «' + answerText('like', A.like) + '» كأكتر حاجة بتستمتع بيها، وده أساس شغل المسار.',
-                 'You picked "' + answerText('like', A.like) + '" as what you enjoy most, which is the core of this path.'));
+      out.push(isAr() ? ('اخترت «' + answerText('like', A.like) + '» كأكتر حاجة بتستمتع بيها، وده أساس شغل المسار.')
+                 : TF('You picked "{answer}" as what you enjoy most, which is the core of this path.', {answer: answerText('like', A.like)}));
     }
     if (R.parts[2].v >= 0.8) {
-      out.push(T('طريقة شغلك «' + answerText('style', A.style) + '» قريبة من طبيعة المسار.',
-                 'Your work style, "' + answerText('style', A.style) + '", matches the path.'));
+      out.push(isAr() ? ('طريقة شغلك «' + answerText('style', A.style) + '» قريبة من طبيعة المسار.')
+                 : TF('Your work style, "{style}", matches the path.', {style: answerText('style', A.style)}));
     }
     if (R.parts[4].v >= 0.9) {
-      out.push(T('الوقت اللي حددته (' + A.hours + ' ساعة أسبوعيًا) يكفي خطة من ' + planWeeks(A) + ' أسبوع.',
-                 'The time you set (' + A.hours + ' hours a week) fits a ' + planWeeks(A) + '-week plan.'));
+      out.push(isAr() ? ('الوقت اللي حددته (' + A.hours + ' ساعة أسبوعيًا) يكفي خطة من ' + planWeeks(A) + ' أسبوع.')
+                 : TF('The time you set ({hours} hours a week) fits a {weeks}-week plan.', {hours: A.hours, weeks: planWeeks(A)}));
     }
     if (!out.length) {
       out.push(T('أقرب مسار من إجاباتك هو ده، والفرق بينه وبين اللي بعده مكتوب تحت في الأدلة.',
@@ -263,9 +264,9 @@
       if (!pair.length) break;
       var names = pair.map(function (m) { return isAr() ? m.skill.ar : m.skill.en; });
       plan.push({
-        goal: T('أساسيات: ', 'Foundations: ') + names.join(isAr() ? ' و' : ' and '),
-        project: T('تمرين صغير: طبّق ' + names[0] + ' على مثال واحد صغير وسجّل اللي اتعلمته.',
-                   'Small drill: apply ' + names[0] + ' to one small example and write down what you learned.')
+        goal: T('أساسيات: ', 'Foundations: ') + names.join(isAr() ? ' و' : tr(' and ')),
+        project: isAr() ? ('تمرين صغير: طبّق ' + names[0] + ' على مثال واحد صغير وسجّل اللي اتعلمته.')
+                   : TF('Small drill: apply {skill} to one small example and write down what you learned.', {skill: names[0]})
       });
     }
 

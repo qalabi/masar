@@ -111,7 +111,7 @@ html[data-lang="ar"] .brand-line{letter-spacing:0;text-transform:none;font-size:
   font:inherit;font-size:.82rem;font-weight:600;color:var(--ink-2);
   padding:6px 11px;line-height:1.2;
 }
-.lang-switch button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.lang-switch button[aria-pressed="true"],.lang-switch button[aria-current="true"]{background:var(--brand);color:#fff}
 .lang-switch button:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 
 /* ---------- hero ---------- */

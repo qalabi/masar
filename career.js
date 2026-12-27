@@ -46,7 +46,7 @@
     h.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
     if (persist && !forced) { try { localStorage.setItem(LS.lang, lang); } catch (e) {} }
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+      b.setAttribute('aria-pressed', (pathLang() ? false : (b.getAttribute('data-set-lang') === lang)) ? 'true' : 'false');
     });
     document.dispatchEvent(new CustomEvent('masar:lang'));
   }

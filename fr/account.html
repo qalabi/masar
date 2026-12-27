@@ -90,6 +90,8 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
 (function () {
   'use strict';
   var LANG = (function () {
+    var _pm = /\/([a-z]{2})\//.exec(location.pathname);
+    if (_pm && ['fr','es','de','pt','ru','zh','hi','id','tr','ur'].indexOf(_pm[1]) !== -1) return _pm[1];
     var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     if (q === 'en' || q === 'ar') return q;
     var keys = ['masar-lang', 'masar:lang', 'lang'];

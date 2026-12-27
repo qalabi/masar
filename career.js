@@ -34,20 +34,13 @@
 
   function applyLang(next, persist) {
     var forced = pathLang();
-    if (forced) {
-      lang = forced === 'ar' ? 'ar' : 'en';
-      var hf = document.documentElement;
-      hf.setAttribute('data-lang', forced);
-      hf.setAttribute('lang', forced);
-      hf.setAttribute('dir', forced === 'ar' ? 'rtl' : 'ltr');
-      return;
-    }
-    lang = next === 'en' ? 'en' : 'ar';
+    lang = forced ? (forced === 'ar' ? 'ar' : 'en') : (next === 'en' ? 'en' : 'ar');
     var h = document.documentElement;
     h.setAttribute('data-lang', lang);
-    h.setAttribute('lang', lang);
+    /* الوسم يعلن اللغة الحقيقية للصفحة (fr/es/…)، والبلوك المعروض يبقى بلوك en المترجم */
+    h.setAttribute('lang', forced || lang);
     h.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
-    if (persist) { try { localStorage.setItem(LS.lang, lang); } catch (e) {} }
+    if (persist && !forced) { try { localStorage.setItem(LS.lang, lang); } catch (e) {} }
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });

@@ -21,7 +21,7 @@
   /* ---------- اللغة ---------- */
   var lang = 'ar';
   function isAr() { return lang === 'ar'; }
-  function OV(){ try { return (window.MASAR_CAREER_I18N||{})[lang]||{}; } catch(e){ return {}; } }
+  function OV(){ try { var k = pathLang() || lang; return (window.MASAR_CAREER_I18N||{})[k]||{}; } catch(e){ return {}; } }
   function tr(en){ var o=OV(); return (o && o[en]) || en; }
   function T(ar, en) { return isAr() ? ar : tr(en); }
 

@@ -1,0 +1,198 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votre compte dans le groupe Masar</title>
+<meta name="description" content="حساب مدار لوحده عن باقي المواقع: طلّع بياناتك أو امسح حسابك بنفسك.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#12233a;--ink2:#5b6470;--line:#dfe3e8;--bg:#f7f8f9;--brand:#0f5f4a;--soft:#e9f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0 0 6px}
+h2{font-size:1.02rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--ink2);font-size:.92rem}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.danger{background:#fff;border-color:#c0483c;color:#b3261e;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sites{display:grid;gap:10px;margin-top:6px}
+.site{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.site b{display:block}
+.site a{color:var(--brand);font-size:.9rem}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--brand)}
+.pill.off{background:#f1f2f4;color:var(--ink2)}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:46px;height:46px;border-radius:50%;background:#12233a;color:#fff;display:grid;place-items:center;font-weight:700}
+.msg{min-height:20px;font-size:.9rem;color:#b3261e;margin-top:8px}
+.msg.ok{color:var(--brand)}
+footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
+html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang="fr"]{display:none !important}
+.langsw{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.langsw button{border:0;background:none;padding:5px 11px;border-radius:999px;font-size:.82rem;color:var(--ink2)}
+.langsw button[aria-pressed="true"]{background:var(--soft);color:var(--brand);font-weight:700}
+</style>
+<link rel="canonical" href="https://qalabi.github.io/masar/fr/account.html"><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"><link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"></head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><span data-i18n-lang="fr">Masar<small>Masar group</small></span><span data-i18n-lang="ar">Masar <small>Groupe Masar</small></span></a>
+    <div class="row" style="gap:8px">
+      <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">Arabe</button><button type="button" data-set-lang="en">EN</button></div>
+      <button type="button" id="top-btn2" data-i18n-lang="fr">Se connecter</button>
+    </div>
+  </header>
+
+  <div class="card" id="guest">
+    <h1><span data-i18n-lang="fr">Un compte Madar, distinct des autres sites</span></h1>
+    <p><span data-i18n-lang="fr">Madar a ses propres comptes : un compte créé ici ne fonctionne que sur Madar, pas sur le forum, Mudaqqiq, Hisn, Jobs ou la boutique. Et les comptes des autres sites ne fonctionnent pas ici.</span></p>
+    <p class="muted"><span data-i18n-lang="fr">Les sites que vous rejoignez apparaissent ici, et votre e-mail est conservé dans une liste que vous pouvez exporter ou supprimer vous-même à tout moment.</span></p>
+    <div class="row">
+      <button class="primary" type="button" id="signin"><span data-i18n-lang="fr">Se connecter</span></button>
+      <button type="button" id="signup"><span data-i18n-lang="fr">Nouveau compte</span></button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="me">
+      <div class="av" id="av">?</div>
+      <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
+    </div>
+    <p class="muted" id="conf-note" hidden><span data-i18n-lang="ar">Cet e-mail est encore <b>non confirmé</b>. Vous ne recevrez aucun e-mail de notre part avant confirmation — le compte fonctionne normalement.</span><span data-i18n-lang="fr">Cet e-mail est<b>not confirmed</b> yet. You will not get any mail from us until it is — the account works normally.</span></p>
+    <h2><span data-i18n-lang="fr">Sites</span></h2>
+    <div class="sites" id="sites"></div>
+    <h2 style="margin-top:18px"><span data-i18n-lang="fr">Vos données</span></h2>
+    <p class="muted"><span data-i18n-lang="fr">La liste d'e-mails vous appartient : vous pouvez l'exporter entièrement, ou supprimer votre compte sans demander à personne.</span></p>
+    <div class="row">
+      <button type="button" id="export"><span data-i18n-lang="fr">Exporter mes données (JSON)</span></button>
+      <button class="danger" type="button" id="del"><span data-i18n-lang="fr">Supprimer mon compte</span></button>
+      <button type="button" id="out"><span data-i18n-lang="fr">Se déconnecter</span></button>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <footer>
+    <div><span data-i18n-lang="ar">Du groupe Masar — <a href="./" style="color:var(--brand)">Portail Masar</a></span><span data-i18n-lang="fr">Du groupe Masar —<a href="./" style="color:var(--brand)">Masar portal</a></span></div>
+  <br><span data-i18n-lang="ar"><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">Du groupe Masar — votre compte sur tous les sites</a></span><span data-i18n-lang="en"><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">From the Masar group — your account across all its sites</a></span></footer>
+</div>
+
+<script src="masar-auth.js?v=4"></script>
+<script>
+(function () {
+  'use strict';
+  var LANG = (function () {
+    var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'ar') return q;
+    var keys = ['masar-lang', 'masar:lang', 'lang'];
+    for (var i = 0; i < keys.length; i++) {
+      try { var v = localStorage.getItem(keys[i]); if (v === 'en' || v === 'ar') return v; } catch (e) {}
+    }
+    return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  })();
+  function T(a, b) { return LANG === 'en' ? b : a; }
+  function applyLang(l) {
+    LANG = l === 'ar' ? 'ar' : 'en';
+    var h = document.documentElement;
+    h.setAttribute('data-lang', LANG); h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+    try { localStorage.setItem('masar-lang', LANG); } catch (e) {}
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === LANG));
+    });
+    document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', T('حساب مدار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Madar account: export your data or delete your account yourself.'));
+    render(window.MasarAuth && window.MasarAuth.session);
+  }
+  var SITES = [
+    { id: 'jobs',   name: 'وظائف',   nameEn: 'Jobs',      url: 'https://qalabi.github.io/jobs-site/' },
+    { id: 'madq',   name: 'مدقّق',   nameEn: 'Mudaqqiq',  url: 'https://qalabi.github.io/invoice-check/' },
+    { id: 'nitaq',  name: 'نطاق',    nameEn: 'Nitaq',     url: 'https://qalabi.github.io/channel-frequencies/' },
+    { id: 'hisn',   name: 'حِصن',    nameEn: 'Hisn',      url: 'https://qalabi.github.io/hisn/' },
+    { id: 'forum',  name: 'المنتدى', nameEn: 'Forum',     url: 'https://qalabi.github.io/books-forum/' },
+    { id: 'store',  name: 'المتجر',  nameEn: 'Store',     url: 'https://naseej.pages.dev/' }
+  ];
+  var A = window.MasarAuth;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render(session) {
+    var on = !!session;
+    $('guest').hidden = on;
+    $('panel').hidden = !on;
+    var tb = on ? T('حسابي', 'My account') : T('دخول', 'Sign in');
+    $('top-btn').textContent = tb; if ($('top-btn2')) $('top-btn2').textContent = tb;
+    if ($('top-btn2')) $('top-btn2').style.display = LANG === 'en' ? '' : 'none';
+    $('top-btn').style.display = LANG === 'en' ? 'none' : '';
+    if (!on) return;
+    var email = (session.user && session.user.email) || '';
+    $('who').textContent = email.split('@')[0];
+    $('mail').textContent = email;
+    $('av').textContent = (email[0] || '؟').toUpperCase();
+    var confirmed = !!(session.user && session.user.email_confirmed_at);
+    $('conf-note').hidden = confirmed;
+    A.memberships().then(function (rows) {
+      var have = {};
+      rows.forEach(function (r) { have[r.site] = r; });
+      $('sites').innerHTML = SITES.map(function (s) {
+        var joined = !!have[s.id];
+        return '<div class="site"><div><b>' + T(s.name, s.nameEn) + '</b><a href="' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
+          + (joined ? '<span class="pill">' + T('مشترك', 'Joined') + '</span>' : '<button type="button" data-join="' + s.id + '">' + T('انضم', 'Join') + '</button>')
+          + '</div>';
+      }).join('');
+      $('sites').querySelectorAll('[data-join]').forEach(function (b) {
+        b.onclick = function () {
+          b.disabled = true;
+          A.join(b.getAttribute('data-join')).then(function (r) {
+            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('مش عارف.', 'Not sure.'); }
+          });
+        };
+      });
+    });
+  }
+
+  applyLang(LANG);
+  A.init().then(function () { render(A.session); });
+  A.onChange(render);
+
+  function topClick() { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); }
+  $('top-btn').onclick = topClick;
+  if ($('top-btn2')) $('top-btn2').onclick = topClick;
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang')); });
+  });
+  $('signin').onclick = function () { A.open('in'); };
+  $('signup').onclick = function () { A.open('up'); };
+  $('out').onclick = function () { A.signOut(); };
+  $('export').onclick = function () {
+    A.exportData().then(function (data) {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'masar-account-' + Date.now() + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      $('msg2').className = 'msg ok';
+      $('msg2').textContent = T('اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.', 'A file with your account and the sites you joined has been downloaded.');
+    });
+  };
+  $('del').onclick = function () {
+    if (!confirm(T('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟', 'Your account and all your memberships across the group sites will be deleted permanently. Are you sure?'))) return;
+    $('del').disabled = true;
+    A.deleteMe().then(function (r) {
+      $('del').disabled = false;
+      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = T('اتمسح حسابك.', 'Your account has been deleted.'); }
+      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('مش عارف أمسح الحساب دلوقتي.', 'Could not delete the account right now.'); }
+    });
+  };
+})();
+</script>
+</body>
+</html>

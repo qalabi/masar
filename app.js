@@ -118,13 +118,22 @@
     return e[lang] || e.en;
   }
 
+  var PAGE_LANGS = ['fr', 'es', 'de', 'pt', 'ru', 'zh', 'hi', 'id', 'tr', 'ur'];
+  /* مسارات /xx/: اللغة مثبتة من المسار، ومحدش يقدر يغيّرها */
+  function pathLang() {
+    var m = /\/([a-z]{2})\//.exec(location.pathname);
+    return m && PAGE_LANGS.indexOf(m[1]) !== -1 ? m[1] : null;
+  }
+  window.MASAR_PATH_LANG = pathLang;
+
   function applyLang(next, persist) {
-    lang = next === 'ar' ? 'ar' : 'en';
+    var forced = pathLang();
+    lang = forced || (next === 'ar' ? 'ar' : 'en');
     var html = document.documentElement;
     html.setAttribute('data-lang', lang);
     html.setAttribute('lang', lang);
     html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    if (persist) store.set('lang', lang);
+    if (persist && !forced) store.set('lang', lang);
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });
@@ -132,6 +141,8 @@
   }
 
   function detectLang() {
+    var forced0 = pathLang();
+    if (forced0) return forced0;
     var q = new URLSearchParams(location.search).get('lang');
     if (q === 'ar' || q === 'en') return q;
     var saved = store.get('lang', null);

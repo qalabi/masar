@@ -42,6 +42,7 @@
   } catch (e) { /* keep going */ }
 
   function fixTitle() {
+    if (typeof window.MASAR_PATH_LANG === 'function' && window.MASAR_PATH_LANG()) return;  /* /xx/: العنوان متثبت في الصفحة */
     var want = TITLE[M.lang === 'ar' ? 'ar' : 'en'];
     if (document.title !== want) document.title = want;
   }

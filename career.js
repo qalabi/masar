@@ -25,7 +25,23 @@
   function readJSON(k, fb) { try { var r = localStorage.getItem(k); return r === null ? fb : JSON.parse(r); } catch (e) { return fb; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
+  /* مسارات /xx/: اللغة مثبتة من المسار — career.js ما يقلبهاش */
+  var PATH_LANGS = ['fr', 'es', 'de', 'pt', 'ru', 'zh', 'hi', 'id', 'tr', 'ur'];
+  function pathLang() {
+    var m = /\/([a-z]{2})\//.exec(location.pathname);
+    return m && PATH_LANGS.indexOf(m[1]) !== -1 ? m[1] : null;
+  }
+
   function applyLang(next, persist) {
+    var forced = pathLang();
+    if (forced) {
+      lang = forced === 'ar' ? 'ar' : 'en';
+      var hf = document.documentElement;
+      hf.setAttribute('data-lang', forced);
+      hf.setAttribute('lang', forced);
+      hf.setAttribute('dir', forced === 'ar' ? 'rtl' : 'ltr');
+      return;
+    }
     lang = next === 'en' ? 'en' : 'ar';
     var h = document.documentElement;
     h.setAttribute('data-lang', lang);

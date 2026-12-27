@@ -5,6 +5,7 @@
   'use strict';
 
   var D = window.MASAR_CAREER_DATA || { careers: [], questions: [] };
+  function localiseData(o){ if(!o||typeof o!=='object') return; if(typeof o.en==='string'){ o.en = tr(o.en); } for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k) && typeof o[k]==='object') localiseData(o[k]); } }
   var CAREERS = D.careers || [];
   var BY_ID = {};
   CAREERS.forEach(function (c) { BY_ID[c.id] = c; });
@@ -20,7 +21,9 @@
   /* ---------- اللغة ---------- */
   var lang = 'ar';
   function isAr() { return lang === 'ar'; }
-  function T(ar, en) { return isAr() ? ar : en; }
+  function OV(){ try { return (window.MASAR_CAREER_I18N||{})[lang]||{}; } catch(e){ return {}; } }
+  function tr(en){ var o=OV(); return (o && o[en]) || en; }
+  function T(ar, en) { return isAr() ? ar : tr(en); }
 
   function readJSON(k, fb) { try { var r = localStorage.getItem(k); return r === null ? fb : JSON.parse(r); } catch (e) { return fb; } }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -66,7 +69,7 @@
   }
   function pct(x) { return Math.round(x * 100); }
   function num(n) { return String(n); }
-  function bi(ar, en) { return '<span data-i18n-lang="ar">' + esc(ar) + '</span><span data-i18n-lang="en">' + esc(en) + '</span>'; }
+  function bi(ar, en) { return '<span data-i18n-lang="ar">' + esc(ar) + '</span><span data-i18n-lang="en">' + esc(tr(en)) + '</span>'; }
 
   var TIER_AR = { core: 'أساسي', important: 'مهم', extra: 'إضافي' };
   var TIER_EN = { core: 'Core', important: 'Important', extra: 'Extra' };
@@ -650,6 +653,7 @@
   /* ---------- التشغيل ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang(), false);
+    localiseData(D);
     if (signedIn()) loadCloud().then(function (changed) { if (changed) applyLoaded(); }).catch(function () {});
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang'), true); if (state.ranked) renderResult(); });

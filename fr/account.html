@@ -46,7 +46,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   <header>
     <a class="brand" href="https://qalabi.github.io/masar/./"><span data-i18n-lang="fr">Masar<small>Masar group</small></span><span data-i18n-lang="ar">Masar <small>Groupe Masar</small></span></a>
     <div class="row" style="gap:8px">
-      <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">Arabe</button><button type="button" data-set-lang="en">EN</button></div>
+      <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">Arabe</button><button type="button" data-set-lang="en">FR</button></div>
       <button type="button" id="top-btn2" data-i18n-lang="fr">Se connecter</button>
     </div>
   </header>
@@ -146,55 +146,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
       $('sites').innerHTML = SITES.map(function (s) {
         var joined = !!have[s.id];
         return '<div class="site"><div><b>' + T(s.name, s.nameEn) + '</b><a href="https://qalabi.github.io/masar/' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
-          + (joined ? '<span class="pill">' + T('مشترك', 'Joined') + '</span>' : '<button type="button" data-join="' + s.id + '">' + T('انضم', 'Join') + '</button>')
-          + '</div>';
-      }).join('');
-      $('sites').querySelectorAll('[data-join]').forEach(function (b) {
-        b.onclick = function () {
-          b.disabled = true;
-          A.join(b.getAttribute('data-join')).then(function (r) {
-            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('مش عارف.', 'Not sure.'); }
-          });
-        };
-      });
-    });
-  }
-
-  applyLang(LANG);
-  A.init().then(function () { render(A.session); });
-  A.onChange(render);
-
-  function topClick() { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); }
-  $('top-btn').onclick = topClick;
-  if ($('top-btn2')) $('top-btn2').onclick = topClick;
-  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-    b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang')); });
-  });
-  $('signin').onclick = function () { A.open('in'); };
-  $('signup').onclick = function () { A.open('up'); };
-  $('out').onclick = function () { A.signOut(); };
-  $('export').onclick = function () {
-    A.exportData().then(function (data) {
-      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'masar-account-' + Date.now() + '.json';
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      $('msg2').className = 'msg ok';
-      $('msg2').textContent = T('اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.', 'A file with your account and the sites you joined has been downloaded.');
-    });
-  };
-  $('del').onclick = function () {
-    if (!confirm(T('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟', 'Your account and all your memberships across the group sites will be deleted permanently. Are you sure?'))) return;
-    $('del').disabled = true;
-    A.deleteMe().then(function (r) {
-      $('del').disabled = false;
-      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = T('اتمسح حسابك.', 'Your account has been deleted.'); }
-      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('مش عارف أمسح الحساب دلوقتي.', 'Could not delete the account right now.'); }
-    });
-  };
-})();
-</script>
+          + (joined ? '<span class="pill"></span>' : '<button type="button" data-join="' + s.id + '"></button>')
+          + '</div></script>
 </body>
 </html>

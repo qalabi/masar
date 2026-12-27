@@ -1,4 +1,4 @@
-/* Madar — clinic module for the health section.
+/* Masar — clinic module for the health section.
    Patient file, clinic stock with a low-stock flag, the three clinic reports and
    doctor earnings against the clinic share. Everything reads the records already
    stored by the health section; nothing here invents a second database. Sample

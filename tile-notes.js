@@ -1,8 +1,8 @@
-/* Madar — tile notes and the general page link.
+/* Masar — tile notes and the general page link.
    Some modules are computed screens: they read the records of other modules
    instead of holding a list of their own, so the app's "N Records" line under
    the tile is wrong for them. This file replaces that line with what the screen
-   actually shows, and moves "Why Madar" out of the sector tile grids. */
+   actually shows, and moves "Why Masar" out of the sector tile grids. */
 (function () {
   'use strict';
   var M = window.Masar;

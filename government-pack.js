@@ -1,4 +1,4 @@
-/* Madar — government fields: municipalities, tax and licensing.
+/* Masar — government fields: municipalities, tax and licensing.
    Each field gets its own desk on the same login and the same records.
    Everything is computed from records already stored by the government
    section; nothing here invents a rule, an amount or a deadline. */

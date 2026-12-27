@@ -5,7 +5,7 @@
   'use strict';
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
-  var SK = 'madar.session'; /* حساب مدار منفصل عن باقي المواقع */
+  var SK = 'madar.session'; /* حساب مسار منفصل عن باقي المواقع */
   var S = { session: null, cbs: [] };
   var L = function (ar, en) { return (document.documentElement.lang === 'en') ? en : ar; };
 
@@ -58,12 +58,12 @@
       var rows = r.data || [];
       if (rows.length && rows[0].app !== app) {
         signOut();
-        return { error: L('الحساب ده مش حساب مدار. مدار ليه حساباته لوحده — استخدم حساب مدار أو اعمل واحد جديد.',
-                          'This is not a Madar account. Madar has its own accounts — sign in with a Madar account or create one.') };
+        return { error: L('الحساب ده مش حساب مسار. مسار ليه حساباته لوحده — استخدم حساب مسار أو اعمل واحد جديد.',
+                          'This is not a Masar account. Masar has its own accounts — sign in with a Masar account or create one.') };
       }
       if (!rows.length) {
         return api('/rest/v1/app_accounts', { method: 'POST', body: [{ user_id: uid, app: app }], headers: { Prefer: 'resolution=merge-duplicates' } })
-          .then(function (r2) { return r2.ok ? { ok: true } : { error: L('تعذّر تسجيل الحساب في مدار.', 'Could not register the account for Madar.') }; });
+          .then(function (r2) { return r2.ok ? { ok: true } : { error: L('تعذّر تسجيل الحساب في مسار.', 'Could not register the account for Masar.') }; });
       }
       return { ok: true };
     });
@@ -172,8 +172,8 @@
       + '<label class="ma-f">' + esc(L('كلمة السر', 'Password')) + '<input id="ma-pass" type="password" dir="ltr" autocomplete="current-password"></label>'
       + '<button class="ma-go" id="ma-submit" type="button">' + esc(up ? L('أنشئ الحساب', 'Create account') : L('دخول', 'Sign in')) + '</button>'
       + '<div class="ma-msg" id="ma-msg"></div>'
-      + '<div class="ma-note">' + esc(L('حساب مدار منفصل عن باقي مواقع المجموعة. تقدر تطلّع بياناتك أو تمسح حسابك في أي وقت من صفحة حسابك.',
-        'A Madar account is separate from the other group sites. You can export your data or delete your account any time from your account page.')) + '</div></div>';
+      + '<div class="ma-note">' + esc(L('حساب مسار منفصل عن باقي مواقع المجموعة. تقدر تطلّع بياناتك أو تمسح حسابك في أي وقت من صفحة حسابك.',
+        'A Masar account is separate from the other group sites. You can export your data or delete your account any time from your account page.')) + '</div></div>';
     card.querySelector('.ma-x').onclick = close;
     card.querySelectorAll('.ma-tab').forEach(function (t) { t.onclick = function () { open(t.getAttribute('data-m') === 'up' ? 'up' : 'in'); }; });
     card.querySelector('#ma-submit').onclick = function () {

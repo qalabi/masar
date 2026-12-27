@@ -1,4 +1,4 @@
-/* Madar — health specialties: dentistry, dermatology, paediatrics and internal
+/* Masar — health specialties: dentistry, dermatology, paediatrics and internal
    medicine. Each specialty gets its own clinical desk on the same patients and
    the same medical file. Nothing here diagnoses anything: every screen records
    what the clinician entered and does the arithmetic around it. */

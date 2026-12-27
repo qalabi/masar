@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Votre compte dans le groupe Masar</title>
-<meta name="description" content="حساب مدار لوحده عن باقي المواقع: طلّع بياناتك أو امسح حسابك بنفسك.">
+<meta name="description" content="حساب مسار لوحده عن باقي المواقع: طلّع بياناتك أو امسح حسابك بنفسك.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="https://qalabi.github.io/masar/brand/favicon.svg" type="image/svg+xml">
 <style>
@@ -52,8 +52,8 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   </header>
 
   <div class="card" id="guest">
-    <h1><span data-i18n-lang="fr">Un compte Madar, distinct des autres sites</span></h1>
-    <p><span data-i18n-lang="fr">Madar a ses propres comptes : un compte créé ici ne fonctionne que sur Madar, pas sur le forum, Mudaqqiq, Hisn, Jobs ou la boutique. Et les comptes des autres sites ne fonctionnent pas ici.</span></p>
+    <h1><span data-i18n-lang="fr">Un compte Masar, distinct des autres sites</span></h1>
+    <p><span data-i18n-lang="fr">Masar a ses propres comptes : un compte créé ici ne fonctionne que sur Masar, pas sur le forum, Mudaqqiq, Hisn, Jobs ou la boutique. Et les comptes des autres sites ne fonctionnent pas ici.</span></p>
     <p class="muted"><span data-i18n-lang="fr">Les sites que vous rejoignez apparaissent ici, et votre e-mail est conservé dans une liste que vous pouvez exporter ou supprimer vous-même à tout moment.</span></p>
     <div class="row">
       <button class="primary" type="button" id="signin"><span data-i18n-lang="fr">Se connecter</span></button>
@@ -85,7 +85,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
   <br><span data-i18n-lang="en"><a href="https://qalabi.github.io/masar/fr/account.html" style="color:inherit;font-weight:600">Du groupe Masar — votre compte sur tous ses sites</a></span></footer>
 </div>
 
-<script src="https://qalabi.github.io/masar/masar-auth.js?v=4"></script>
+<script src="https://qalabi.github.io/masar/masar-auth.js?v=5"></script>
 <script>
 (function () {
   'use strict';
@@ -111,7 +111,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     });
     document.title = (LANG === 'fr') ? 'Votre compte dans le groupe Masar' : T('حسابك في مجموعة مسار', 'Your Masar group account');
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', (LANG === 'fr') ? 'Votre compte Madar à part : exportez vos données ou supprimez votre compte vous-même.' : T('حساب مدار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Madar account: export your data or delete your account yourself.'));
+    if (md) md.setAttribute('content', T('حساب مسار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Masar account: export your data or delete your account yourself.'));
     render(window.MasarAuth && window.MasarAuth.session);
   }
   var SITES = [

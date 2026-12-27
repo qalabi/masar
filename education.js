@@ -1,4 +1,4 @@
-/* Madar — education verticals: schools, universities and training centres.
+/* Masar — education verticals: schools, universities and training centres.
    Each vertical gets its own tools on the same login, the same students and the
    same records. Everything is computed from records already stored by the
    education section; nothing here invents a curriculum, a grade or a result. */

@@ -1,4 +1,4 @@
-/* Madar — business fields: contracting, retail, restaurants and factories.
+/* Masar — business fields: contracting, retail, restaurants and factories.
    Each field gets the tools that trade actually needs, on the same login and
    the same records. Every number is computed from records stored here; the
    screen never invents a cost, a price or a margin. */

@@ -1,4 +1,4 @@
-/* Madar — import records from Excel (.xlsx) or CSV into any list module.
+/* Masar — import records from Excel (.xlsx) or CSV into any list module.
    Runs in the browser. Rows are checked against the module's own fields first; only rows that pass are added,
    and the rest are listed with the reason. Existing records are never changed or removed. The save goes through the
    normal store, so the server still decides whether this account may write that section, and the change history

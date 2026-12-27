@@ -1,4 +1,4 @@
-/* Madar — staff accounts.
+/* Masar — staff accounts.
    A person gets their own account and one role; the database decides what they may read
    and write, and refuses the rest. The owner's single-code workspace is untouched: this
    layer sits on top of it and only turns on for accounts that have a membership row. */

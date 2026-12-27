@@ -1,5 +1,5 @@
-/* Madar — product brand.
-   The product is Madar (مدار); Masar (مسار) is the company behind it. This file
+/* Masar — product brand.
+   The product is Masar (مسار); Masar (مسار) is the company behind it. This file
    applies the name and the chosen mark (four blocks with a teal core) to the
    shell, the sign-in screen, the browser tab and the tab icon, and keeps them
    applied as the app re-renders. */
@@ -8,13 +8,13 @@
   var M = window.Masar;
   if (!M) return;
 
-  var NAME = { en: 'Madar', ar: 'مدار' };
+  var NAME = { en: 'Masar', ar: 'مسار' };
   var OLD = { en: 'Masar', ar: 'مسار' };
   var TEAL = '#20C6B2';
   var NAVY = '#123358';
   var TITLE = {
-    en: 'Madar — one system for every institution',
-    ar: 'مدار — نظام واحد لكل مؤسسة'
+    en: 'Masar — one system for every institution',
+    ar: 'مسار — نظام واحد لكل مؤسسة'
   };
 
   /* The header mark, drawn from the same geometry as the logo file. */

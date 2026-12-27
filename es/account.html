@@ -1,0 +1,198 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu cuenta en el grupo Masar</title>
+<meta name="description" content="Tu cuenta Masar, separada de los demás sitios: exporta tus datos o borra tu cuenta tú mismo.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://qalabi.github.io/masar/brand/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#12233a;--ink2:#5b6470;--line:#dfe3e8;--bg:#f7f8f9;--brand:#0f5f4a;--soft:#e9f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h1{font-size:1.35rem;margin:0 0 6px}
+h2{font-size:1.02rem;margin:0 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--ink2);font-size:.92rem}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+button.danger{background:#fff;border-color:#c0483c;color:#b3261e;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sites{display:grid;gap:10px;margin-top:6px}
+.site{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.site b{display:block}
+.site a{color:var(--brand);font-size:.9rem}
+.pill{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--brand)}
+.pill.off{background:#f1f2f4;color:var(--ink2)}
+.me{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{width:46px;height:46px;border-radius:50%;background:#12233a;color:#fff;display:grid;place-items:center;font-weight:700}
+.msg{min-height:20px;font-size:.9rem;color:#b3261e;margin-top:8px}
+.msg.ok{color:var(--brand)}
+footer{margin-top:26px;font-size:.85rem;color:var(--ink2);text-align:center}
+html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang="en"]{display:none !important}
+.langsw{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.langsw button{border:0;background:none;padding:5px 11px;border-radius:999px;font-size:.82rem;color:var(--ink2)}
+.langsw button[aria-pressed="true"]{background:var(--soft);color:var(--brand);font-weight:700}
+</style>
+<link rel="canonical" href="https://qalabi.github.io/masar/es/account.html"><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"><link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"><link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/account.html"><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"></head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://qalabi.github.io/masar/./"><span data-i18n-lang="en">Masar <small>Grupo Masar</small></span><span data-i18n-lang="ar">مسار <small>مجموعة مسار</small></span></a>
+    <div class="row" style="gap:8px">
+      <div class="langsw" role="group" aria-label="Language / اللغة"><button type="button" data-set-lang="ar">عربي</button><button type="button" data-set-lang="en">EN</button></div>
+      <button type="button" id="top-btn" data-i18n-lang="ar">دخول</button><button type="button" id="top-btn2" data-i18n-lang="en">Iniciar sesión</button>
+    </div>
+  </header>
+
+  <div class="card" id="guest">
+    <h1><span data-i18n-lang="ar">حساب مدار، لوحده عن باقي المواقع</span><span data-i18n-lang="en">Una cuenta Masar, separada de los demás sitios</span></h1>
+    <p><span data-i18n-lang="ar">مسار ليه حساباته لوحده: الحساب اللي بتعمله هنا بيدخل مسار بس، ومش بيدخل المنتدى ولا مدقّق ولا حِصن ولا وظائف ولا المتجر. والحسابات اللي على المواقع التانية مش بتدخل مسار.</span><span data-i18n-lang="en">Masar tiene sus propias cuentas: la cuenta que creas aquí funciona solo en Masar, no en el foro, Mudaqqiq, Hisn ni en el resto de los sitios.</span></p>
+    <p class="muted"><span data-i18n-lang="ar">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</span><span data-i18n-lang="en">Los sitios a los que te unes aparecen aquí, y tu correo se guarda en una sola lista que puedes exportar o borrar tú mismo en cualquier momento.</span></p>
+    <div class="row">
+      <button class="primary" type="button" id="signin"><span data-i18n-lang="ar">دخول</span><span data-i18n-lang="en">Iniciar sesión</span></button>
+      <button type="button" id="signup"><span data-i18n-lang="ar">حساب جديد</span><span data-i18n-lang="en">Cuenta nueva</span></button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="me">
+      <div class="av" id="av">؟</div>
+      <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
+    </div>
+    <p class="muted" id="conf-note" hidden><span data-i18n-lang="ar">الإيميل ده لسه <b>غير مؤكد</b>. مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.</span><span data-i18n-lang="en">Este correo <b>no está confirmado</b> todavía. No recibirás ningún mensaje nuestro hasta que lo esté: la cuenta funciona con normalidad.</span></p>
+    <h2><span data-i18n-lang="ar">المواقع</span><span data-i18n-lang="en">Sitios</span></h2>
+    <div class="sites" id="sites"></div>
+    <h2 style="margin-top:18px"><span data-i18n-lang="ar">بياناتك</span><span data-i18n-lang="en">Tus datos</span></h2>
+    <p class="muted"><span data-i18n-lang="ar">قايمة البريد ملكك: تقدر تنزّلها كاملة أو تمسح حسابك من غير ما تكلم حد.</span><span data-i18n-lang="en">La lista de correos es tuya: puedes exportarla entera o borrar tu cuenta sin pedir permiso a nadie.</span></p>
+    <div class="row">
+      <button type="button" id="export"><span data-i18n-lang="ar">طلّع بياناتي (JSON)</span><span data-i18n-lang="en">Exportar mis datos (JSON)</span></button>
+      <button class="danger" type="button" id="del"><span data-i18n-lang="ar">امسح حسابي</span><span data-i18n-lang="en">Borrar mi cuenta</span></button>
+      <button type="button" id="out"><span data-i18n-lang="ar">خروج</span><span data-i18n-lang="en">Cerrar sesión</span></button>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <footer>
+    <div><span data-i18n-lang="ar">من مجموعة مسار — <a href="https://qalabi.github.io/masar/./" style="color:var(--brand)">بوابة مسار</a></span><span data-i18n-lang="en">Del grupo Masar — <a href="https://qalabi.github.io/masar/./" style="color:var(--brand)">Portal Masar</a></span></div>
+  <br><span data-i18n-lang="ar"><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">من مجموعة مسار — حسابك في كل المواقع</a></span><span data-i18n-lang="en"><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">Del grupo Masar — tu cuenta en todos los sitios</a></span></footer>
+</div>
+
+<script src="https://qalabi.github.io/masar/masar-auth.js?v=5"></script>
+<script>
+(function () {
+  'use strict';
+  var LANG = (function () {
+    var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'ar') return q;
+    var keys = ['masar-lang', 'masar:lang', 'lang'];
+    for (var i = 0; i < keys.length; i++) {
+      try { var v = localStorage.getItem(keys[i]); if (v === 'en' || v === 'ar') return v; } catch (e) {}
+    }
+    return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  })();
+  function T(a, b) { return LANG === 'en' ? b : a; }
+  function applyLang(l) {
+    LANG = l === 'ar' ? 'ar' : 'en';
+    var h = document.documentElement;
+    h.setAttribute('data-lang', LANG); h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+    try { localStorage.setItem('masar-lang', LANG); } catch (e) {}
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === LANG));
+    });
+    document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', T('حساب مسار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Masar account: export your data or delete your account yourself.'));
+    render(window.MasarAuth && window.MasarAuth.session);
+  }
+  var SITES = [
+    { id: 'jobs',   name: 'وظائف',   nameEn: 'Jobs',      url: 'https://qalabi.github.io/jobs-site/' },
+    { id: 'madq',   name: 'مدقّق',   nameEn: 'Mudaqqiq',  url: 'https://qalabi.github.io/invoice-check/' },
+    { id: 'nitaq',  name: 'نطاق',    nameEn: 'Nitaq',     url: 'https://qalabi.github.io/channel-frequencies/' },
+    { id: 'hisn',   name: 'حِصن',    nameEn: 'Hisn',      url: 'https://qalabi.github.io/hisn/' },
+    { id: 'forum',  name: 'المنتدى', nameEn: 'Forum',     url: 'https://qalabi.github.io/books-forum/' },
+    { id: 'store',  name: 'المتجر',  nameEn: 'Store',     url: 'https://naseej.pages.dev/' }
+  ];
+  var A = window.MasarAuth;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render(session) {
+    var on = !!session;
+    $('guest').hidden = on;
+    $('panel').hidden = !on;
+    var tb = on ? T('حسابي', 'My account') : T('دخول', 'Sign in');
+    $('top-btn').textContent = tb; if ($('top-btn2')) $('top-btn2').textContent = tb;
+    if ($('top-btn2')) $('top-btn2').style.display = LANG === 'en' ? '' : 'none';
+    $('top-btn').style.display = LANG === 'en' ? 'none' : '';
+    if (!on) return;
+    var email = (session.user && session.user.email) || '';
+    $('who').textContent = email.split('@')[0];
+    $('mail').textContent = email;
+    $('av').textContent = (email[0] || '؟').toUpperCase();
+    var confirmed = !!(session.user && session.user.email_confirmed_at);
+    $('conf-note').hidden = confirmed;
+    A.memberships().then(function (rows) {
+      var have = {};
+      rows.forEach(function (r) { have[r.site] = r; });
+      $('sites').innerHTML = SITES.map(function (s) {
+        var joined = !!have[s.id];
+        return '<div class="site"><div><b>' + T(s.name, s.nameEn) + '</b><a href="https://qalabi.github.io/masar/' + s.url + '" target="_blank" rel="noopener" dir="ltr">' + s.url + '</a></div>'
+          + (joined ? '<span class="pill">' + T('مشترك', 'Joined') + '</span>' : '<button type="button" data-join="' + s.id + '">' + T('انضم', 'Join') + '</button>')
+          + '</div>';
+      }).join('');
+      $('sites').querySelectorAll('[data-join]').forEach(function (b) {
+        b.onclick = function () {
+          b.disabled = true;
+          A.join(b.getAttribute('data-join')).then(function (r) {
+            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('مش عارف.', 'Not sure.'); }
+          });
+        };
+      });
+    });
+  }
+
+  applyLang(LANG);
+  A.init().then(function () { render(A.session); });
+  A.onChange(render);
+
+  function topClick() { if (A.session) { $('panel').scrollIntoView({ behavior: 'smooth' }); } else A.open('in'); }
+  $('top-btn').onclick = topClick;
+  if ($('top-btn2')) $('top-btn2').onclick = topClick;
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang')); });
+  });
+  $('signin').onclick = function () { A.open('in'); };
+  $('signup').onclick = function () { A.open('up'); };
+  $('out').onclick = function () { A.signOut(); };
+  $('export').onclick = function () {
+    A.exportData().then(function (data) {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'masar-account-' + Date.now() + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      $('msg2').className = 'msg ok';
+      $('msg2').textContent = T('اتنزّل ملف فيه حسابك والمواقع اللي أنت مشترك فيها.', 'A file with your account and the sites you joined has been downloaded.');
+    });
+  };
+  $('del').onclick = function () {
+    if (!confirm(T('هيتشال حسابك وكل اشتراكاتك في مواقع المجموعة نهائيًا. متأكد؟', 'Your account and all your memberships across the group sites will be deleted permanently. Are you sure?'))) return;
+    $('del').disabled = true;
+    A.deleteMe().then(function (r) {
+      $('del').disabled = false;
+      if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = T('اتمسح حسابك.', 'Your account has been deleted.'); }
+      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('مش عارف أمسح الحساب دلوقتي.', 'Could not delete the account right now.'); }
+    });
+  };
+})();
+</script>
+<script src="https://qalabi.github.io/masar/es-layer.js?v=1" defer></script></body>
+</html>

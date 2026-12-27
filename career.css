@@ -121,3 +121,7 @@ html[data-lang="ar"] .cc-res h4{text-transform:none;letter-spacing:0;font-size:.
   .plan td.wk{width:42px}
   .career-page .site-nav{display:none}
 }
+
+/* عنوان الكارت لازم ياخد مساحة دايرة الرقم، وإلا بيتقطع تحتها */
+.step-card b{padding-inline-end:34px;overflow-wrap:anywhere}
+.step-card h3{padding-inline-end:34px;overflow-wrap:anywhere}

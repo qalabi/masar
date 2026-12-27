@@ -1,6 +1,9 @@
 /* Masar — career test i18n overlay (questions). Generated file. */
 window.MASAR_CAREER_I18N = {
  "es": {
+  "Core": "Esencial",
+  "Important": "Importante",
+  "Extra": "Complementario",
   "What is your field of study?": "¿Cuál es tu campo de estudios?",
   "Computing or IT": "Informática o IT",
   "Engineering": "Ingeniería",
@@ -79,6 +82,9 @@ window.MASAR_CAREER_I18N = {
   "Making sure work is right before delivery": "Asegurar que el trabajo está bien antes de entregarlo"
  },
  "fr": {
+  "Core": "Essentiel",
+  "Important": "Important",
+  "Extra": "Complémentaire",
   "What is your field of study?": "Quel est votre domaine d'études ?",
   "Computing or IT": "Informatique ou IT",
   "Engineering": "Ingénierie",

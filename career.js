@@ -654,6 +654,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang(), false);
     localiseData(D);
+    TIER_EN.core = tr('Core'); TIER_EN.important = tr('Important'); TIER_EN.extra = tr('Extra');
     if (signedIn()) loadCloud().then(function (changed) { if (changed) applyLoaded(); }).catch(function () {});
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.addEventListener('click', function () { applyLang(b.getAttribute('data-set-lang'), true); if (state.ranked) renderResult(); });

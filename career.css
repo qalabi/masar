@@ -125,3 +125,5 @@ html[data-lang="ar"] .cc-res h4{text-transform:none;letter-spacing:0;font-size:.
 /* عنوان الكارت لازم ياخد مساحة دايرة الرقم، وإلا بيتقطع تحتها */
 .step-card b{padding-inline-end:34px;overflow-wrap:anywhere}
 .step-card h3{padding-inline-end:34px;overflow-wrap:anywhere}
+/* الأقسام اللي ليها لينك في النافبار: تفضل تحت الشريط الثابت، مش تحته */
+#test,#paths,#how,#result,#career-form,#run,#reset{scroll-margin-top:88px}

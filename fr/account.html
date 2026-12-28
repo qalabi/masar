@@ -100,7 +100,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     }
     return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
   })();
-  function T(a, b) { return LANG === 'en' ? b : a; }
+  function T(a, b) { return LANG === 'ar' ? a : b; }
   function applyLang(l) {
     LANG = (/\/fr\//.test(location.pathname)) ? 'fr' : (l === 'ar' ? 'ar' : 'en');
     var h = document.documentElement;

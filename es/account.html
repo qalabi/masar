@@ -89,7 +89,11 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
 <script>
 (function () {
   'use strict';
+  var PATH_LANGS = ['es','fr','de','pt','ru','zh','hi','id','tr','ur'];
   var LANG = (function () {
+    /* لغة الصفحة المعلنة في <html lang> تغلب أي شيء تاني */
+    var declared = (document.documentElement.getAttribute('lang') || '').slice(0,2).toLowerCase();
+    if (PATH_LANGS.indexOf(declared) !== -1) return declared;
     var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     if (q === 'en' || q === 'ar') return q;
     var keys = ['masar-lang', 'masar:lang', 'lang'];
@@ -98,9 +102,11 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     }
     return (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
   })();
-  function T(a, b) { return LANG === 'en' ? b : a; }
+  function T(a, b) { return LANG === 'ar' ? a : b; }
   function applyLang(l) {
-    LANG = l === 'ar' ? 'ar' : 'en';
+    var decl = (document.documentElement.getAttribute('lang') || '').slice(0,2).toLowerCase();
+    if (PATH_LANGS.indexOf(decl) !== -1) l = decl;
+    LANG = l === 'ar' ? 'ar' : (l === 'en' ? 'en' : l);
     var h = document.documentElement;
     h.setAttribute('data-lang', LANG); h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
     try { localStorage.setItem('masar-lang', LANG); } catch (e) {}

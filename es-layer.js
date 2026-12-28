@@ -30,7 +30,7 @@
 "© 2026 Masar — All rights reserved. Copying this site, its design or its data, or republishing it without written permission, is not allowed.": "© 2026 Masar — Todos los derechos reservados. Copiar este sitio, su diseño o sus datos, o republicarlos sin autorización escrita, no está permitido.",
 "Parent company": "Empresa matriz",
 "A Masar account, separate from the other sites": "Una cuenta Masar, distinta de los otros sitios",
-"Masar has its own accounts: an account you create here works on Masar only, not on the forum, Mudaqqiq, Hisn, Jobs or the store. And accounts from the other sites do not work here.": "Masar tiene sus propias cuentas: una cuenta creada aquí solo funciona en Masar, no en el foro, Mudaqqiq, Hisn, Jobs ni la tienda. Y las cuentas de los otros sitios no funcionan aquí.",
+"Masar has its own accounts: an account you create here works on Masar only, not on the forum, Mudaqqiq, Sur, Jobs or the store. And accounts from the other sites do not work here.": "Masar tiene sus propias cuentas: una cuenta creada aquí solo funciona en Masar, no en el foro, Mudaqqiq, Sur, Jobs ni la tienda. Y las cuentas de los otros sitios no funcionan aquí.",
 "The sites you join appear here, and your email is kept in one list you can export or delete yourself at any time.": "Los sitios a los que te unes aparecen aquí, y tu correo se guarda en una lista que puedes exportar o eliminar tú mismo en cualquier momento.",
 "New account": "Cuenta nueva",
 "This email is": "Este correo está",

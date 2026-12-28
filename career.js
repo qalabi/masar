@@ -43,7 +43,8 @@
     h.setAttribute('data-lang', lang);
     /* الوسم يعلن اللغة الحقيقية للصفحة (fr/es/…)، والبلوك المعروض يبقى بلوك en المترجم */
     h.setAttribute('lang', forced || lang);
-    h.setAttribute('dir', isAr() ? 'rtl' : 'ltr');
+    var pageL = pathLang() || lang;
+    h.setAttribute('dir', (pageL === 'ar' || pageL === 'ur') ? 'rtl' : 'ltr');
     if (persist && !forced) { try { localStorage.setItem(LS.lang, lang); } catch (e) {} }
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', (pathLang() ? false : (b.getAttribute('data-set-lang') === lang)) ? 'true' : 'false');

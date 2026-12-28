@@ -113,9 +113,9 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     document.querySelectorAll('[data-set-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === LANG));
     });
-    document.title = T('حسابك في مجموعة مسار', 'Your Masar group account');
+    document.title = (LANG === 'es') ? 'Tu cuenta del grupo Masar' : T('حسابك في مجموعة مسار', 'Your Masar group account');
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', T('حساب مسار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Masar account: export your data or delete your account yourself.'));
+    if (md) md.setAttribute('content', (LANG === 'es') ? 'Cuenta Masar aparte: exporta tus datos o borra tu cuenta tú mismo.' : T('حساب مسار لوحده: طلّع بياناتك أو امسح حسابك بنفسك.', 'Your Masar account: export your data or delete your account yourself.'));
     render(window.MasarAuth && window.MasarAuth.session);
   }
   var SITES = [

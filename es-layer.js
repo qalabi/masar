@@ -83,7 +83,7 @@
 "غير مؤكد": "sin confirmar",
 "مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.": "No recibirás ningún correo nuestro antes de la confirmación: la cuenta funciona con normalidad.",
 "بوابة مسار": "Portal Masar",
-"حسابك في كل المواقع": "Del grupo Masar — tu cuenta en todos los sitios",
+"حسابك في كل المواقع": "Tu cuenta en todos los sitios",
 "municipalities": "municipios",
 "schools": "escuelas",
 "Account created, but the email needs confirming first.": "Cuenta creada, pero primero hay que confirmar el correo.",

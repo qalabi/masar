@@ -16,7 +16,7 @@
     var r = list.filter(function (x) { return x.id === id; })[0];
     return r ? (r.name || id) : '—';
   }
-  function money(n) { return (Math.round(Number(n || 0) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'); }
+  function money(n) { return (Math.round(Number(n || 0) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'); }
 
   /* ---------- registration ---------- */
   function addModule(id, name, icon, fields, columns) {

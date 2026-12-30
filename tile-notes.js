@@ -13,7 +13,7 @@
   function recs(sector, mod) { return store.get('data.' + sector + '.' + mod, []) || []; }
   function num(x) { return Number(x || 0); }
   function today() { return new Date().toISOString().slice(0, 10); }
-  function money(n) { return (Math.round(num(n) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'); }
+  function money(n) { return (Math.round(num(n) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'); }
 
   var NOTES = {
     /* business */

@@ -209,7 +209,7 @@
       list.map(function (x) {
         var state = x.paidOn ? (x.dueOn && x.paidOn > x.dueOn ? tx('Paid late', 'سُدد متأخر') : tx('Paid', 'مسدد'))
           : (x.dueOn && x.dueOn < t ? tx('Overdue', 'متأخر') : tx('Waiting', 'منتظر'));
-        return [x.taxpayer || '', x.period || '', x.dueOn || '', num(x.amount).toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'), x.paidOn || '—', state];
+        return [x.taxpayer || '', x.period || '', x.dueOn || '', num(x.amount).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'), x.paidOn || '—', state];
       }), tx('No filings yet.', 'مفيش إقرارات بعد.')));
     root.appendChild(panel(tx('All filings', 'كل الإقرارات'), holder));
 
@@ -250,7 +250,7 @@
     var keys = Object.keys(by).sort().reverse();
     var rows = keys.map(function (k) {
       var b = by[k];
-      return [k, String(b.n), b.due.toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'), b.paid.toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'), (b.due - b.paid).toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US')];
+      return [k, String(b.n), b.due.toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'), b.paid.toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'), (b.due - b.paid).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US')];
     });
     root.appendChild(panel(tx('Per period', 'لكل فترة'),
       table([tx('Period', 'الفترة'), tx('Filings', 'الإقرارات'), tx('Filed', 'المقدّم'), tx('Paid', 'المسدد'), tx('Gap', 'الفرق')], rows,

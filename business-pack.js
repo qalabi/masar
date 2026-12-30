@@ -13,7 +13,7 @@
   function put(mod, list) { store.set('data.business.' + mod, list); }
   function uid() { return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function num(x) { return Number(x || 0); }
-  function money(n) { return (Math.round(num(n) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-EG' : 'en-US'); }
+  function money(n) { return (Math.round(num(n) * 100) / 100).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'); }
   function today() { return new Date().toISOString().slice(0, 10); }
   function days(a, b) {
     if (!a) return null;

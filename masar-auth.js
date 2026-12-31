@@ -58,7 +58,7 @@
       var rows = r.data || [];
       if (rows.length && rows[0].app !== app) {
         signOut();
-        return { error: L('الحساب ده مش حساب مسار. مسار ليه حساباته لوحده — استخدم حساب مسار أو اعمل واحد جديد.',
+        return { error: L('هذا الحساب ليس حساب مسار. ومسار له حساباته وحدها — استخدم حساب مسار أو اعمل واحد جديد.',
                           'This is not a Masar account. Masar has its own accounts — sign in with a Masar account or create one.') };
       }
       if (!rows.length) {

@@ -227,7 +227,7 @@
       needBody.className = 'panel-body';
       var p1 = document.createElement('p');
       p1.className = 'muted';
-      p1.textContent = tx('Sign in to cloud sync to read enquiries: they live in the database, not in this browser.', 'سجّل الدخول للمزامنة السحابية عشان تقرأ الاستفسارات: فهي في قاعدة البيانات لا في المتصفح.');
+      p1.textContent = tx('Sign in to cloud sync to read enquiries: they live in the database, not in this browser.', 'سجّل الدخول للمزامنة السحابية لتقرأ الاستفسارات: فهي في قاعدة البيانات لا في المتصفح.');
       needBody.appendChild(p1);
       need.appendChild(needBody);
       container.appendChild(need);

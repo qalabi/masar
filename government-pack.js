@@ -294,11 +294,11 @@
     var missing = list.filter(function (l) { return !l.number || !l.issued || !l.expires; });
     M.clear(root);
     root.appendChild(title(tx('Licence audit', 'تدقيق التراخيص'),
-      tx('Records whose status and dates do not agree, and records missing a number or a date.', 'سجلات حالتها وتواريخها مش متوافقة، وسجلات ناقصة رقم أو تاريخ.')));
+      tx('Records whose status and dates do not agree, and records missing a number or a date.', 'سجلات حالتها وتواريخها غير متوافقة، وسجلات ناقصة رقم أو تاريخ.')));
     root.appendChild(panel(tx('Active but past the expiry date', 'ساري لكن عدّى تاريخ الانتهاء'),
       table([tx('Holder', 'المرخّص له'), tx('Number', 'الرقم'), tx('Expires', 'ينتهي'), tx('Status', 'الحالة')],
         mismatch.map(function (l) { return [l.holder || '', l.number || '—', l.expires || '—', l.status || '']; }),
-        tx('No contradictions found.', 'مفيش تعارض.'))));
+        tx('No contradictions found.', 'لا تعارض.'))));
     root.appendChild(panel(tx('Missing number or date', 'ناقص رقم أو تاريخ'),
       table([tx('Holder', 'المرخّص له'), tx('Number', 'الرقم'), tx('Issued', 'الإصدار'), tx('Expires', 'ينتهي')],
         missing.map(function (l) { return [l.holder || '', l.number || '—', l.issued || '—', l.expires || '—']; }),

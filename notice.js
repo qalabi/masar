@@ -32,7 +32,7 @@
     if (lead) lead.textContent = tx('Two ways in. ', 'طريقتين للدخول. ');
     if (body) body.textContent = tx(
       'Demo sign-in opens sample records that stay in this browser. A real account keeps your institution\u2019s records in your account on the server, one table per section, and opens them on any device. The sample records are still examples, not real patient, student or citizen data.',
-      'الدخول التجريبي بيفتح سجلات أمثلة بتفضل على المتصفح ده. الحساب الحقيقي بيحفظ سجلات مؤسستك في حسابك على السيرفر، جدول لكل قسم، وبتفتح على أي جهاز. سجلات الأمثلة تفضل أمثلة، مش بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
+      'الدخول التجريبي يفتح سجلات أمثلة تبقى على هذا المتصفح. الحساب الحقيقي بيحفظ سجلات مؤسستك في حسابك على السيرفر، جدول لكل قسم، وبتفتح على أي جهاز. سجلات الأمثلة تبقى أمثلة، لا بيانات مرضى أو طلاب أو مواطنين حقيقيين.'
     );
   }
 

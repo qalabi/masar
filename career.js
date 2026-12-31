@@ -460,7 +460,7 @@
 
     if (!full) {
       html += '<div class="gate"><h3>' + T('الخطة الكاملة بعد التسجيل', 'The full plan comes after signing up') + '</h3>' +
-        '<p>' + T('من غير حساب بتشوف أفضل مسار ونسبته وسببه. سجّل حساب ببريدك عشان تفتح: ترتيب أفضل ٣ مسارات، فجوة المهارات، خطة الأسابيع، حفظ التقدم، وإعادة الاختبار.',
+        '<p>' + T('من غير حساب بتشوف أفضل مسار ونسبته وسببه. سجّل حسابًا ببريدك لتفتح: ترتيب أفضل ٣ مسارات، فجوة المهارات، خطة الأسابيع، حفظ التقدم، وإعادة الاختبار.',
                    'Without an account you see the best path, its score and the reason. Create an account with your email to unlock the top three, the skills gap, the weekly plan, progress saving and retesting.') + '</p>' +
         '<div class="auth" id="auth">' + authFormHTML() + '</div><div class="msg" id="auth-msg"></div></div>';
     } else {

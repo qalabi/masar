@@ -509,7 +509,7 @@
         });
         row.appendChild(left); row.appendChild(btn); box.appendChild(row);
       });
-    }).catch(function () { box.textContent = t('مش قادر أقرا السجل', 'Could not read the history'); });
+    }).catch(function () { box.textContent = t('لا أستطيع قراءة السجل', 'Could not read the history'); });
   }
 
   function publishAll() {

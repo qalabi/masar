@@ -59,7 +59,7 @@
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
         'Each line below is something you can check on the screens of this workspace right now. Nothing here is a claim about a named vendor.',
-        'كل سطر تحت تقدر تشوفه بنفسك في شاشات مساحة العمل دي دلوقتي. لا كلام هنا عن شركة بالاسم.') })
+        'كل سطر تحت تقدر تشوفه بنفسك في شاشات مساحة العمل هذه الآن. لا كلام هنا عن شركة بالاسم.') })
     )));
 
     POINTS.forEach(function (p) {

@@ -163,7 +163,7 @@
     if (!c.email || c.pass.length < 6) { msg(t('اكتب بريد وكلمة سر ٦ حروف على الأقل', 'Enter an email and a password of 6 characters or more'), true); return; }
     if (busy) return;
     busy = true;
-    msg(t('بيعمل الحساب…', 'Creating the account…'));
+    msg(t('يُنشئ الحساب…', 'Creating the account…'));
     authReq('signup', { email: c.email, password: c.pass })
       .then(function (j) {
         var s = adopt(j, c.email);
@@ -172,7 +172,7 @@
       })
       .catch(function (e) {
         busy = false;
-        msg(/already|registered|exists/i.test(e.message) ? t('البريد ده معمول بيه حساب قبل كده. جرّب الدخول.', 'That email already has an account. Try signing in.') : e.message, true);
+        msg(/already|registered|exists/i.test(e.message) ? t('هذا البريد مستخدم في حساب سابق. جرّب تسجيل الدخول.', 'That email already has an account. Try signing in.') : e.message, true);
       });
   }
 

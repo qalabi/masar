@@ -2043,7 +2043,7 @@
       }
       var keys = Object.keys(dump.data);
       var msg = lang() === 'ar'
-        ? 'الاستعادة هتكتب ' + keys.length + ' مجموعة بيانات من النسخة الاحتياطية فوق اللي موجود دلوقتي. تحب نكمل؟'
+        ? 'الاستعادة هتكتب ' + keys.length + ' مجموعة بيانات من النسخة الاحتياطية فوق ما هو موجود الآن. تحب نكمل؟'
         : 'Restoring will write ' + keys.length + ' data sets from the backup over the current ones. Continue?';
       if (!confirm(msg)) return;
       try {
@@ -2110,7 +2110,7 @@
       h('div', { class: 'panel-head' }, h('h2', { text: lang() === 'ar' ? 'حذف الحساب' : 'Delete account' })),
       h('div', { class: 'panel-body' },
         h('p', { class: 'small muted', text: lang() === 'ar'
-          ? 'بيمسح مساحة العمل من المتصفح ده، وبيمسح النسخة المتزامنة من قاعدة البيانات كمان. لا يمكن التراجع.'
+          ? 'بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات أيضًا. لا يمكن التراجع.'
           : 'Removes the workspace from this browser and deletes the synced copy from the database. It cannot be undone.' }),
         h('div', { class: 'row-actions' },
           h('button', { class: 'btn btn-accent', type: 'button', text: lang() === 'ar' ? 'احذف حسابي وبياناتي' : 'Delete my account and data', onclick: deleteAccountFlow })
@@ -2170,7 +2170,7 @@
       localOnly();
     }).catch(function () {
       M.toast(lang() === 'ar'
-        ? 'مش قادر يمسح النسخة المتزامنة، فمحصلش حذف. جرّب تاني.'
+        ? 'لا يمكن مسح النسخة المتزامنة، فلم يحدث حذف. جرّب مرة أخرى.'
         : 'Could not delete the synced copy, so nothing was removed. Try again.', 'err');
     });
   }

@@ -471,7 +471,7 @@
             '<span class="bar"><i style="width:' + r.fit + '%"></i></span><span class="pct">' + r.fit + '%</span></li>';
         }).join('') + '</ul></div>';
 
-      html += '<div class="panel-x" id="why"><h3>' + T('ليه النتيجة دي؟', 'Why this result?') + '</h3><p class="sub">' +
+      html += '<div class="panel-x" id="why"><h3>' + T('لماذا هذه النتيجة؟', 'Why this result?') + '</h3><p class="sub">' +
         T('كل جزء من النسبة، والإجابة اللي جابته.', 'Every part of the score, and the answer that produced it.') + '</p>' +
         '<table class="ev"><thead><tr><th>' + T('الجزء', 'Part') + '</th><th>' + T('إجابتك', 'Your answer') + '</th><th>' + T('المساهمة', 'Contribution') + '</th></tr></thead><tbody>' +
         evidenceRows(R).map(function (row) {
@@ -518,7 +518,7 @@
         '<div class="jsonbox"><button class="copy" type="button" id="copy">' + T('انسخ', 'Copy') + '</button><pre id="json" dir="ltr">' + esc(json) + '</pre></div></div>';
     }
 
-    html += '<p class="note">' + T('الخطة إرشادية مش ضمان وظيفي، ومفيش توصيات دينية أو نفسية أو مالية.', 'The plan is guidance, not a job guarantee. No religious, psychological or financial advice.') + '</p>';
+    html += '<p class="note">' + T('الخطة إرشادية وليست ضمانًا وظيفيًا، ولا توصيات دينية أو نفسية أو مالية.', 'The plan is guidance, not a job guarantee. No religious, psychological or financial advice.') + '</p>';
 
     box.innerHTML = html;
     sec.hidden = false;
@@ -577,7 +577,7 @@
           : T('الخطوة الجاية: أسبوع ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal, 'Next step: week ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal);
         b.closest('tr').classList.toggle('done', b.checked);
         var m = document.getElementById('save-msg');
-        if (!signedIn()) { if (m) m.textContent = T('اتحفظ على الجهاز. سجّل دخول عشان يتحفظ في حسابك.', 'Saved on this device. Sign in to keep it in your account.'); return; }
+        if (!signedIn()) { if (m) m.textContent = T('حُفظ على الجهاز. سجّل دخول ليُحفظ في حسابك.', 'Saved on this device. Sign in to keep it in your account.'); return; }
         saveCloud().then(function () { if (m) m.textContent = T('اتحفظ في حسابك.', 'Saved to your account.'); })
           .catch(function () { if (m) m.textContent = T('الحفظ في الحساب فشل. محفوظ على الجهاز.', 'Account save failed. Kept on this device.'); });
       });

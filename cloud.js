@@ -290,7 +290,7 @@
     if (upBtn) upBtn.addEventListener('click', function () {
       var c = creds();
       if (!c.email || c.password.length < 6) { msg(t('اكتب بريد وكلمة سر ٦ حروف على الأقل', 'Enter an email and a password of 6 characters or more'), 'bad'); return; }
-      msg(t('بيعمل الحساب…', 'Creating the account…'), '');
+      msg(t('يُنشئ الحساب…', 'Creating the account…'), '');
       authReq('signup', c).then(function (j) {
         adopt(j, c.email);
         return pull();
@@ -317,7 +317,7 @@
     d.setAttribute('role', 'alert');
     d.style.cssText = 'position:fixed;inset-block-end:64px;inset-inline-start:50%;transform:translateX(-50%);z-index:9500;max-width:min(94vw,560px);'
       + 'background:#8c1d13;color:#fff;border-radius:12px;padding:12px 16px;font:600 13px/1.6 system-ui,Tahoma,sans-serif;text-align:center;box-shadow:0 10px 30px #0003';
-    d.textContent = t('بياناتك ما اتسحبتش من السيرفر، فالحفظ متوقف دلوقتي. اللي بتكتبه محفوظ على الجهاز. اضغط «زامن الآن» أو حدّث الصفحة.',
+    d.textContent = t('بياناتك لم تُسحب من السيرفر، فالحفظ متوقف الآن. اللي بتكتبه محفوظ على الجهاز. اضغط «زامن الآن» أو حدّث الصفحة.',
       'Your data could not be loaded from the server, so saving is paused. What you type stays on this device. Press "Sync now" or reload the page.');
     document.body.appendChild(d);
   }

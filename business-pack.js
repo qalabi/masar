@@ -171,7 +171,7 @@
         tx('Nothing is outstanding.', 'لا مستحقات.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Built from the invoices in the business section. Ageing counts from the due date, or from the invoice date when no due date is set.',
-      'محسوبة من الفواتير في قسم الأعمال. العمر بيتحسب من تاريخ الاستحقاق، أو من تاريخ الفاتورة إن لم يوجد استحقاق.') }));
+      'محسوبة من الفواتير في قسم الأعمال. العمر يُحسب من تاريخ الاستحقاق، أو من تاريخ الفاتورة إن لم يوجد استحقاق.') }));
     root.appendChild(sampleNote());
   }
 
@@ -378,10 +378,10 @@
         low.map(function (p) {
           var shortBy = num(p.reorder) - num(p.stock);
           return [p.sku || '', p.name || '', String(num(p.stock)), String(num(p.reorder)), shortBy > 0 ? String(shortBy) : '0'];
-        }), tx('Nothing is at its reorder level.', 'مفيش صنف عند حد الطلب.'))));
+        }), tx('Nothing is at its reorder level.', 'لا صنف عند حد الطلب.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'The reorder levels come from the stock records. Short by is the gap to the reorder level, not a production plan.',
-      'حدود الطلب جاية من سجلات المخزون. النقص هو الفرق لحد الطلب، مش خطة إنتاج.') }));
+      'حدود الطلب جاية من سجلات المخزون. النقص هو الفرق لحد الطلب، لا خطة إنتاج.') }));
     root.appendChild(sampleNote());
   }
 

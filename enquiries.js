@@ -346,8 +346,8 @@
           var p = document.createElement('p');
           p.className = 'muted';
           p.textContent = (err && err.status === 404)
-            ? tx('The enquiries table is not set up in the database yet.', 'جدول الاستفسارات لسه مش متعمل في قاعدة البيانات.')
-            : tx('Could not read enquiries just now. Try refresh.', 'مش قادر يقرأ الاستفسارات دلوقتي. جرّب تحديث.');
+            ? tx('The enquiries table is not set up in the database yet.', 'جدول الاستفسارات غير مُنشأ في قاعدة البيانات بعد.')
+            : tx('Could not read enquiries just now. Try refresh.', 'لا يمكن قراءة الاستفسارات الآن. جرّب التحديث.');
           bb.appendChild(p);
           box.appendChild(bb);
           list.appendChild(box);

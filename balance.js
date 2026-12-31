@@ -44,7 +44,7 @@
   function refused(entry, t) {
     return tx(
       'Entry ' + entry + ' cannot be posted: debit ' + money(t.debit) + ', credit ' + money(t.credit) + ', difference ' + money(t.diff) + '. Complete the missing side or leave it as a draft.',
-      'مش هينفع ترحّل القيد رقم ' + entry + ': المدين ' + money(t.debit) + ' والدائن ' + money(t.credit) + '، الفرق ' + money(t.diff) + '. كمّل الطرف الناقص أو سيبها مسودة.'
+      'لا يمكن ترحيل القيد رقم ' + entry + ': المدين ' + money(t.debit) + ' والدائن ' + money(t.credit) + '، الفرق ' + money(t.diff) + '. كمّل الطرف الناقص أو سيبها مسودة.'
     );
   }
 

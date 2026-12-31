@@ -279,7 +279,7 @@
     root.appendChild(panel(tx('Due within 60 days', 'ينتهي خلال 60 يوم'),
       table([tx('Holder', 'المرخّص له'), tx('Type', 'النوع'), tx('Number', 'الرقم'), tx('Expires', 'ينتهي'), tx('Days left', 'الأيام المتبقية'), tx('Status', 'الحالة')],
         soon.map(function (x) { return [x.l.holder || '', x.l.type || '', x.l.number || '', x.l.expires || '', String(x.left), x.l.status || '']; }),
-        tx('Nothing is due in the next 60 days.', 'مفيش تراخيص تنتهي في الستين يوم الجاية.'))));
+        tx('Nothing is due in the next 60 days.', 'لا تراخيص تنتهي في الستين يومًا المقبلة.'))));
     root.appendChild(sampleNote());
   }
 

@@ -39,7 +39,7 @@
   function sampleNote() {
     return h('p', { class: 'muted small', style: 'margin-top:12px;unicode-bidi:plaintext', text: tx(
       'Sample data only. Every record here is an example for the prototype; no real student or trainee data belongs on this screen.',
-      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ مفيش بيانات طلاب أو متدربين حقيقية على الشاشة دي.') });
+      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ لا بيانات طلاب أو متدربين حقيقية على هذه الشاشة.') });
   }
   function input(attrs) {
     var a = { style: 'padding:9px 11px;border:1px solid #d7d1c5;border-radius:9px;min-width:150px' };
@@ -169,7 +169,7 @@
       }
       body.push(line);
     }
-    root.appendChild(panel(tx('Week', 'الأسبوع'), table(grid, body, tx('No periods yet.', 'مفيش حصص بعد.'))));
+    root.appendChild(panel(tx('Week', 'الأسبوع'), table(grid, body, tx('No periods yet.', 'لا حصص بعد.'))));
 
     var cl = clashes(rows);
     root.appendChild(panel(tx('Teacher clashes', 'تعارض المعلّمين'),
@@ -177,7 +177,7 @@
         cl.map(function (c) {
           return [c.teacher, dayName(c.day), c.period, nameOf(classes, c.a.classId), nameOf(classes, c.b.classId)];
         }),
-        tx('No teacher is booked in two classes at the same time.', 'مفيش معلّم محجوز في صفين في نفس الوقت.'))));
+        tx('No teacher is booked in two classes at the same time.', 'لا معلّم محجوز في صفين في الوقت نفسه.'))));
     root.appendChild(sampleNote());
   }
 
@@ -221,17 +221,17 @@
       return [L() === 'ar' ? a.ar : a.en, list.filter(function (x) { return x.status === a.v; }).length];
     });
     root.appendChild(panel(tx('Funnel', 'المسار'),
-      table([tx('Stage', 'المرحلة'), tx('Applications', 'الطلبات')], counts, tx('No applications yet.', 'مفيش طلبات بعد.'))));
+      table([tx('Stage', 'المرحلة'), tx('Applications', 'الطلبات')], counts, tx('No applications yet.', 'لا طلبات بعد.'))));
 
     var rows = list.map(function (x) { return [x.name || '', x.stage || '', admLabel(x.status), x.appliedOn || '']; });
     var holder = h('div');
     holder.appendChild(table([tx('Applicant', 'المتقدم'), tx('Stage', 'المرحلة'), tx('Status', 'الحالة'), tx('Applied', 'تاريخ التقديم')], rows,
-      tx('No applications yet.', 'مفيش طلبات بعد.')));
+      tx('No applications yet.', 'لا طلبات بعد.')));
     root.appendChild(panel(tx('Applications', 'الطلبات'), holder));
 
     var ready = list.filter(function (x) { return x.status === 'offer'; });
     var conv = h('div');
-    if (!ready.length) conv.appendChild(h('p', { class: 'muted', style: 'unicode-bidi:plaintext', text: tx('No offers waiting to be enrolled.', 'مفيش عروض قبول مستنية التسجيل.') }));
+    if (!ready.length) conv.appendChild(h('p', { class: 'muted', style: 'unicode-bidi:plaintext', text: tx('No offers waiting to be enrolled.', 'لا عروض قبول في انتظار التسجيل.') }));
     ready.forEach(function (x) {
       var b = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: tx('Enrol ' + (x.name || ''), 'تسجيل ' + (x.name || '')) });
       b.addEventListener('click', function () {
@@ -303,7 +303,7 @@
     });
     root.appendChild(panel(tx('Load per student', 'العبء لكل طالب'),
       table([tx('Student', 'الطالب'), tx('Courses', 'المقررات'), tx('Credits', 'الساعات'), tx('Check', 'الفحص'), tx('Registered in', 'المسجّل')],
-        rows, tx('No students yet.', 'مفيش طلاب بعد.'))));
+        rows, tx('No students yet.', 'لا طلاب بعد.'))));
 
     var perCourse = courses.map(function (c) {
       var n = regs.filter(function (r) { return r.courseId === c.id; }).length;
@@ -311,7 +311,7 @@
     });
     root.appendChild(panel(tx('Seats per course', 'المقاعد لكل مقرر'),
       table([tx('Code', 'الكود'), tx('Course', 'المقرر'), tx('Credits', 'الساعات'), tx('Registered', 'المسجلين'), tx('State', 'الحالة')],
-        perCourse, tx('No courses yet.', 'مفيش مقررات بعد.'))));
+        perCourse, tx('No courses yet.', 'لا مقررات بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -332,7 +332,7 @@
     });
     root.appendChild(panel(tx('Average per student', 'المعدل لكل طالب'),
       table([tx('Student', 'الطالب'), tx('Grades recorded', 'عدد الدرجات'), tx('Average', 'المعدل'), tx('Standing', 'الحالة')],
-        rows, tx('No students yet.', 'مفيش طلاب بعد.'))));
+        rows, tx('No students yet.', 'لا طلاب بعد.'))));
 
     var subs = {};
     grades.forEach(function (g) {
@@ -345,7 +345,7 @@
       return [k, String(subs[k].n), (subs[k].sum / subs[k].n).toFixed(1) + '%'];
     });
     root.appendChild(panel(tx('Average per subject', 'المعدل لكل مادة'),
-      table([tx('Subject', 'المادة'), tx('Grades', 'الدرجات'), tx('Average', 'المعدل')], subRows, tx('No grades recorded yet.', 'مفيش درجات مسجلة بعد.'))));
+      table([tx('Subject', 'المادة'), tx('Grades', 'الدرجات'), tx('Average', 'المعدل')], subRows, tx('No grades recorded yet.', 'لا درجات مسجلة بعد.'))));
 
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Only the percentage average is shown. This screen does not convert it to a GPA, because that scale is set by each institution\'s own policy.',
@@ -385,7 +385,7 @@
     });
     root.appendChild(panel(tx('Runs', 'الدفعات'),
       table([tx('Course', 'الدورة'), tx('Starts', 'تبدأ'), tx('Enrolled / seats', 'المسجلين / المقاعد'), tx('Seats', 'المقاعد')],
-        rows, tx('No runs yet.', 'مفيش دفعات بعد.'))));
+        rows, tx('No runs yet.', 'لا دفعات بعد.'))));
 
     var f2 = row();
     var coSel = select(cohorts.map(function (c) { return { v: c.id, t: c.course || c.id }; }), (cohorts[0] || {}).id);
@@ -417,21 +417,21 @@
     M.clear(root);
     root.appendChild(title(tx('Completion check', 'فحص الإتمام'),
       tx('Attendance at 80% or more of the sessions. This is an attendance record, not a certificate of accreditation.',
-        'حضور 80% من الجلسات أو أكثر. ده سجل حضور، مش شهادة اعتماد.')));
+        'حضور 80% من الجلسات أو أكثر. هذا سجل حضور، لا شهادة اعتماد.')));
     root.appendChild(panel(tx('Met the attendance line', 'عدّوا حد الحضور'),
       table([tx('Trainee', 'المتدرب'), tx('Run', 'الدفعة'), tx('Attended', 'الحضور'), tx('Sessions', 'الجلسات'), tx('Rate', 'النسبة')],
         ready.map(function (e) {
           return [e.trainee || '', (cohorts.filter(function (c) { return c.id === e.cohortId; })[0] || {}).course || '—',
             String(num(e.attended)), String(num(e.sessions)), Math.round((num(e.attended) / num(e.sessions)) * 100) + '%'];
         }),
-        tx('Nobody has reached 80% yet.', 'محدش وصل 80% لسه.'))));
+        tx('Nobody has reached 80% yet.', 'لم يصل أحد إلى 80% بعد.'))));
     root.appendChild(panel(tx('Below the line', 'تحت الحد'),
       table([tx('Trainee', 'المتدرب'), tx('Run', 'الدفعة'), tx('Attended', 'الحضور'), tx('Sessions', 'الجلسات'), tx('Rate', 'النسبة')],
         short.map(function (e) {
           return [e.trainee || '', (cohorts.filter(function (c) { return c.id === e.cohortId; })[0] || {}).course || '—',
             String(num(e.attended)), String(num(e.sessions)), num(e.sessions) ? Math.round((num(e.attended) / num(e.sessions)) * 100) + '%' : '—'];
         }),
-        tx('Nothing is below the line.', 'مفيش حد تحت الحد.'))));
+        tx('Nothing is below the line.', 'لا أحد تحت الحد.'))));
     root.appendChild(sampleNote());
   }
 

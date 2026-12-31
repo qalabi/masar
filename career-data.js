@@ -728,7 +728,7 @@ window.MASAR_CAREER_DATA = {
    "en": "QA and Test Automation",
    "tag_ar": "جودة",
    "tag_en": "Quality",
-   "sum_ar": "التأكد إن اللي اتبنى فعلًا بيعمل اللي المفروض يعمله، قبل ما المستخدم يكتشف العكس.",
+   "sum_ar": "التأكد أن ما بُني فعلًا يفعل ما ينبغي أن يفعله، قبل أن يكتشف المستخدم العكس.",
    "sum_en": "Makes sure what was built actually works before a user finds out it does not.",
    "need": {
     "prog": 2,
@@ -872,7 +872,7 @@ window.MASAR_CAREER_DATA = {
    "en": "UI/UX Design",
    "tag_ar": "تصميم",
    "tag_en": "Design",
-   "sum_ar": "فهم المستخدم وتحويل احتياجه لواجهة واضحة تُختبر معه، مش مجرد شكل جميل.",
+   "sum_ar": "فهم المستخدم وتحويل حاجته إلى واجهة واضحة تُختبر معه، لا مجرد شكل جميل.",
    "sum_en": "Understands the user and turns the need into a clear interface, tested with real people.",
    "need": {
     "prog": 0,
@@ -1016,7 +1016,7 @@ window.MASAR_CAREER_DATA = {
    "en": "Product Management",
    "tag_ar": "منتج",
    "tag_en": "Product",
-   "sum_ar": "تحديد إيه اللي يستحق يُبنى ولمين، وقيادة الفريق لتنفيذه وقياس نتيجته.",
+   "sum_ar": "تحديد ما يستحق أن يُبنى ولمن، وقيادة الفريق لتنفيذه وقياس نتيجته.",
    "sum_en": "Decides what is worth building and for whom, then leads the team to ship and measure it.",
    "need": {
     "prog": 1,
@@ -1158,7 +1158,7 @@ window.MASAR_CAREER_DATA = {
  "questions": [
   {
    "id": "field",
-   "ar": "إيه تخصصك أو مجالك؟",
+   "ar": "ما تخصصك أو مجالك؟",
    "en": "What is your field of study?",
    "opts": [
     {
@@ -1198,7 +1198,7 @@ window.MASAR_CAREER_DATA = {
     },
     {
      "k": "none",
-     "ar": "مش طالب / مجال تاني",
+     "ar": "لست طالبًا / مجال آخر",
      "en": "Not studying / another field"
     }
    ]
@@ -1235,7 +1235,7 @@ window.MASAR_CAREER_DATA = {
     },
     {
      "k": "out",
-     "ar": "مش في الدراسة",
+     "ar": "لست في الدراسة",
      "en": "Not a student"
     }
    ]
@@ -1441,7 +1441,7 @@ window.MASAR_CAREER_DATA = {
   },
   {
    "id": "goal",
-   "ar": "إيه هدفك من الخطة؟",
+   "ar": "ما هدفك من الخطة؟",
    "en": "What is the goal of your plan?",
    "opts": [
     {
@@ -1495,7 +1495,7 @@ window.MASAR_CAREER_DATA = {
   },
   {
    "id": "learn",
-   "ar": "قد إيه بتقدر تتعلم لوحدك من غير مدرّس؟",
+   "ar": "إلى أي حد تستطيع أن تتعلم وحدك دون مدرّس؟",
    "en": "How well do you learn on your own without a teacher?",
    "opts": [
     {
@@ -1517,12 +1517,12 @@ window.MASAR_CAREER_DATA = {
   },
   {
    "id": "math",
-   "ar": "قد إيه مرتاح مع الرياضيات والإحصاء؟",
+   "ar": "إلى أي حد أنت مرتاح مع الرياضيات والإحصاء؟",
    "en": "How comfortable are you with maths and statistics?",
    "opts": [
     {
      "k": "0",
-     "ar": "مش مرتاح خالص",
+     "ar": "غير مرتاح إطلاقًا",
      "en": "Not comfortable"
     },
     {

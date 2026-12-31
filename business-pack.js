@@ -47,7 +47,7 @@
   function sampleNote() {
     return h('p', { class: 'muted small', style: 'margin-top:12px;unicode-bidi:plaintext', text: tx(
       'Sample data only. Every record here is an example for the prototype; no real customer, contract or production data belongs on this screen.',
-      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ مفيش بيانات عملاء أو عقود أو إنتاج حقيقية على الشاشة دي.') });
+      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ لا بيانات عملاء أو عقود أو إنتاج حقيقية على هذه الشاشة.') });
   }
   function input(attrs) {
     var a = { style: 'padding:9px 11px;border:1px solid #d7d1c5;border-radius:9px;min-width:140px' };
@@ -144,7 +144,7 @@
     });
     root.appendChild(panel(tx('Contracts', 'العقود'),
       table([tx('Project', 'المشروع'), tx('Client', 'العميل'), tx('Value', 'القيمة'), tx('Billed', 'المفوتر'), tx('Billed %', 'نسبة الفوترة'), tx('Collected', 'المحصّل'), tx('Uncollected', 'غير المحصّل'), tx('Status', 'الحالة')],
-        rows, tx('No projects yet.', 'مفيش مشاريع بعد.'))));
+        rows, tx('No projects yet.', 'لا مشاريع بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -168,10 +168,10 @@
         open.map(function (x) {
           return [x.v.number || '', nameOf(customers, x.v.customerId), x.v.date || '', x.v.dueDate || '', money(x.v.amount), money(x.v.paid), money(x.left), x.age === null ? '—' : String(x.age)];
         }),
-        tx('Nothing is outstanding.', 'مفيش مستحقات.'))));
+        tx('Nothing is outstanding.', 'لا مستحقات.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Built from the invoices in the business section. Ageing counts from the due date, or from the invoice date when no due date is set.',
-      'محسوبة من الفواتير في قسم الأعمال. العمر بيتحسب من تاريخ الاستحقاق، أو من تاريخ الفاتورة لو مفيش استحقاق.') }));
+      'محسوبة من الفواتير في قسم الأعمال. العمر بيتحسب من تاريخ الاستحقاق، أو من تاريخ الفاتورة إن لم يوجد استحقاق.') }));
     root.appendChild(sampleNote());
   }
 
@@ -190,7 +190,7 @@
           var margin = num(p.price) ? Math.round(((num(p.price) - num(p.cost)) / num(p.price)) * 100) : 0;
           return [p.sku || '', p.name || '', String(num(p.stock)), String(num(p.reorder)), money(p.cost), money(p.price), margin + '%'];
         }),
-        tx('Nothing is at its reorder level.', 'مفيش منتج عند حد الطلب.'))));
+        tx('Nothing is at its reorder level.', 'لا منتج عند حد الطلب.'))));
     var thin = products.filter(function (p) {
       return num(p.price) > 0 && ((num(p.price) - num(p.cost)) / num(p.price)) < 0.2;
     });
@@ -222,7 +222,7 @@
       tx(sales.length + ' sales lines, ' + money(total) + ' of sales recorded.', sales.length + ' سطر بيع، ' + money(total) + ' مبيعات مسجلة.')));
     root.appendChild(panel(tx('By product', 'حسب المنتج'),
       table([tx('Product', 'المنتج'), tx('Units', 'الكميات'), tx('Sales', 'المبيعات'), tx('Paid', 'المدفوع'), tx('Unpaid', 'غير المدفوع')], rows,
-        tx('No sales recorded yet.', 'مفيش مبيعات مسجلة بعد.'))));
+        tx('No sales recorded yet.', 'لا مبيعات مسجلة بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -277,7 +277,7 @@
         rows.map(function (x) {
           return [x.m.item || '', money(x.m.price), money(x.m.cost), x.margin + '%', x.margin < target ? tx('Below target', 'تحت الهدف') : tx('On target', 'في الهدف')];
         }),
-        tx('No menu items yet.', 'مفيش أصناف بعد.'))));
+        tx('No menu items yet.', 'لا أصناف بعد.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Costs are the ones you enter here; the screen does not estimate a recipe cost.',
       'التكاليف هي اللي بتدخلها هنا؛ الشاشة ما بتقدّرش تكلفة وصفة.') }));
@@ -303,7 +303,7 @@
       table([tx('Day', 'اليوم'), tx('Lines', 'السطور'), tx('Takings', 'الإيراد'), tx('Paid', 'المدفوع'), tx('Unpaid', 'غير المدفوع')],
         keys.map(function (k) {
           return [k, String(by[k].n), money(by[k].total), money(by[k].paid), money(by[k].total - by[k].paid)];
-        }), tx('No sales recorded yet.', 'مفيش مبيعات مسجلة بعد.'))));
+        }), tx('No sales recorded yet.', 'لا مبيعات مسجلة بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -339,7 +339,7 @@
     });
     root.appendChild(panel(tx('Runs', 'الدورات'),
       table([tx('Date', 'التاريخ'), tx('Product', 'المنتج'), tx('Planned', 'المخطط'), tx('Produced', 'المنتج'), tx('Gap', 'الفرق'), tx('Yield', 'المردود')],
-        rows, tx('No runs recorded yet.', 'مفيش دورات مسجلة بعد.'))));
+        rows, tx('No runs recorded yet.', 'لا دورات مسجلة بعد.'))));
 
     var totP = runs.reduce(function (a, r) { return a + num(r.planned); }, 0);
     var totO = runs.reduce(function (a, r) { return a + num(r.produced); }, 0);
@@ -361,7 +361,7 @@
         Object.keys(byProduct).map(function (k) {
           var b = byProduct[k];
           return [k, String(b.p), String(b.o), (b.p ? Math.round((b.o / b.p) * 100) : 0) + '%'];
-        }), tx('No runs recorded yet.', 'مفيش دورات مسجلة بعد.'))));
+        }), tx('No runs recorded yet.', 'لا دورات مسجلة بعد.'))));
     root.appendChild(sampleNote());
   }
 

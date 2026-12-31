@@ -54,7 +54,7 @@
     return h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('p', { class: 'muted small', style: 'margin:0;unicode-bidi:plaintext', text: tx(
         'Sample data only. Every record on this screen is an example for the prototype; no real patient, staff or clinic data belongs here.',
-        'بيانات نموذجية فقط. كل سجل في الشاشة دي مثال للعرض؛ مفيش بيانات مرضى أو أطباء أو عيادة حقيقية مكانها هنا.') })));
+        'بيانات نموذجية فقط. كل سجل في الشاشة دي مثال للعرض؛ لا بيانات مرضى أو أطباء أو عيادة حقيقية هنا.') })));
   }
   function table(headers, rows, emptyText) {
     if (!rows.length) return h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: emptyText });
@@ -88,7 +88,7 @@
 
     if (!patients.length) {
       root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
-        h('p', { class: 'muted', text: tx('No patients yet.', 'مفيش مرضى بعد.') }))));
+        h('p', { class: 'muted', text: tx('No patients yet.', 'لا مرضى بعد.') }))));
       return;
     }
 
@@ -125,17 +125,17 @@
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Visits', 'الزيارات') }),
       table([tx('Date', 'التاريخ'), tx('Doctor', 'الطبيب'), tx('Diagnosis', 'التشخيص')],
         pv.map(function (v) { return [v.date || '', nameOf(recs('health', 'doctors'), v.doctorId), (v.diagnosis || '').slice(0, 80)]; }),
-        tx('No visits recorded.', 'مفيش زيارات مسجلة.')))));
+        tx('No visits recorded.', 'لا زيارات مسجلة.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Prescriptions', 'الوصفات') }),
       table([tx('Date', 'التاريخ'), tx('Medicine', 'الدواء'), tx('Dose', 'الجرعة')],
         ps.map(function (v) { return [v.date || '', v.medicine || '', v.dose || '']; }),
-        tx('No prescriptions recorded.', 'مفيش وصفات مسجلة.')))));
+        tx('No prescriptions recorded.', 'لا وصفات مسجلة.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Invoices', 'الفواتير') }),
       table([tx('Date', 'التاريخ'), tx('Description', 'الوصف'), tx('Total', 'الإجمالي'), tx('Paid', 'المدفوع')],
         pi.map(function (v) { return [v.date || '', (v.description || '').slice(0, 60), money(v.amount), money(v.paid)]; }),
-        tx('No invoices recorded.', 'مفيش فواتير مسجلة.')))));
+        tx('No invoices recorded.', 'لا فواتير مسجلة.')))));
     root.appendChild(sampleNote());
   }
 
@@ -150,12 +150,12 @@
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Needs ordering', 'محتاج طلب') }),
       table([tx('Item', 'الصنف'), tx('Type', 'النوع'), tx('On hand', 'المتوفر'), tx('Minimum', 'الحد الأدنى')],
         low.map(function (i) { return [i.name || '', i.kind === 'medicine' ? tx('Medicine', 'دواء') : tx('Consumable', 'مستهلك'), i.qty || 0, i.min || 0]; }),
-        tx('Nothing is below its minimum.', 'مفيش صنف تحت الحد الأدنى.')))));
+        tx('Nothing is below its minimum.', 'لا صنف تحت الحد الأدنى.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('All items', 'كل الأصناف') }),
       table([tx('Item', 'الصنف'), tx('Type', 'النوع'), tx('On hand', 'المتوفر'), tx('Minimum', 'الحد الأدنى'), tx('Unit', 'الوحدة')],
         items.map(function (i) { return [i.name || '', i.kind === 'medicine' ? tx('Medicine', 'دواء') : tx('Consumable', 'مستهلك'), i.qty || 0, i.min || 0, i.unit || '']; }),
-        tx('No items yet. Use Add on this screen to enter one.', 'مفيش أصناف بعد. استخدم «إضافة» في الشاشة دي.')))));
+        tx('No items yet. Use Add on this screen to enter one.', 'لا أصناف بعد. استخدم «إضافة» في الشاشة دي.')))));
     root.appendChild(sampleNote());
   }
 
@@ -192,17 +192,17 @@
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Visits per doctor', 'الزيارات لكل طبيب') }),
       table([tx('Doctor', 'الطبيب'), tx('Visits', 'الزيارات')], byDoctor,
-        tx('No visits recorded yet.', 'مفيش زيارات مسجلة بعد.')))));
+        tx('No visits recorded yet.', 'لا زيارات مسجلة بعد.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Revenue per period', 'الإيراد لكل فترة') }),
       table([tx('Month', 'الشهر'), tx('Invoiced', 'المفوتر')], months,
-        tx('No invoices recorded yet.', 'مفيش فواتير مسجلة بعد.')))));
+        tx('No invoices recorded yet.', 'لا فواتير مسجلة بعد.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('No-shows', 'المواعيد اللي فاتت من غير حضور') }),
       h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
-        'A past appointment whose status is not Checked in.', 'أي موعد تاريخه فات وحالته مش «حضر».') }),
+        'A past appointment whose status is not Checked in.', 'أي موعد فات تاريخه وحالته ليست «حضر».') }),
       table([tx('Date', 'التاريخ'), tx('Patient', 'المريض'), tx('Doctor', 'الطبيب'), tx('Status', 'الحالة')], missed,
-        tx('No missed appointments.', 'مفيش مواعيد فايتة.')))));
+        tx('No missed appointments.', 'لا مواعيد فائتة.')))));
     root.appendChild(sampleNote());
   }
 
@@ -269,7 +269,7 @@
     });
     t.appendChild(tb);
     body.appendChild(rows.length ? h('div', { style: 'overflow-x:auto' }, t)
-      : h('p', { class: 'muted', text: tx('No doctors yet.', 'مفيش أطباء بعد.') }));
+      : h('p', { class: 'muted', text: tx('No doctors yet.', 'لا أطباء بعد.') }));
     body.appendChild(h('p', { class: 'muted small', style: 'margin-top:10px;unicode-bidi:plaintext', text: tx(
       'Fees start at zero; set each one and the totals follow. Sample data only.',
       'الأسعار تبدأ من صفر؛ حدد كل واحد والإجماليات بتتحدث. بيانات نموذجية فقط.') }));

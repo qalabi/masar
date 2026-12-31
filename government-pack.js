@@ -42,7 +42,7 @@
   function sampleNote() {
     return h('p', { class: 'muted small', style: 'margin-top:12px;unicode-bidi:plaintext', text: tx(
       'Sample data only. Every record here is an example for the prototype; no real citizen, taxpayer or licence holder data belongs on this screen.',
-      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ مفيش بيانات مواطنين أو ممولين أو مرخّص لهم حقيقية على الشاشة دي.') });
+      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ لا بيانات مواطنين أو ممولين أو مرخّص لهم حقيقية على هذه الشاشة.') });
   }
   function input(attrs) {
     var a = { style: 'padding:9px 11px;border:1px solid #d7d1c5;border-radius:9px;min-width:150px' };
@@ -139,7 +139,7 @@
       return [k, String(byType[k].n), String(byType[k].late)];
     });
     root.appendChild(panel(tx('Open requests by type', 'الطلبات المفتوحة حسب النوع'),
-      table([tx('Type', 'النوع'), tx('Open', 'مفتوح'), tx('Late', 'متأخر')], rows, tx('No open requests.', 'مفيش طلبات مفتوحة.'))));
+      table([tx('Type', 'النوع'), tx('Open', 'مفتوح'), tx('Late', 'متأخر')], rows, tx('No open requests.', 'لا طلبات مفتوحة.'))));
 
     var detail = open.map(function (r) {
       var d = days(r.date);
@@ -147,10 +147,10 @@
     }).sort(function (a, b) { return num(b[4]) - num(a[4]); });
     root.appendChild(panel(tx('Oldest open first', 'الأقدم أولًا'),
       table([tx('Code', 'الرمز'), tx('Citizen', 'مقدّم الطلب'), tx('Type', 'النوع'), tx('Received', 'تاريخ الاستلام'), tx('Days open', 'أيام مفتوح'), tx('State', 'الحالة')],
-        detail, tx('No open requests.', 'مفيش طلبات مفتوحة.'))));
+        detail, tx('No open requests.', 'لا طلبات مفتوحة.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'The day line is a working threshold you set here; it is not a statutory deadline.',
-      'الحد بالأيام هو حد عملي تحدده من هنا؛ مش مدة قانونية.') }));
+      'الحد بالأيام هو حد عملي تحدده من هنا؛ لا مدة قانونية.') }));
     root.appendChild(sampleNote());
   }
 
@@ -170,7 +170,7 @@
     }).sort(function (a, b) { return num(b[4]) - num(a[4]); });
     root.appendChild(panel(tx('All complaints, oldest first', 'كل الشكاوى، الأقدم أولًا'),
       table([tx('Date', 'التاريخ'), tx('Citizen', 'مقدّم الشكوى'), tx('Subject', 'الموضوع'), tx('Status', 'الحالة'), tx('Days', 'أيام'), tx('Reply', 'الرد')],
-        rows, tx('No complaints recorded.', 'مفيش شكاوى مسجلة.'))));
+        rows, tx('No complaints recorded.', 'لا شكاوى مسجلة.'))));
     root.appendChild(sampleNote());
   }
 
@@ -210,7 +210,7 @@
         var state = x.paidOn ? (x.dueOn && x.paidOn > x.dueOn ? tx('Paid late', 'سُدد متأخر') : tx('Paid', 'مسدد'))
           : (x.dueOn && x.dueOn < t ? tx('Overdue', 'متأخر') : tx('Waiting', 'منتظر'));
         return [x.taxpayer || '', x.period || '', x.dueOn || '', num(x.amount).toLocaleString(L() === 'ar' ? 'ar-u-nu-latn' : 'en-US'), x.paidOn || '—', state];
-      }), tx('No filings yet.', 'مفيش إقرارات بعد.')));
+      }), tx('No filings yet.', 'لا إقرارات بعد.')));
     root.appendChild(panel(tx('All filings', 'كل الإقرارات'), holder));
 
     if (late.length) {
@@ -254,7 +254,7 @@
     });
     root.appendChild(panel(tx('Per period', 'لكل فترة'),
       table([tx('Period', 'الفترة'), tx('Filings', 'الإقرارات'), tx('Filed', 'المقدّم'), tx('Paid', 'المسدد'), tx('Gap', 'الفرق')], rows,
-        tx('No filings yet.', 'مفيش إقرارات بعد.'))));
+        tx('No filings yet.', 'لا إقرارات بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -275,7 +275,7 @@
     root.appendChild(panel(tx('Expired', 'منتهية'),
       table([tx('Holder', 'المرخّص له'), tx('Type', 'النوع'), tx('Number', 'الرقم'), tx('Expired', 'انتهى'), tx('Days ago', 'أيام مضت'), tx('Status', 'الحالة')],
         expired.map(function (x) { return [x.l.holder || '', x.l.type || '', x.l.number || '', x.l.expires || '', String(-x.left), x.l.status || '']; }),
-        tx('Nothing has expired.', 'مفيش تراخيص منتهية.'))));
+        tx('Nothing has expired.', 'لا تراخيص منتهية.'))));
     root.appendChild(panel(tx('Due within 60 days', 'ينتهي خلال 60 يوم'),
       table([tx('Holder', 'المرخّص له'), tx('Type', 'النوع'), tx('Number', 'الرقم'), tx('Expires', 'ينتهي'), tx('Days left', 'الأيام المتبقية'), tx('Status', 'الحالة')],
         soon.map(function (x) { return [x.l.holder || '', x.l.type || '', x.l.number || '', x.l.expires || '', String(x.left), x.l.status || '']; }),

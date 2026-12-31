@@ -39,7 +39,7 @@
   function u16(b, o) { return b[o] | (b[o + 1] << 8); }
   function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
   function inflate(bytes) {
-    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error(t('المتصفح ده مش بيفتح Excel. احفظ الملف CSV وارفعه.', 'This browser cannot open Excel files. Save the sheet as CSV and upload that.')));
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error(t('هذا المتصفح لا يفتح Excel. احفظ الملف CSV وارفعه.', 'This browser cannot open Excel files. Save the sheet as CSV and upload that.')));
     var ds = new DecompressionStream('deflate-raw');
     var w = ds.writable.getWriter(); w.write(bytes); w.close();
     return new Response(ds.readable).arrayBuffer().then(function (b) {
@@ -50,7 +50,7 @@
   function unzip(buf) {
     var b = new Uint8Array(buf), i, eocd = -1;
     for (i = b.length - 22; i >= Math.max(0, b.length - 66000); i--) { if (u32(b, i) === 0x06054b50) { eocd = i; break; } }
-    if (eocd < 0) throw new Error(t('الملف مش Excel صالح.', 'This is not a valid Excel file.'));
+    if (eocd < 0) throw new Error(t('الملف ليس Excel صالحًا.', 'This is not a valid Excel file.'));
     var n = u16(b, eocd + 10), off = u32(b, eocd + 16), files = {}, k, p = off;
     for (k = 0; k < n; k++) {
       if (u32(b, p) !== 0x02014b50) break;
@@ -156,24 +156,24 @@
     switch (f.type) {
       case 'number': case 'money':
         n = v.replace(/[,\s]/g, '');
-        if (!/^-?\d+(\.\d+)?$/.test(n)) return { err: t('رقم مش مظبوط', 'not a number') + ' "' + v + '"' };
+        if (!/^-?\d+(\.\d+)?$/.test(n)) return { err: t('رقم غير صحيح', 'not a number') + ' "' + v + '"' };
         return { v: n };
-      case 'date': n = isoDate(v); return n ? { v: n } : { err: t('تاريخ مش مفهوم (استخدم YYYY-MM-DD)', 'unreadable date (use YYYY-MM-DD)') + ' "' + v + '"' };
-      case 'time': n = isoTime(v); return n ? { v: n } : { err: t('وقت مش مفهوم (HH:MM)', 'unreadable time (HH:MM)') + ' "' + v + '"' };
-      case 'email': return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? { v: v } : { err: t('بريد مش صحيح', 'invalid email') + ' "' + v + '"' };
+      case 'date': n = isoDate(v); return n ? { v: n } : { err: t('تاريخ غير مفهوم (استخدم YYYY-MM-DD)', 'unreadable date (use YYYY-MM-DD)') + ' "' + v + '"' };
+      case 'time': n = isoTime(v); return n ? { v: n } : { err: t('وقت غير مفهوم (HH:MM)', 'unreadable time (HH:MM)') + ' "' + v + '"' };
+      case 'email': return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? { v: v } : { err: t('بريد غير صحيح', 'invalid email') + ' "' + v + '"' };
       case 'select':
         for (i = 0; i < (f.options || []).length; i++) {
           o = f.options[i];
           if (norm(o.v) === norm(v) || norm(o.label.en) === norm(v) || norm(o.label.ar) === norm(v)) return { v: o.v };
         }
-        return { err: t('قيمة مش من الاختيارات', 'not one of the choices') + ' "' + v + '"' };
+        return { err: t('قيمة ليست من الاختيارات', 'not one of the choices') + ' "' + v + '"' };
       case 'ref':
         var list = window.Masar.engine.recs(sectorId, f.ref);
         for (i = 0; i < list.length; i++) {
           o = list[i];
           if (o.id === v || norm(o.name) === norm(v) || (o.number && norm(o.number) === norm(v)) || (o.code && norm(o.code) === norm(v))) return { v: o.id };
         }
-        return { err: t('مفيش سجل بالاسم ده في', 'no record found in') + ' ' + f.ref + ' "' + v + '"' };
+        return { err: t('لا سجل بهذا الاسم في', 'no record found in') + ' ' + f.ref + ' "' + v + '"' };
       default: return { v: v };
     }
   }
@@ -233,7 +233,7 @@
     var body = el('div');
     var modName = module.name[ar() ? 'ar' : 'en'] || module.name.en;
     box.appendChild(el('h3', { text: t('استيراد من Excel — ', 'Import from Excel — ') + modName }));
-    box.appendChild(el('p', { text: t('ملف .xlsx أو .csv، الصف الأول عناوين الأعمدة. بيتضاف سجلات جديدة بس، ومفيش حاجة موجودة بتتغير أو بتتمسح.',
+    box.appendChild(el('p', { text: t('ملف .xlsx أو .csv، الصف الأول عناوين الأعمدة. بيتضاف سجلات جديدة بس، ولا شيء موجود يتغير أو يُحذف.',
       'An .xlsx or .csv file with column titles in the first row. New records are added; nothing existing is changed or removed.') }));
     box.appendChild(fileIn); box.appendChild(status); box.appendChild(body);
     var cancel = el('button', { type: 'button', 'class': 'ghost', text: t('إغلاق', 'Close') });
@@ -242,7 +242,7 @@
 
     fileIn.addEventListener('change', function () {
       var f = fileIn.files && fileIn.files[0]; if (!f) return;
-      status.className = 'sum'; status.textContent = t('بيقرا الملف…', 'Reading the file…'); body.textContent = '';
+      status.className = 'sum'; status.textContent = t('يقرأ الملف…', 'Reading the file…'); body.textContent = '';
       readFile(f).then(function (rows) {
         rows = rows.filter(function (r) { return r && r.some(function (c) { return String(c || '').trim() !== ''; }); });
         if (rows.length < 2) throw new Error(t('الملف مفيهوش صفوف بيانات.', 'The file has no data rows.'));

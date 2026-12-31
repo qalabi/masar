@@ -73,7 +73,7 @@
   }
 
   function fresh() {
-    if (!s) return Promise.reject(new Error(t('مش مسجل دخول', 'Not signed in')));
+    if (!s) return Promise.reject(new Error(t('غير مسجل الدخول', 'Not signed in')));
     if (s.exp && s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve();
     return authReq('token?grant_type=refresh_token', { refresh_token: s.rt }).then(function (j) {
       adopt(j, s.email);

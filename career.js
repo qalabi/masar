@@ -199,7 +199,7 @@
       label: T('الهدف', 'Goal'),
       answer: answerText('goal', A.goal),
       v: R.parts[3].v,
-      note: T('قد إيه المسار بيخدم الهدف اللي كتبته.', 'How well the path serves the goal you picked.')
+      note: T('إلى أي مدى يخدم المسار الهدف الذي كتبته.', 'How well the path serves the goal you picked.')
     });
     rows.push({
       label: T('الوقت المتاح', 'Time available'),
@@ -228,7 +228,7 @@
                  : TF('You already have {covered} of {core} core skills; the rest is first in the plan.', {covered: covered, core: core.length}));
     }
     if (R.parts[1].v >= 0.65) {
-      out.push(isAr() ? ('اخترت «' + answerText('like', A.like) + '» كأكتر حاجة بتستمتع بيها، وده أساس شغل المسار.')
+      out.push(isAr() ? ('اخترت «' + answerText('like', A.like) + '» كأكثر ما تستمتع به، وهذا أساس عمل المسار.')
                  : TF('You picked "{answer}" as what you enjoy most, which is the core of this path.', {answer: answerText('like', A.like)}));
     }
     if (R.parts[2].v >= 0.8) {
@@ -309,7 +309,7 @@
   }
 
   /* ---------- طبقة الموديل (مقفولة) ---------- */
-  /* المكان الوحيد اللي هيستدعي موديل لغة بعدين. مفيش مفتاح ومفيش استدعاء في النسخة الحالية:
+  /* المكان الوحيد اللي هيستدعي موديل لغة بعدين. لا مفتاح ولا استدعاء في النسخة الحالية:
      enabled=false بترجّع null، والشاشة بتكمل بالقواعد المكتوبة. */
   var AI_EXPLAIN = {
     enabled: false,
@@ -353,7 +353,7 @@
 
   function fresh() {
     var s = session();
-    if (!s) return Promise.reject(new Error(T('مش مسجل دخول', 'Not signed in')));
+    if (!s) return Promise.reject(new Error(T('غير مسجل الدخول', 'Not signed in')));
     if (s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve(s);
     return authPost('token?grant_type=refresh_token', { refresh_token: s.rt }).then(function (j) {
       adopt(j, s.email); return session();
@@ -465,7 +465,7 @@
         '<div class="auth" id="auth">' + authFormHTML() + '</div><div class="msg" id="auth-msg"></div></div>';
     } else {
       html += '<div class="panel-x"><h3>' + T('ترتيب المسارات', 'Path ranking') + '</h3><p class="sub">' +
-        T('النسبة محسوبة من إجاباتك على ' + D.questions.length + ' سؤال بقواعد ثابتة، مش من موديل.', 'Scored from your answers to ' + D.questions.length + ' questions by fixed rules, not a model.') + '</p>' +
+        T('النسبة محسوبة من إجاباتك على ' + D.questions.length + ' سؤال بقواعد ثابتة، لا من موديل.', 'Scored from your answers to ' + D.questions.length + ' questions by fixed rules, not a model.') + '</p>' +
         '<ul class="ranked">' + state.ranked.slice(0, 3).map(function (r, i) {
           return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(isAr() ? r.career.ar : r.career.en) + '</span>' +
             '<span class="bar"><i style="width:' + r.fit + '%"></i></span><span class="pct">' + r.fit + '%</span></li>';

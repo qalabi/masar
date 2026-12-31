@@ -22,8 +22,8 @@
     },
     {
       t: { en: 'A published price', ar: 'سعر مكتوب' },
-      them: { en: 'Pricing is not on the site; you have to ask.', ar: 'السعر مش على الموقع؛ لازم تسأل.' },
-      us: { en: 'The price is written on the site, with no call required to see it.', ar: 'السعر مكتوب على الموقع، من غير أي مكالمة عشان تعرفه.' }
+      them: { en: 'Pricing is not on the site; you have to ask.', ar: 'السعر ليس على الموقع؛ لا بد أن تسأل.' },
+      us: { en: 'The price is written on the site, with no call required to see it.', ar: 'السعر مكتوب على الموقع، دون أي مكالمة لتعرفه.' }
     },
     {
       t: { en: 'Export and print everywhere', ar: 'تصدير وطباعة في كل شاشة' },
@@ -39,7 +39,7 @@
       t: { en: 'One account across the sectors', ar: 'حساب واحد عبر القطاعات' },
       them: { en: 'A separate product, a separate login and a separate user list for each app.', ar: 'منتج ودخول وقائمة مستخدمين منفصلة لكل تطبيق.' },
       us: { en: 'One account and one user list cover the clinic, the school, the government section and the business section, with roles set per sector.', ar: 'حساب واحد وقائمة مستخدمين واحدة بتغطي العيادة والمدرسة وقسم الحكومة وقسم الأعمال، والصلاحيات بتتحدد لكل قطاع.' },
-      planned: { en: 'Planned, not built yet: a record in one sector pointing at a record in another, such as a clinic visit attached to a school student.', ar: 'مخطط له ولسه مش مبني: سجل في قطاع يشير لسجل في قطاع تاني، زي زيارة عيادة مربوطة بطالب في المدرسة.' }
+      planned: { en: 'Planned, not built yet: a record in one sector pointing at a record in another, such as a clinic visit attached to a school student.', ar: 'مخطط له ولم يُبنَ بعد: سجل في قطاع يشير لسجل في قطاع تاني، زي زيارة عيادة مربوطة بطالب في المدرسة.' }
     },
     {
       t: { en: 'One system, four sectors', ar: 'نظام واحد، أربعة قطاعات' },
@@ -59,7 +59,7 @@
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
         'Each line below is something you can check on the screens of this workspace right now. Nothing here is a claim about a named vendor.',
-        'كل سطر تحت تقدر تشوفه بنفسك في شاشات مساحة العمل دي دلوقتي. مفيش هنا كلام عن شركة بالاسم.') })
+        'كل سطر تحت تقدر تشوفه بنفسك في شاشات مساحة العمل دي دلوقتي. لا كلام هنا عن شركة بالاسم.') })
     )));
 
     POINTS.forEach(function (p) {

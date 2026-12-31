@@ -45,7 +45,7 @@
     save(s);
   }
   function fresh() {
-    if (!s) return Promise.reject(new Error(t('مش مسجل دخول', 'Not signed in')));
+    if (!s) return Promise.reject(new Error(t('غير مسجل الدخول', 'Not signed in')));
     if (s.exp && s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve();
     return authReq('token?grant_type=refresh_token', { refresh_token: s.rt }).then(function (j) { adopt(j, s.email); })
       .catch(function (e) { s = null; save(null); throw e; });
@@ -120,7 +120,7 @@
       });
     }).catch(function (e) {
       if (e.status === 403 || e.status === 401) {
-        warn(t('السيرفر رفض التعديل: القسم ده مش من صلاحية حسابك.',
+        warn(t('السيرفر رفض التعديل: هذا القسم ليس من صلاحية حسابك.',
           'The server refused that change: this section is not in your role.'));
       }
       return false;
@@ -206,7 +206,7 @@
           try { M().render(); } catch (e) {}
           staffBadge();
         });
-      }).catch(function () { staffBadge(t('مش قادر أوصل للسيرفر', 'Cannot reach the server')); });
+      }).catch(function () { staffBadge(t('لا أستطيع الوصول إلى السيرفر', 'Cannot reach the server')); });
     }
     addLoginButton();
     addTeamButton();
@@ -312,7 +312,7 @@
 
   function staffSignIn() {
     var d = modal('<h3>' + t('دخول الموظفين', 'Staff sign-in') + '</h3>'
-      + '<p>' + t('بريدك وكلمة السر اللي اتبعتتلك. الصلاحيات جاية من السيرفر، مش من المتصفح.',
+      + '<p>' + t('بريدك وكلمة السر اللي اتبعتتلك. الصلاحيات تأتي من السيرفر، لا من المتصفح.',
         'Your email and the password you were given. Your permissions come from the server, not the browser.') + '</p>'
       + '<label>' + t('البريد', 'Email') + '</label><input id="st-email" type="email" dir="ltr" autocomplete="username">'
       + '<label>' + t('كلمة السر', 'Password') + '</label><input id="st-pass" type="password" dir="ltr" autocomplete="current-password">'
@@ -339,7 +339,7 @@
         if (!m) {
           /* wrong code: no workspace access, so drop the session instead of leaving them half signed in */
           signOut(true);
-          throw new Error(t('البريد أو الكود مش مظبوطين. اتأكد من الاتنين مع صاحب المساحة.', 'That email and code do not match an invitation. Check both with the workspace owner.'));
+          throw new Error(t('البريد أو الكود غير صحيحين. اتأكد من الاتنين مع صاحب المساحة.', 'That email and code do not match an invitation. Check both with the workspace owner.'));
         }
         applyUser();
         return pullAll().then(function () { location.reload(); });
@@ -371,7 +371,7 @@
   function teamPanel() {
     var c = cloud();
     var d = modal('<h3>' + t('حسابات الفريق', 'Staff accounts') + '</h3>'
-      + '<p>' + t('كل واحد بحسابه ودوره. السيرفر هو اللي بيرفض التعديل اللي مش من حقه.',
+      + '<p>' + t('كل واحد بحسابه ودوره. السيرفر هو الذي يرفض التعديل غير المسموح.',
         'Each person gets an account and a role. The server is what refuses a change outside that role.') + '</p>'
       + '<div id="st-list">…</div>'
       + '<label>' + t('بريد الموظف', 'Staff email') + '</label><input id="stm-email" type="email" dir="ltr">'
@@ -390,7 +390,7 @@
         headers: { apikey: KEY, Authorization: 'Bearer ' + c.at }
       }).then(function (r) { return r.json(); }).then(function (rows) {
         var box = d.querySelector('#st-list');
-        if (!Array.isArray(rows) || !rows.length) { box.innerHTML = '<div class="member"><small>' + t('مفيش حد لسه.', 'Nobody yet.') + '</small></div>'; return; }
+        if (!Array.isArray(rows) || !rows.length) { box.innerHTML = '<div class="member"><small>' + t('لا أحد بعد.', 'Nobody yet.') + '</small></div>'; return; }
         box.innerHTML = '';
         rows.forEach(function (m) {
           var row = document.createElement('div'); row.className = 'member';
@@ -407,7 +407,7 @@
                 body: JSON.stringify({ code_hash: hash, member_id: null })
               });
             }).then(function () { showCode(d, m.email, code); refresh(); })
-              .catch(function () { msg(d, t('مش قادر أعمل كود جديد', 'Could not make a new code'), 'bad'); });
+              .catch(function () { msg(d, t('لا أستطيع إنشاء كود جديد', 'Could not make a new code'), 'bad'); });
           });
           var del = document.createElement('button'); del.type = 'button'; del.className = 'ghost'; del.textContent = t('احذف', 'Remove');
           del.style.flex = 'none'; del.style.padding = '6px 10px';
@@ -420,7 +420,7 @@
           acts.appendChild(re); acts.appendChild(del);
           row.appendChild(acts); box.appendChild(row);
         });
-      }).catch(function () { d.querySelector('#st-list').textContent = t('مش قادر أقرا القائمة', 'Could not read the list'); });
+      }).catch(function () { d.querySelector('#st-list').textContent = t('لا أستطيع قراءة القائمة', 'Could not read the list'); });
     }
     refresh();
     d.querySelector('#stm-add').addEventListener('click', function () {
@@ -480,7 +480,7 @@
   function historyPanel() {
     var c = cloud(); if (!c || !c.uid) return;
     var d = modal('<h3>' + t('سجل التعديلات', 'Change history') + '</h3>'
-      + '<p>' + t('مين عدّل إيه وامتى، متسجل على السيرفر ومينفعش حد يمسحه. الاسترجاع بيرجّع القسم لحالته بعد التعديل ده.',
+      + '<p>' + t('من عدّل وماذا ومتى، مسجّل على السيرفر ولا يمكن لأحد حذفه. الاسترجاع بيرجّع القسم لحالته بعد التعديل ده.',
         'Who changed what and when, recorded by the server and not removable by anyone. Restore puts the section back as it was after that change.') + '</p>'
       + '<div id="st-hist">…</div><div class="msg"></div>');
     var box = d.querySelector('#st-hist');
@@ -488,7 +488,7 @@
       headers: { apikey: KEY, Authorization: 'Bearer ' + c.at }
     }).then(function (r) { return r.json(); }).then(function (rows) {
       box.textContent = '';
-      if (!Array.isArray(rows) || !rows.length) { box.textContent = t('مفيش تعديلات متسجلة لسه.', 'No changes recorded yet.'); return; }
+      if (!Array.isArray(rows) || !rows.length) { box.textContent = t('لا تعديلات مسجلة بعد.', 'No changes recorded yet.'); return; }
       rows.forEach(function (a) {
         var row = document.createElement('div'); row.className = 'member';
         var left = document.createElement('span');

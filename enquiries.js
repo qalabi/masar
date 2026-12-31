@@ -89,13 +89,13 @@
     intro.className = 'small muted';
     intro.textContent = tx(
       'Tell us who you are, how to reach you and what you need. We answer in the order they come in.',
-      'قولنا إنت مين، وإزاي نوصلك، وإيه اللي محتاجه. بنرد بالترتيب.'
+      'قولنا إنت مين، وكيف نصل إليك، وإيه اللي محتاجه. بنرد بالترتيب.'
     );
     body.appendChild(intro);
 
     var name = field('enq-name', tx('Your name', 'اسمك'), tx('Name', 'الاسم'));
-    var contact = field('enq-contact', tx('How to reach you', 'إزاي نوصلك'), tx('Phone, email or WhatsApp', 'تليفون أو بريد أو واتساب'));
-    var message = field('enq-msg', tx('What do you need', 'محتاج إيه'), tx('A sentence or two is enough', 'سطر أو اتنين يكفيوا'), true);
+    var contact = field('enq-contact', tx('How to reach you', 'كيف نصل إليك'), tx('Phone, email or WhatsApp', 'تليفون أو بريد أو واتساب'));
+    var message = field('enq-msg', tx('What do you need', 'ما تحتاج'), tx('A sentence or two is enough', 'سطر أو سطران يكفيانوا'), true);
 
     /* honeypot: a real person never fills this, a script often does */
     var trap = document.createElement('input');
@@ -136,16 +136,16 @@
             if (trap.value) { say(tx('Thanks, that is in.', 'شكرًا، وصلنا.'), 'ok'); return true; }
             if (!payload.name) { say(tx('Please add your name.', 'اكتب اسمك لو سمحت.'), 'err'); name.focus(); return false; }
             if (!payload.contact) { say(tx('Please leave a phone, email or WhatsApp number.', 'سيب تليفون أو بريد أو رقم واتساب.'), 'err'); contact.focus(); return false; }
-            if (!payload.message) { say(tx('Please write what you need.', 'اكتب محتاج إيه.'), 'err'); message.focus(); return false; }
+            if (!payload.message) { say(tx('Please write what you need.', 'اكتب ما تحتاج.'), 'err'); message.focus(); return false; }
             if (tooSoon()) { say(tx('Just a moment before sending another one.', 'استنى شوية قبل ما تبعت تاني.'), 'err'); return false; }
-            say(tx('Sending…', 'بيتبعت…'), '');
+            say(tx('Sending…', 'يُرسل…'), '');
             send(payload).then(function () {
               stamp();
               say(tx('Thanks, that is in. We will get back to you.', 'شكرًا، وصلنا. وهنرجعلك.'), 'ok');
               setTimeout(function () { box.close(); }, 1400);
             }).catch(function (err) {
-              if (err && err.status === 404) say(tx('Enquiries are not open yet.', 'الاستفسارات لسه مش مفعّلة.'), 'err');
-              else say(tx('Could not send that. Try again in a moment.', 'مش قادر يبعت. جرّب تاني بعد شوية.'), 'err');
+              if (err && err.status === 404) say(tx('Enquiries are not open yet.', 'الاستفسارات غير مفعّلة بعد.'), 'err');
+              else say(tx('Could not send that. Try again in a moment.', 'لا يمكن الإرسال. جرّب مرة أخرى بعد قليل.'), 'err');
             });
             return false;
           }
@@ -227,7 +227,7 @@
       needBody.className = 'panel-body';
       var p1 = document.createElement('p');
       p1.className = 'muted';
-      p1.textContent = tx('Sign in to cloud sync to read enquiries: they live in the database, not in this browser.', 'سجّل الدخول للمزامنة السحابية عشان تقرأ الاستفسارات: هي في قاعدة البيانات مش في المتصفح.');
+      p1.textContent = tx('Sign in to cloud sync to read enquiries: they live in the database, not in this browser.', 'سجّل الدخول للمزامنة السحابية عشان تقرأ الاستفسارات: فهي في قاعدة البيانات لا في المتصفح.');
       needBody.appendChild(p1);
       need.appendChild(needBody);
       container.appendChild(need);
@@ -298,7 +298,7 @@
           paintCount();
         }).catch(function () {
           toggle.disabled = false;
-          if (m && m.toast) m.toast(tx('Could not save that. Try again.', 'مش قادر يحفظ. جرّب تاني.'), 'err');
+          if (m && m.toast) m.toast(tx('Could not save that. Try again.', 'لا يمكن الحفظ. جرّب مرة أخرى.'), 'err');
         });
       });
       actions.appendChild(toggle);
@@ -328,7 +328,7 @@
             eb.className = 'panel-body';
             var ep = document.createElement('p');
             ep.className = 'muted';
-            ep.textContent = tx('Nothing yet. Enquiries sent from the form show up here.', 'مفيش حاجة لسه. الاستفسارات اللي تتبعت من الفورم بتظهر هنا.');
+            ep.textContent = tx('Nothing yet. Enquiries sent from the form show up here.', 'لا شيء بعد. الاستفسارات التي تُرسل من النموذج تظهر هنا.');
             eb.appendChild(ep);
             empty.appendChild(eb);
             list.appendChild(empty);

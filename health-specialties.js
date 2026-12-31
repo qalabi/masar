@@ -47,7 +47,7 @@
   function sampleNote() {
     return h('p', { class: 'muted small', style: 'margin-top:12px;unicode-bidi:plaintext', text: tx(
       'Sample data only. Every record here is an example for the prototype; no real patient data belongs on this screen.',
-      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ مفيش بيانات مرضى حقيقية على الشاشة دي.') });
+      'بيانات نموذجية فقط. كل سجل هنا مثال للعرض التجريبي؛ لا بيانات مرضى حقيقية على هذه الشاشة.') });
   }
   function input(attrs) {
     var a = { style: 'padding:9px 11px;border:1px solid #d7d1c5;border-radius:9px;min-width:130px' };
@@ -148,13 +148,13 @@
         table([tx('Date', 'التاريخ'), tx('Tooth', 'السن'), tx('Finding', 'الملاحظة'), tx('Treatment', 'العلاج'), tx('Cost', 'التكلفة')],
           mine.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })
             .map(function (x) { return [x.date || '', String(x.tooth || ''), x.condition || '', x.treatment || '', money(x.cost)]; }),
-          tx('Nothing recorded.', 'مفيش مسجل.'))));
+          tx('Nothing recorded.', 'لا مسجل.'))));
     });
-    if (!rowsAll.length) root.appendChild(panel(tx('No records yet', 'مفيش سجلات بعد'),
+    if (!rowsAll.length) root.appendChild(panel(tx('No records yet', 'لا سجلات بعد'),
       h('p', { class: 'muted', style: 'unicode-bidi:plaintext', text: tx('Record the first finding above.', 'سجل أول ملاحظة من فوق.') })));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Numbering follows the usual two-digit FDI system (11 to 48) because that is what the clinician types; the screen does not judge the tooth.',
-      'الترقيم بيدخل بالطريقة المعتادة (من 11 لـ 48) زي ما الطبيب بيكتب؛ الشاشة ما بتحكمش على السن.') }));
+      'الترقيم بيدخل بالطريقة المعتادة (من 11 لـ 48) كما يكتب الطبيب؛ الشاشة لا تحكم على السن.') }));
     root.appendChild(sampleNote());
   }
 
@@ -195,13 +195,13 @@
         due.map(function (x) {
           var d = days(x.followUp);
           return [patientName(x.patientId), x.site || '', x.description || '', x.followUp || '', d === null ? '—' : String(d)];
-        }), tx('Nothing is due.', 'مفيش متابعات مستحقة.'))));
+        }), tx('Nothing is due.', 'لا متابعات مستحقة.'))));
 
     root.appendChild(panel(tx('All entries', 'كل السجلات'),
       table([tx('Date', 'التاريخ'), tx('Patient', 'المريض'), tx('Site', 'الموضع'), tx('Description', 'الوصف'), tx('Size', 'الحجم')],
         list.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); })
           .map(function (x) { return [x.date || '', patientName(x.patientId), x.site || '', x.description || '', x.size || '—']; }),
-        tx('No entries yet.', 'مفيش سجلات بعد.'))));
+        tx('No entries yet.', 'لا سجلات بعد.'))));
     root.appendChild(sampleNote());
   }
 
@@ -247,7 +247,7 @@
       var sinceDays = days(last.date);
       root.appendChild(panel(patientName(p.id) + (sinceDays !== null ? ' · ' + tx('last measured ' + sinceDays + ' days ago', 'آخر قياس قبل ' + sinceDays + ' يوم') : ''),
         table([tx('Date', 'التاريخ'), tx('Weight', 'الوزن'), tx('Height', 'الطول'), tx('Δ weight', 'فرق الوزن'), tx('Δ height', 'فرق الطول')], rows,
-          tx('No measurements.', 'مفيش قياسات.'))));
+          tx('No measurements.', 'لا قياسات.'))));
     });
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'This screen shows the numbers and the change between them. It does not plot percentile curves and does not judge whether a measurement is in range.',
@@ -307,15 +307,15 @@
         due.map(function (c) {
           var d = days(c.reviewedOn);
           return [patientName(c.patientId), c.condition || '', c.since || '', c.meds || '', c.reviewedOn || '', d === null ? '—' : String(d)];
-        }), tx('Nothing is due for review.', 'مفيش مراجعات مستحقة.'))));
+        }), tx('Nothing is due for review.', 'لا مراجعات مستحقة.'))));
 
     root.appendChild(panel(tx('All conditions', 'كل الحالات'),
       table([tx('Patient', 'المريض'), tx('Condition', 'الحالة'), tx('Since', 'منذ'), tx('Medication', 'العلاج'), tx('Last review', 'آخر مراجعة')],
         list.map(function (c) { return [patientName(c.patientId), c.condition || '', c.since || '', c.meds || '', c.reviewedOn || '']; }),
-        tx('No conditions recorded.', 'مفيش حالات مسجلة.'))));
+        tx('No conditions recorded.', 'لا حالات مسجلة.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'The review line is a working interval you set here, not a clinical guideline.',
-      'خط المراجعة مدة عملية تحددها من هنا، مش دليل إكلينيكي.') }));
+      'خط المراجعة مدة عملية تحددها من هنا، لا دليل إكلينيكي.') }));
     root.appendChild(sampleNote());
   }
 

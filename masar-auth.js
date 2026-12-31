@@ -185,7 +185,7 @@
       (up ? signUp(email, pass) : signIn(email, pass)).then(function (r) {
         btn.disabled = false;
         if (r && r.ok) { msg.className = 'ma-msg ok'; msg.textContent = L('تم.', 'Done.'); setTimeout(close, 500); }
-        else { msg.textContent = (r && r.error) ? r.error : L('مش عارف.', 'Something went wrong.'); }
+        else { msg.textContent = (r && r.error) ? r.error : L('لا أعرف.', 'Something went wrong.'); }
       });
     };
     setTimeout(function () { var e = document.getElementById('ma-email'); if (e) e.focus(); }, 30);

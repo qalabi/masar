@@ -1800,7 +1800,7 @@
       { id: id('pc'), date: today(-1), ref: 'PR-2207', item: L('Archive shelving, 6 units','أرفف أرشيف، 6 وحدات'), unit: L('Records office','مكتب السجلات'), supplier: L('Cedar Trading','سيدار للتجارة'), amount: 1450, status: 'sent' }
     ]);
     E.setRecs('health', 'discharges', [
-      { id: id('dc'), patient: p2, admitted: today(-3), discharged: today(0), date: today(0), diagnosis: L('Community-acquired pneumonia','التهاب رئوي مكتسب من المجتمع'), plan: L('Antibiotics for five more days, clinic review next week.','مضاد حيوي خمسة أيام كمان، ومراجعة العيادة الأسبوع الجاي.'), status: 'draft' }
+      { id: id('dc'), patient: p2, admitted: today(-3), discharged: today(0), date: today(0), diagnosis: L('Community-acquired pneumonia','التهاب رئوي مكتسب من المجتمع'), plan: L('Antibiotics for five more days, clinic review next week.','مضاد حيوي خمسة أيام أيضًا، ومراجعة العيادة الأسبوع القادم.'), status: 'draft' }
     ]);
   }
 
@@ -1832,7 +1832,7 @@
 
   /* ---------- dashboard ---------- */
 
-  /* آخر ما فتحته: زي «Recent» في NetSuite/Odoo — بيفضل في المتصفح، من غير سيرفر */
+  /* آخر ما فتحته: زي «Recent» في NetSuite/Odoo — يبقى في المتصفح، من غير سيرفر */
   var RECENT_KEY = 'masar:recent:v1';
   function recentList() {
     try { var a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -2008,7 +2008,7 @@
   /* ---------- settings ---------- */
 
   /* نسخة احتياطية — زي Database backup في Odoo وERPNext: كل بيانات مساحة العمل في ملف JSON واحد.
-     الاستعادة بتسأل الأول، ومش بتمسح أي حاجة غير بعد ما الزائر يوافق. */
+     الاستعادة بتسأل الأول، ولا تمسح أي شيء إلا بعد موافقة الزائر. */
   function backupDump() {
     var out = { app: 'masar', v: 2, at: new Date().toISOString(), data: {} };
     try {
@@ -2022,7 +2022,7 @@
   function backupDownload() {
     var dump = backupDump();
     var n = Object.keys(dump.data).length;
-    if (!n) { M.toast(lang() === 'ar' ? 'مفيش بيانات تتحفظ لسه.' : 'There is no data to back up yet.', 'warn'); return; }
+    if (!n) { M.toast(lang() === 'ar' ? 'لا بيانات تُحفظ بعد.' : 'There is no data to back up yet.', 'warn'); return; }
     var blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -2038,7 +2038,7 @@
       var dump = null;
       try { dump = JSON.parse(String(fr.result)); } catch (e) {}
       if (!dump || dump.app !== 'masar' || !dump.data) {
-        M.toast(lang() === 'ar' ? 'الملف ده مش نسخة احتياطية من مسار.' : 'That file is not a Masar backup.', 'warn');
+        M.toast(lang() === 'ar' ? 'هذا الملف ليس نسخة احتياطية من مسار.' : 'That file is not a Masar backup.', 'warn');
         return;
       }
       var keys = Object.keys(dump.data);
@@ -2110,7 +2110,7 @@
       h('div', { class: 'panel-head' }, h('h2', { text: lang() === 'ar' ? 'حذف الحساب' : 'Delete account' })),
       h('div', { class: 'panel-body' },
         h('p', { class: 'small muted', text: lang() === 'ar'
-          ? 'بيمسح مساحة العمل من المتصفح ده، وبيمسح النسخة المتزامنة من قاعدة البيانات كمان. مش ممكن ترجع.'
+          ? 'بيمسح مساحة العمل من المتصفح ده، وبيمسح النسخة المتزامنة من قاعدة البيانات كمان. لا يمكن التراجع.'
           : 'Removes the workspace from this browser and deletes the synced copy from the database. It cannot be undone.' }),
         h('div', { class: 'row-actions' },
           h('button', { class: 'btn btn-accent', type: 'button', text: lang() === 'ar' ? 'احذف حسابي وبياناتي' : 'Delete my account and data', onclick: deleteAccountFlow })
@@ -2124,10 +2124,10 @@
     var input = h('input', { type: 'text', placeholder: word, 'aria-label': word, autocomplete: 'off' });
     var body = h('div', null,
       h('p', { text: lang() === 'ar'
-        ? 'ده بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات. مفيش رجوع.'
+        ? 'ده بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات. لا رجوع.'
         : 'This removes the workspace from this browser and deletes the synced copy from the database. There is no undo.' }),
       h('p', { class: 'small muted', text: lang() === 'ar'
-        ? 'تسجيل الدخول نفسه (البريد وكلمة السر) بيفضل لحد ما يتطلب حذفه.'
+        ? 'تسجيل الدخول نفسه (البريد وكلمة السر) يبقى حتى يُطلب حذفه.'
         : 'The sign-in itself (email and password) stays until it is removed on request.' }),
       h('div', { class: 'field' },
         h('label', { text: lang() === 'ar' ? 'اكتب ' + word + ' للتأكيد' : 'Type ' + word + ' to confirm' }), input)

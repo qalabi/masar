@@ -81,7 +81,7 @@
 "عربي": "Árabe",
 "الإيميل ده لسه": "Este correo aún",
 "غير مؤكد": "sin confirmar",
-"مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.": "No recibirás ningún correo nuestro antes de la confirmación: la cuenta funciona con normalidad.",
+"لن يصلك أي بريد منا حتى يتأكد — والحساب شغال عادي.": "No recibirás ningún correo nuestro antes de la confirmación: la cuenta funciona con normalidad.",
 "بوابة مسار": "Portal Masar",
 "حسابك في كل المواقع": "Tu cuenta en todos los sitios",
 "municipalities": "municipios",

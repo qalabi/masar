@@ -53,8 +53,8 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
 
   <div class="card" id="guest">
     <h1><span data-i18n-lang="ar">حساب مدار، لوحده عن باقي المواقع</span><span data-i18n-lang="en">A Masar account, separate from the other sites</span></h1>
-    <p><span data-i18n-lang="ar">مسار ليه حساباته لوحده: الحساب اللي بتعمله هنا بيدخل مسار بس، ومش بيدخل المنتدى ولا مدقّق ولا سور ولا قطاف ولا المتجر. والحسابات اللي على المواقع التانية مش بتدخل مسار.</span><span data-i18n-lang="en">Masar has its own accounts: an account you create here works on Masar only, not on the forum, Mudaqqiq, Sur, Qataf or the store. And accounts from the other sites do not work here.</span></p>
-    <p class="muted"><span data-i18n-lang="ar">المواقع اللي بتشترك فيها بتظهر هنا، وبريدك بيتحفظ في قايمة واحدة تقدر تطلّعها أو تمسحها بنفسك في أي وقت.</span><span data-i18n-lang="en">The sites you join appear here, and your email is kept in one list you can export or delete yourself at any time.</span></p>
+    <p><span data-i18n-lang="ar">لمسار حساباته وحدها: الحساب الذي تنشئه هنا يدخل مسار فقط، ولا يدخل المنتدى ولا مدقّق ولا سور ولا قطاف ولا المتجر. والحسابات اللي على المواقع التانية لا تدخل مسار.</span><span data-i18n-lang="en">Masar has its own accounts: an account you create here works on Masar only, not on the forum, Mudaqqiq, Sur, Qataf or the store. And accounts from the other sites do not work here.</span></p>
+    <p class="muted"><span data-i18n-lang="ar">المواقع التي تشترك فيها تظهر هنا، وبريدك يُحفظ في قائمة واحدة تستطيع تصديرها أو حذفها بنفسك في أي وقت.</span><span data-i18n-lang="en">The sites you join appear here, and your email is kept in one list you can export or delete yourself at any time.</span></p>
     <div class="row">
       <button class="primary" type="button" id="signin"><span data-i18n-lang="ar">دخول</span><span data-i18n-lang="en">Sign in</span></button>
       <button type="button" id="signup"><span data-i18n-lang="ar">حساب جديد</span><span data-i18n-lang="en">New account</span></button>
@@ -67,7 +67,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
       <div class="av" id="av">؟</div>
       <div><b id="who">—</b><div class="muted" dir="ltr" id="mail">—</div></div>
     </div>
-    <p class="muted" id="conf-note" hidden><span data-i18n-lang="ar">الإيميل ده لسه <b>غير مؤكد</b>. مش هيوصلك أي بريد مننا لحد ما يتأكد — والحساب شغال عادي.</span><span data-i18n-lang="en">This email is <b>not confirmed</b> yet. You will not get any mail from us until it is — the account works normally.</span></p>
+    <p class="muted" id="conf-note" hidden><span data-i18n-lang="ar">الإيميل ده لسه <b>غير مؤكد</b>. لن يصلك أي بريد منا حتى يتأكد — والحساب شغال عادي.</span><span data-i18n-lang="en">This email is <b>not confirmed</b> yet. You will not get any mail from us until it is — the account works normally.</span></p>
     <h2><span data-i18n-lang="ar">المواقع</span><span data-i18n-lang="en">Sites</span></h2>
     <div class="sites" id="sites"></div>
     <h2 style="margin-top:18px"><span data-i18n-lang="ar">بياناتك</span><span data-i18n-lang="en">Your data</span></h2>
@@ -151,7 +151,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
         b.onclick = function () {
           b.disabled = true;
           A.join(b.getAttribute('data-join')).then(function (r) {
-            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('مش عارف.', 'Not sure.'); }
+            if (r && r.ok) render(A.session); else { b.disabled = false; $('msg2').textContent = (r && r.error) || T('لا أعرف.', 'Not sure.'); }
           });
         };
       });
@@ -189,7 +189,7 @@ html[data-lang="en"] [data-i18n-lang="ar"],html[data-lang="ar"] [data-i18n-lang=
     A.deleteMe().then(function (r) {
       $('del').disabled = false;
       if (r && r.ok) { $('msg2').className = 'msg ok'; $('msg2').textContent = T('اتمسح حسابك.', 'Your account has been deleted.'); }
-      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('مش عارف أمسح الحساب دلوقتي.', 'Could not delete the account right now.'); }
+      else { $('msg2').className = 'msg'; $('msg2').textContent = (r && r.error) || T('لا أستطيع حذف الحساب الآن.', 'Could not delete the account right now.'); }
     });
   };
 })();

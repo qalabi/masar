@@ -48,7 +48,7 @@
   }
   function fresh() {
     var s = readCloud();
-    if (!s) return Promise.reject(new Error(t('مش مسجل دخول', 'Not signed in')));
+    if (!s) return Promise.reject(new Error(t('غير مسجل الدخول', 'Not signed in')));
     if (s.exp && s.exp - Math.floor(Date.now() / 1000) > 90) return Promise.resolve(s);
     return authReq('token?grant_type=refresh_token', { refresh_token: s.rt })
       .then(function (j) { return adopt(j, s.email); })

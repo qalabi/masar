@@ -18,17 +18,7 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/account.html</loc><lastmod>2026-12-31T09:56:59+02:00</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
-  </url>
-  <url><loc>https://qalabi.github.io/masar/fr/account.html</loc><lastmod>2026-12-30T11:27:27+02:00</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
-  </url>
-  <url><loc>https://qalabi.github.io/masar/fr/career.html</loc><lastmod>2026-12-30T11:29:09+02:00</lastmod>
+<url><loc>https://qalabi.github.io/masar/fr/career.html</loc><lastmod>2026-12-30T11:29:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -139,11 +129,5 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
-  </url>
-  <url><loc>https://qalabi.github.io/masar/es/account.html</loc><lastmod>2026-12-30T11:27:27+02:00</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
   </url>
 </urlset>

@@ -1,48 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://qalabi.github.io/masar/ar.html</loc>
+  <url><loc>https://qalabi.github.io/masar/ar.html</loc><lastmod>2026-12-31T22:27:17+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/</loc>
+  <url><loc>https://qalabi.github.io/masar/</loc><lastmod>2026-12-31T22:27:17+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/fr/</loc>
+  <url><loc>https://qalabi.github.io/masar/fr/</loc><lastmod>2026-12-31T22:27:17+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/ar-account.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"/>
+  <url><loc>https://qalabi.github.io/masar/account.html</loc><lastmod>2026-12-31T09:56:59+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/account.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"/>
+  <url><loc>https://qalabi.github.io/masar/fr/account.html</loc><lastmod>2026-12-30T11:27:27+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/fr/account.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/account.html"/>
-  </url>
-  <url><loc>https://qalabi.github.io/masar/fr/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/fr/career.html</loc><lastmod>2026-12-30T11:29:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/ur/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/ur/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -57,7 +49,7 @@
     <xhtml:link rel="alternate" hreflang="ur" href="https://qalabi.github.io/masar/ur/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/tr/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/tr/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -71,7 +63,7 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://qalabi.github.io/masar/tr/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/id/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/id/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -84,7 +76,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://qalabi.github.io/masar/id/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/hi/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/hi/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -96,7 +88,7 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://qalabi.github.io/masar/hi/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/zh/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/zh/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -107,7 +99,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://qalabi.github.io/masar/zh/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/ru/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/ru/career.html</loc><lastmod>2026-12-30T11:36:11+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -117,7 +109,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://qalabi.github.io/masar/ru/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/pt/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/pt/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -126,7 +118,7 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://qalabi.github.io/masar/pt/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/de/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/de/career.html</loc><lastmod>2026-12-28T07:15:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
@@ -134,22 +126,21 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://qalabi.github.io/masar/de/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/es/career.html</loc>
+  <url><loc>https://qalabi.github.io/masar/es/career.html</loc><lastmod>2026-12-30T11:29:09+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/career.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/career-en.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/career.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/career.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/career-en.html"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/es/</loc>
+  <url><loc>https://qalabi.github.io/masar/es/</loc><lastmod>2026-12-31T22:27:17+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/masar/"/>
   </url>
-  <url><loc>https://qalabi.github.io/masar/es/account.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/masar/ar-account.html"/>
+  <url><loc>https://qalabi.github.io/masar/es/account.html</loc><lastmod>2026-12-30T11:27:27+02:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/masar/account.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://qalabi.github.io/masar/fr/account.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://qalabi.github.io/masar/es/account.html"/>

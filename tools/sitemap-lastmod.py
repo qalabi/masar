@@ -44,11 +44,18 @@ def url_to_file(url, base):
 
 def main():
     args = sys.argv[1:]
-    base = args[args.index('--base') + 1]
+    base = args[args.index('--base') + 1] if '--base' in args else None
     sm = args[args.index('--sitemap') + 1] if '--sitemap' in args else 'sitemap.xml'
     apply = '--apply' in args
     path = os.path.join(ROOT, sm)
     xml = open(path, encoding='utf-8').read()
+    if not base:
+        m0 = re.search(r'<loc>([^<]+)</loc>', xml)
+        if not m0:
+            print('مفيش <loc> — مش عارف الأساس')
+            return 2
+        u = m0.group(1)
+        base = u[:u.rfind('/') + 1] if not u.endswith('/') else u
 
     added = updated = missing = same = 0
     missing_files = []

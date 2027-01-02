@@ -8,7 +8,7 @@ window.MASAR_CAREER_DATA = {
    "en": "Backend Development",
    "tag_ar": "أنظمة وسيرفرات",
    "tag_en": "Servers and APIs",
-   "sum_ar": "بناء الـAPIs وقواعد البيانات والمنطق اللي بيشغّل أي تطبيق، مع التركيز على الأمان والأداء.",
+   "sum_ar": "بناء الـAPIs وقواعد البيانات والمنطق الذي يشغّل أي تطبيق، مع التركيز على الأمان والأداء.",
    "sum_en": "Builds the APIs, databases and business logic behind every product, with attention to security and performance.",
    "need": {
     "prog": 2,

@@ -85,7 +85,7 @@
     sections: { en: 'Sections', ar: 'الأقسام' },
     addUser: { en: 'Add a user', ar: 'إضافة مستخدم' },
     lastActive: { en: 'Last activity', ar: 'آخر نشاط' },
-    deviceOnly: { en: 'This workspace is stored in this browser on this device. Sign in to cloud sync to keep it in your account and open it on your other devices.', ar: 'مساحة العمل محفوظة في هذا المتصفح على هذا الجهاز. سجّل الدخول للمزامنة السحابية لتحتفظ بها في حسابك وتفتحها على أجهزتك التانية.' },
+    deviceOnly: { en: 'This workspace is stored in this browser on this device. Sign in to cloud sync to keep it in your account and open it on your other devices.', ar: 'مساحة العمل محفوظة في هذا المتصفح على هذا الجهاز. سجّل الدخول للمزامنة السحابية لتحتفظ بها في حسابك وتفتحها على أجهزتك الأخرى.' },
     localNote: { en: 'Sign-in protects the interface, not the data: anyone with this browser profile can read the stored records. Keep it on a managed device.', ar: 'تسجيل الدخول يحمي الواجهة لا البيانات: أي شخص يستخدم ملف المتصفح هذا يمكنه قراءة السجلات المحفوظة. احتفظ به على جهاز مُدار.' },
     demo: { en: 'Fill with sample data', ar: 'تعبئة ببيانات تجريبية' },
     sampleDone: { en: 'Sample data added', ar: 'أُضيفت بيانات تجريبية' },
@@ -1741,7 +1741,7 @@
       { id: id('rg'), entity: L('Cedar Trading','سيدار للتجارة'), type: L('Companies register','سجل الشركات'), number: 'REG-88121', registered: today(-400), status: 'active' }
     ]);
     E.setRecs('government', 'complaints', [
-      { id: id('cm'), citizen: L('Hassan Ali','حسن علي'), date: today(-3), subject: L('Street lighting on 4th avenue','إنارة الشارع في شارع 4'), status: 'answered', reply: L('Passed to the maintenance team, work scheduled this week.','اتحوّلت لفريق الصيانة، والشغل متجدول الأسبوع ده.') }
+      { id: id('cm'), citizen: L('Hassan Ali','حسن علي'), date: today(-3), subject: L('Street lighting on 4th avenue','إنارة الشارع في شارع 4'), status: 'answered', reply: L('Passed to the maintenance team, work scheduled this week.','أُحيلت إلى فريق الصيانة، والعمل مجدول هذا الأسبوع.') }
     ]);
 
     /* business */
@@ -2110,7 +2110,7 @@
       h('div', { class: 'panel-head' }, h('h2', { text: lang() === 'ar' ? 'حذف الحساب' : 'Delete account' })),
       h('div', { class: 'panel-body' },
         h('p', { class: 'small muted', text: lang() === 'ar'
-          ? 'بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات أيضًا. لا يمكن التراجع.'
+          ? 'يمسح مساحة العمل من هذا المتصفح، ويمسح النسخة المتزامنة من قاعدة البيانات أيضًا. لا يمكن التراجع.'
           : 'Removes the workspace from this browser and deletes the synced copy from the database. It cannot be undone.' }),
         h('div', { class: 'row-actions' },
           h('button', { class: 'btn btn-accent', type: 'button', text: lang() === 'ar' ? 'احذف حسابي وبياناتي' : 'Delete my account and data', onclick: deleteAccountFlow })
@@ -2124,7 +2124,7 @@
     var input = h('input', { type: 'text', placeholder: word, 'aria-label': word, autocomplete: 'off' });
     var body = h('div', null,
       h('p', { text: lang() === 'ar'
-        ? 'ده بيمسح مساحة العمل من المتصفح ده، ويمسح النسخة المتزامنة من قاعدة البيانات. لا رجوع.'
+        ? 'هذا يمسح مساحة العمل من هذا المتصفح، ويمسح النسخة المتزامنة من قاعدة البيانات. لا رجوع.'
         : 'This removes the workspace from this browser and deletes the synced copy from the database. There is no undo.' }),
       h('p', { class: 'small muted', text: lang() === 'ar'
         ? 'تسجيل الدخول نفسه (البريد وكلمة السر) يبقى حتى يُطلب حذفه.'

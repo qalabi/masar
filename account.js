@@ -146,7 +146,7 @@
     if (!c.email || !c.pass) { msg(t('اكتب البريد وكلمة السر', 'Enter the email and password'), true); return; }
     if (busy) return;
     busy = true;
-    msg(t('بيدخل…', 'Signing in…'));
+    msg(t('جارٍ الدخول…', 'Signing in…'));
     authReq('token?grant_type=password', { email: c.email, password: c.pass })
       .then(function (j) {
         var s = adopt(j, c.email);

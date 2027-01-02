@@ -241,7 +241,7 @@
 
   function signInHTML() {
     return '<div class="box"><h3>' + t('احفظ مساحة العمل على حسابك', 'Save this workspace to your account') + '</h3>'
-      + '<p>' + t('سجّل دخولك بالبريد وكلمة السر، ومساحة العمل هتتحفظ في حسابك وتفتح على أي جهاز. من غير تسجيل دخول، مسار شغال على الجهاز ده بس زي الأول.',
+      + '<p>' + t('سجّل دخولك بالبريد وكلمة السر، وستُحفظ مساحة العمل في حسابك وتُفتح على أي جهاز. ومن دون تسجيل دخول، يعمل مسار على هذا الجهاز فقط كما في الأول.',
         'Sign in with an email and password and the workspace is saved to your account and opens on any device. Without signing in, Masar keeps working on this device only, as before.') + '</p>'
       + '<label>' + t('البريد', 'Email') + '</label><input id="mc-email" type="email" autocomplete="email" dir="ltr">'
       + '<label>' + t('كلمة السر (٦ حروف على الأقل)', 'Password (6 characters or more)') + '</label><input id="mc-pass" type="password" autocomplete="current-password" dir="ltr">'
@@ -276,7 +276,7 @@
     if (inBtn) inBtn.addEventListener('click', function () {
       var c = creds();
       if (!c.email || !c.password) { msg(t('اكتب البريد وكلمة السر', 'Enter the email and password'), 'bad'); return; }
-      msg(t('بيدخل…', 'Signing in…'), '');
+      msg(t('جارٍ الدخول…', 'Signing in…'), '');
       authReq('token?grant_type=password', c).then(function (j) {
         adopt(j, c.email);
         return pull();
@@ -317,7 +317,7 @@
     d.setAttribute('role', 'alert');
     d.style.cssText = 'position:fixed;inset-block-end:64px;inset-inline-start:50%;transform:translateX(-50%);z-index:9500;max-width:min(94vw,560px);'
       + 'background:#8c1d13;color:#fff;border-radius:12px;padding:12px 16px;font:600 13px/1.6 system-ui,Tahoma,sans-serif;text-align:center;box-shadow:0 10px 30px #0003';
-    d.textContent = t('بياناتك لم تُسحب من السيرفر، فالحفظ متوقف الآن. اللي بتكتبه محفوظ على الجهاز. اضغط «زامن الآن» أو حدّث الصفحة.',
+    d.textContent = t('بياناتك لم تُسحب من السيرفر، فالحفظ متوقف الآن. ما تكتبه محفوظ على الجهاز. اضغط «زامن الآن» أو حدّث الصفحة.',
       'Your data could not be loaded from the server, so saving is paused. What you type stays on this device. Press "Sync now" or reload the page.');
     document.body.appendChild(d);
   }

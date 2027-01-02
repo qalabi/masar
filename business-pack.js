@@ -184,7 +184,7 @@
     root.appendChild(title(tx('Reorder list', 'قائمة الطلب'),
       tx(low.length + ' of ' + products.length + ' products at or below their reorder level. Stock at cost: ' + money(stockValue) + '.',
         low.length + ' من ' + products.length + ' منتج عند حد الطلب أو أقل. المخزون بالتكلفة: ' + money(stockValue) + '.')));
-    root.appendChild(panel(tx('Order these', 'اطلب دول'),
+    root.appendChild(panel(tx('Order these', 'اطلب هذه'),
       table([tx('SKU', 'الرمز'), tx('Product', 'المنتج'), tx('In stock', 'المتوفر'), tx('Reorder at', 'حد الطلب'), tx('Cost', 'التكلفة'), tx('Price', 'سعر البيع'), tx('Margin', 'الهامش')],
         low.map(function (p) {
           var margin = num(p.price) ? Math.round(((num(p.price) - num(p.cost)) / num(p.price)) * 100) : 0;
@@ -280,7 +280,7 @@
         tx('No menu items yet.', 'لا أصناف بعد.'))));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Costs are the ones you enter here; the screen does not estimate a recipe cost.',
-      'التكاليف هي اللي بتدخلها هنا؛ الشاشة ما بتقدّرش تكلفة وصفة.') }));
+      'التكاليف هي التي تُدخلها هنا؛ والشاشة لا تقدّر تكلفة وصفة.') }));
     root.appendChild(sampleNote());
   }
 
@@ -347,7 +347,7 @@
       'All ' + runs.length + ' runs together: ' + totP + ' planned, ' + totO + ' produced, ' +
         (totP ? Math.round((totO / totP) * 100) : 0) + '% yield. The percentage on each row above is that run only.',
       'كل الدورات (' + runs.length + ') مع بعض: مخطط ' + totP + '، منتج ' + totO + '، المردود ' +
-        (totP ? Math.round((totO / totP) * 100) : 0) + '%. النسبة في كل سطر فوق بتاعة الدورة دي لوحدها.') }));
+        (totP ? Math.round((totO / totP) * 100) : 0) + '%. النسبة في كل سطر أعلاه تخص هذه الدورة وحدها.') }));
 
     var byProduct = {};
     runs.forEach(function (r) {
@@ -373,7 +373,7 @@
     root.appendChild(title(tx('Materials to order', 'خامات مطلوبة'),
       tx(low.length + ' of ' + products.length + ' items at or below their reorder level.',
         low.length + ' من ' + products.length + ' صنف عند حد الطلب أو أقل.')));
-    root.appendChild(panel(tx('Order these', 'اطلب دول'),
+    root.appendChild(panel(tx('Order these', 'اطلب هذه'),
       table([tx('SKU', 'الرمز'), tx('Item', 'الصنف'), tx('On hand', 'المتوفر'), tx('Reorder at', 'حد الطلب'), tx('Short by', 'النقص')],
         low.map(function (p) {
           var shortBy = num(p.reorder) - num(p.stock);

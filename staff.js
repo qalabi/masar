@@ -312,7 +312,7 @@
 
   function staffSignIn() {
     var d = modal('<h3>' + t('دخول الموظفين', 'Staff sign-in') + '</h3>'
-      + '<p>' + t('بريدك وكلمة السر اللي اتبعتتلك. الصلاحيات تأتي من السيرفر، لا من المتصفح.',
+      + '<p>' + t('بريدك وكلمة السر التي أُرسلت إليك. الصلاحيات تأتي من السيرفر، لا من المتصفح.',
         'Your email and the password you were given. Your permissions come from the server, not the browser.') + '</p>'
       + '<label>' + t('البريد', 'Email') + '</label><input id="st-email" type="email" dir="ltr" autocomplete="username">'
       + '<label>' + t('كلمة السر', 'Password') + '</label><input id="st-pass" type="password" dir="ltr" autocomplete="current-password">'
@@ -326,8 +326,8 @@
       var pass = d.querySelector('#st-pass').value || '';
       var code = (d.querySelector('#st-code').value || '').trim();
       if (!email || !pass) { msg(d, t('اكتب البريد وكلمة السر', 'Enter your email and password'), 'bad'); return; }
-      if (!code) { msg(d, t('اكتب كود الدعوة اللي بعتهولك صاحب المساحة', 'Enter the invite code the workspace owner sent you'), 'bad'); return; }
-      msg(d, t('بيدخل…', 'Signing in…'), '');
+      if (!code) { msg(d, t('اكتب كود الدعوة الذي أرسله إليك صاحب المساحة', 'Enter the invite code the workspace owner sent you'), 'bad'); return; }
+      msg(d, t('جارٍ الدخول…', 'Signing in…'), '');
       authReq('token?grant_type=password', { email: email, password: pass }).catch(function (e) {
         /* no account yet for an invited address: make one, then claim the invitation */
         if (!/invalid login credentials/i.test(e.message || '')) throw e;
@@ -480,7 +480,7 @@
   function historyPanel() {
     var c = cloud(); if (!c || !c.uid) return;
     var d = modal('<h3>' + t('سجل التعديلات', 'Change history') + '</h3>'
-      + '<p>' + t('من عدّل وماذا ومتى، مسجّل على السيرفر ولا يمكن لأحد حذفه. الاسترجاع بيرجّع القسم لحالته بعد التعديل ده.',
+      + '<p>' + t('من عدّل وماذا ومتى، مسجّل على السيرفر ولا يمكن لأحد حذفه. والاسترجاع يعيد القسم إلى حالته بعد هذا التعديل.',
         'Who changed what and when, recorded by the server and not removable by anyone. Restore puts the section back as it was after that change.') + '</p>'
       + '<div id="st-hist">…</div><div class="msg"></div>');
     var box = d.querySelector('#st-hist');

@@ -54,7 +54,7 @@
     return h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('p', { class: 'muted small', style: 'margin:0;unicode-bidi:plaintext', text: tx(
         'Sample data only. Every record on this screen is an example for the prototype; no real patient, staff or clinic data belongs here.',
-        'بيانات نموذجية فقط. كل سجل في الشاشة دي مثال للعرض؛ لا بيانات مرضى أو أطباء أو عيادة حقيقية هنا.') })));
+        'بيانات نموذجية فقط. كل سجل في هذه الشاشة مثال للعرض؛ لا بيانات مرضى أو أطباء أو عيادة حقيقية هنا.') })));
   }
   function table(headers, rows, emptyText) {
     if (!rows.length) return h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: emptyText });
@@ -155,7 +155,7 @@
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('All items', 'كل الأصناف') }),
       table([tx('Item', 'الصنف'), tx('Type', 'النوع'), tx('On hand', 'المتوفر'), tx('Minimum', 'الحد الأدنى'), tx('Unit', 'الوحدة')],
         items.map(function (i) { return [i.name || '', i.kind === 'medicine' ? tx('Medicine', 'دواء') : tx('Consumable', 'مستهلك'), i.qty || 0, i.min || 0, i.unit || '']; }),
-        tx('No items yet. Use Add on this screen to enter one.', 'لا أصناف بعد. استخدم «إضافة» في الشاشة دي.')))));
+        tx('No items yet. Use Add on this screen to enter one.', 'لا أصناف بعد. استخدم «إضافة» في هذه الشاشة.')))));
     root.appendChild(sampleNote());
   }
 
@@ -188,7 +188,7 @@
 
     M.clear(root);
     root.appendChild(title(tx('Clinic reports', 'تقارير العيادة'),
-      tx('Built from the visits, invoices and appointments already in this workspace.', 'محسوبة من الزيارات والفواتير والمواعيد الموجودة في مساحة العمل دي.')));
+      tx('Built from the visits, invoices and appointments already in this workspace.', 'محسوبة من الزيارات والفواتير والمواعيد الموجودة في مساحة العمل هذه.')));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Visits per doctor', 'الزيارات لكل طبيب') }),
       table([tx('Doctor', 'الطبيب'), tx('Visits', 'الزيارات')], byDoctor,
@@ -198,7 +198,7 @@
       table([tx('Month', 'الشهر'), tx('Invoiced', 'المفوتر')], months,
         tx('No invoices recorded yet.', 'لا فواتير مسجلة بعد.')))));
     root.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
-      h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('No-shows', 'المواعيد اللي فاتت من غير حضور') }),
+      h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('No-shows', 'المواعيد التي مضت دون حضور') }),
       h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
         'A past appointment whose status is not Checked in.', 'أي موعد فات تاريخه وحالته ليست «حضر».') }),
       table([tx('Date', 'التاريخ'), tx('Patient', 'المريض'), tx('Doctor', 'الطبيب'), tx('Status', 'الحالة')], missed,
@@ -219,7 +219,7 @@
 
     M.clear(root);
     root.appendChild(title(tx('Doctor earnings', 'مستحقات الأطباء'),
-      tx('Visits per doctor times the fee you set, split with the clinic share.', 'زيارات كل طبيب × السعر اللي تحدده، مقسومة مع نصيب العيادة.')));
+      tx('Visits per doctor times the fee you set, split with the clinic share.', 'زيارات كل طبيب × السعر الذي تحدده، مقسومة مع نصيب العيادة.')));
 
     var body = h('div', { class: 'panel-body' });
     var pctIn = h('input', { type: 'number', min: '0', max: '100', value: String(cfg.pct), style: 'width:90px;padding:8px 10px;border:1px solid #d7d1c5;border-radius:9px' });

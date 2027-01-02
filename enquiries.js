@@ -89,7 +89,7 @@
     intro.className = 'small muted';
     intro.textContent = tx(
       'Tell us who you are, how to reach you and what you need. We answer in the order they come in.',
-      'قولنا إنت مين، وكيف نصل إليك، وإيه اللي محتاجه. بنرد بالترتيب.'
+      'قل لنا من أنت، وكيف نصل إليك، وما الذي تحتاجه. ونرد بالترتيب.'
     );
     body.appendChild(intro);
 
@@ -199,7 +199,7 @@
     var h1 = document.createElement('h1');
     h1.textContent = tx('Enquiries', 'الاستفسارات');
     var sub = document.createElement('p');
-    sub.textContent = tx('What people sent from the enquiry form.', 'اللي الناس بعتته من فورم الاستفسارات.');
+    sub.textContent = tx('What people sent from the enquiry form.', 'ما أرسله الناس من نموذج الاستفسارات.');
     head.appendChild(h1);
     head.appendChild(sub);
     title.appendChild(head);
@@ -212,7 +212,7 @@
       deniedBody.className = 'panel-body';
       var p0 = document.createElement('p');
       p0.className = 'muted';
-      p0.textContent = tx('Only the workspace owner can read enquiries.', 'صاحب مساحة العمل بس هو اللي يقرأ الاستفسارات.');
+      p0.textContent = tx('Only the workspace owner can read enquiries.', 'صاحب مساحة العمل وحده هو من يقرأ الاستفسارات.');
       deniedBody.appendChild(p0);
       denied.appendChild(deniedBody);
       container.appendChild(denied);

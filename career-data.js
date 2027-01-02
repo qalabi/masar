@@ -1242,7 +1242,7 @@ window.MASAR_CAREER_DATA = {
   },
   {
    "id": "like",
-   "ar": "أكتر مادة أو نشاط بتستمتع بيه؟",
+   "ar": "أكثر مادة أو نشاط تستمتع به؟",
    "en": "Which subject or activity do you enjoy most?",
    "opts": [
     {
@@ -1409,7 +1409,7 @@ window.MASAR_CAREER_DATA = {
   },
   {
    "id": "hours",
-   "ar": "كام ساعة في الأسبوع تقدر تخصصها للتعلم؟",
+   "ar": "كم ساعة في الأسبوع يمكنك تخصيصها للتعلم؟",
    "en": "How many hours a week can you commit to learning?",
    "opts": [
     {

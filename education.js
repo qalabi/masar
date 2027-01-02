@@ -248,7 +248,7 @@
     });
     root.appendChild(panel(tx('Offers to enrol', 'عروض جاهزة للتسجيل'), conv));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text:
-      tx(students.length + ' student records in this workspace.', students.length + ' سجل طالب في مساحة العمل دي.') }));
+      tx(students.length + ' student records in this workspace.', students.length + '  سجل طالب في مساحة العمل هذه.') }));
     root.appendChild(sampleNote());
   }
 
@@ -275,7 +275,7 @@
         return a + num(cc && cc.credits);
       }, 0);
       if (have + num(c.credits) > CREDIT_CAP) {
-        M.toast(tx('That would pass the ' + CREDIT_CAP + ' credit cap (' + have + ' now).', 'ده هيعدّي الحد الأقصى ' + CREDIT_CAP + ' ساعة (' + have + ' حاليًا).'), 'warn');
+        M.toast(tx('That would pass the ' + CREDIT_CAP + ' credit cap (' + have + ' now).', 'هذا سيتجاوز الحد الأقصى  ' + CREDIT_CAP + ' ساعة (' + have + ' حاليًا).'), 'warn');
         return;
       }
       var seats = regs.filter(function (r) { return r.courseId === c.id; }).length;
@@ -321,7 +321,7 @@
     var students = recs('students');
     M.clear(root);
     root.appendChild(title(tx('Results and average', 'النتائج والمعدل'),
-      tx('Averages come from the grades already recorded in this workspace.', 'المعدلات محسوبة من الدرجات المسجلة في مساحة العمل دي.')));
+      tx('Averages come from the grades already recorded in this workspace.', 'المعدلات محسوبة من الدرجات المسجلة في مساحة العمل هذه.')));
 
     var rows = students.map(function (s) {
       var mine = grades.filter(function (g) { return g.studentId === s.id; });

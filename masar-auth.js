@@ -172,7 +172,7 @@
       + '<label class="ma-f">' + esc(L('كلمة السر', 'Password')) + '<input id="ma-pass" type="password" dir="ltr" autocomplete="current-password"></label>'
       + '<button class="ma-go" id="ma-submit" type="button">' + esc(up ? L('أنشئ الحساب', 'Create account') : L('دخول', 'Sign in')) + '</button>'
       + '<div class="ma-msg" id="ma-msg"></div>'
-      + '<div class="ma-note">' + esc(L('حساب مسار منفصل عن باقي مواقع المجموعة. تقدر تطلّع بياناتك أو تمسح حسابك في أي وقت من صفحة حسابك.',
+      + '<div class="ma-note">' + esc(L('حساب مسار منفصل عن باقي مواقع المجموعة. ويمكنك تصدير بياناتك أو مسح حسابك في أي وقت من صفحة حسابك.',
         'A Masar account is separate from the other group sites. You can export your data or delete your account any time from your account page.')) + '</div></div>';
     card.querySelector('.ma-x').onclick = close;
     card.querySelectorAll('.ma-tab').forEach(function (t) { t.onclick = function () { open(t.getAttribute('data-m') === 'up' ? 'up' : 'in'); }; });

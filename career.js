@@ -187,13 +187,13 @@
       label: T('الاهتمام', 'Interest'),
       answer: answerText('like', A.like) + ' · ' + answerText('work', A.work),
       v: R.parts[1].v,
-      note: T('قارنّا اللي بتستمتع بيه ونوع الشغل اللي وصفته بطبيعة المسار.', 'We compared what you enjoy and the work you described to what this path is.')
+      note: T('قارنّا ما تستمتع به ونوع العمل الذي وصفته بطبيعة المسار.', 'We compared what you enjoy and the work you described to what this path is.')
     });
     rows.push({
       label: T('طريقة الشغل', 'Work style'),
       answer: answerText('style', A.style),
       v: R.parts[2].v,
-      note: T('المسار ده أقرب لطريقتك في الشغل.', 'How close this path is to how you like to work.')
+      note: T('هذا المسار أقرب إلى طريقتك في العمل.', 'How close this path is to how you like to work.')
     });
     rows.push({
       label: T('الهدف', 'Goal'),
@@ -205,7 +205,7 @@
       label: T('الوقت المتاح', 'Time available'),
       answer: T('حوالي ', 'About ') + num(A.hours) + T(' ساعة أسبوعيًا', ' hours a week'),
       v: R.parts[4].v,
-      note: T('الخطة اتظبطت على الوقت ده: ', 'The plan is sized to this: ') + planWeeks(A) + T(' أسبوع.', ' weeks.')
+      note: T('ضُبطت الخطة على هذا الوقت:  ', 'The plan is sized to this: ') + planWeeks(A) + T(' أسبوع.', ' weeks.')
     });
     rows.push({
       label: T('الإنجليزي', 'English'),
@@ -236,11 +236,11 @@
                  : TF('Your work style, "{style}", matches the path.', {style: answerText('style', A.style)}));
     }
     if (R.parts[4].v >= 0.9) {
-      out.push(isAr() ? ('الوقت اللي حددته (' + A.hours + ' ساعة أسبوعيًا) يكفي خطة من ' + planWeeks(A) + ' أسبوع.')
+      out.push(isAr() ? ('الوقت الذي حددته (' + A.hours + ' ساعة أسبوعيًا) يكفي خطة من ' + planWeeks(A) + ' أسبوع.')
                  : TF('The time you set ({hours} hours a week) fits a {weeks}-week plan.', {hours: A.hours, weeks: planWeeks(A)}));
     }
     if (!out.length) {
-      out.push(T('أقرب مسار من إجاباتك هو ده، والفرق بينه وبين اللي بعده مكتوب تحت في الأدلة.',
+      out.push(T('أقرب مسار من إجاباتك هو هذا، والفرق بينه وبين الذي يليه مكتوب أدناه في الأدلة.',
                  'This is the closest path to your answers; the gap to the next one is in the evidence below.'));
     }
     return out.slice(0, 3);
@@ -266,7 +266,7 @@
       var names = pair.map(function (m) { return isAr() ? m.skill.ar : m.skill.en; });
       plan.push({
         goal: T('أساسيات: ', 'Foundations: ') + names.join(isAr() ? ' و' : tr(' and ')),
-        project: isAr() ? ('تمرين صغير: طبّق ' + names[0] + ' على مثال واحد صغير وسجّل اللي اتعلمته.')
+        project: isAr() ? ('تمرين صغير: طبّق ' + names[0] + ' على مثال واحد صغير وسجّل ما تعلمته.')
                    : TF('Small drill: apply {skill} to one small example and write down what you learned.', {skill: names[0]})
       });
     }
@@ -281,7 +281,7 @@
       if (i === remaining - 1) {
         plan.push({
           goal: T('مراجعة وتسليم', 'Review and ship'),
-          project: T('راجع مشاريعك، اختار أقواها، واكتب README وقائمة المهارات اللي اتعلمتها.',
+          project: T('راجع مشاريعك، واختر أقواها، واكتب README وقائمة المهارات التي تعلمتها.',
                      'Review your projects, pick the strongest, and write a README plus the list of skills you gained.')
         });
         break;
@@ -472,7 +472,7 @@
         }).join('') + '</ul></div>';
 
       html += '<div class="panel-x" id="why"><h3>' + T('لماذا هذه النتيجة؟', 'Why this result?') + '</h3><p class="sub">' +
-        T('كل جزء من النسبة، والإجابة اللي جابته.', 'Every part of the score, and the answer that produced it.') + '</p>' +
+        T('كل جزء من النسبة، والإجابة التي جاءت به.', 'Every part of the score, and the answer that produced it.') + '</p>' +
         '<table class="ev"><thead><tr><th>' + T('الجزء', 'Part') + '</th><th>' + T('إجابتك', 'Your answer') + '</th><th>' + T('المساهمة', 'Contribution') + '</th></tr></thead><tbody>' +
         evidenceRows(R).map(function (row) {
           return '<tr><td><b>' + esc(row.label) + '</b><div class="small muted">' + esc(row.note) + '</div></td>' +

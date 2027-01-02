@@ -116,7 +116,7 @@
     var pats = recs('patients');
     M.clear(root);
     root.appendChild(title(tx('Dental chart', 'خريطة الأسنان'),
-      tx('What was found and what was done, tooth by tooth.', 'اللي اتلاقى واللي اتعمل، سن سن.')));
+      tx('What was found and what was done, tooth by tooth.', 'ما وُجد وما أُنجز، سنة بسنة.')));
 
     var f = row();
     var pat = selectEl(patientOptions(), (pats[0] || {}).id);
@@ -154,7 +154,7 @@
       h('p', { class: 'muted', style: 'unicode-bidi:plaintext', text: tx('Record the first finding above.', 'سجل أول ملاحظة من فوق.') })));
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'Numbering follows the usual two-digit FDI system (11 to 48) because that is what the clinician types; the screen does not judge the tooth.',
-      'الترقيم بيدخل بالطريقة المعتادة (من 11 لـ 48) كما يكتب الطبيب؛ الشاشة لا تحكم على السن.') }));
+      'يُدخل الترقيم بالطريقة المعتادة (من 11 إلى 48) كما يكتب الطبيب؛ والشاشة لا تحكم على السن.') }));
     root.appendChild(sampleNote());
   }
 
@@ -211,7 +211,7 @@
     var pats = recs('patients');
     M.clear(root);
     root.appendChild(title(tx('Growth', 'النمو'),
-      tx('Measurements over time, with the change since the previous entry.', 'القياسات مع الوقت، والتغيّر من القياس اللي قبله.')));
+      tx('Measurements over time, with the change since the previous entry.', 'القياسات مع الوقت، والتغيّر من القياس الذي قبله.')));
 
     var f = row();
     var pat = selectEl(patientOptions(), (pats[0] || {}).id);

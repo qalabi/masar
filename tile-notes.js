@@ -291,7 +291,7 @@
     if (v && !v.querySelector('[data-align-note]')) {
       var note = h('p', { 'data-align-note': '1', class: 'muted small', style: 'unicode-bidi:plaintext' });
       note.textContent = tx('This link opens a desk that belongs to the "' + owner[1] + '" field. Choose "' + owner[1] + '" at the top of this sector, then open the link again.',
-        'الرابط ده بيفتح مكتب تابع لمجال "' + owner[1] + '". اختار "' + owner[1] + '" من فوق في القطاع، وبعدها افتح الرابط تاني.');
+        'هذا الرابط يفتح مكتبًا تابعًا لمجال "' + owner[1] + '". اختار "' + owner[1] + '" من فوق في القطاع، وبعدها افتح الرابط تاني.');
       v.insertBefore(note, v.firstChild);
     }
   }
@@ -467,7 +467,7 @@
     var box = h('div', { 'data-sector-report': sector });
     box.appendChild(rTitle(tx(NAMES[sector].en + ' report', 'تقرير ' + NAMES[sector].ar),
       tx('Every number below is computed from the records in this sector, including the desks added for its fields.',
-        'كل رقم تحت محسوب من سجلات القطاع، بما فيها مكاتب المجالات اللي اتضافت.')));
+        'كل رقم تحت محسوب من سجلات القطاع، بما فيها مكاتب المجالات التي أُضيفت.')));
     box.appendChild(h('div', { class: 'panel' }, h('div', { class: 'panel-body' },
       h('h2', { style: 'margin:0 0 8px;font-size:1rem', text: tx('Numbers in this sector', 'أرقام القطاع') }),
       rTable(reportRows(sector)))));

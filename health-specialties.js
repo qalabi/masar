@@ -251,7 +251,7 @@
     });
     root.appendChild(h('p', { class: 'muted small', style: 'unicode-bidi:plaintext', text: tx(
       'This screen shows the numbers and the change between them. It does not plot percentile curves and does not judge whether a measurement is in range.',
-      'الشاشة بتعرض الأرقام والفرق بينها. ما بترسمش منحنيات مئوية وما بتحكمش إذا كان القياس في المدى الطبيعي.') }));
+      'تعرض الشاشة الأرقام والفرق بينها. ولا ترسم منحنيات مئوية ولا تحكم إن كان القياس في المدى الطبيعي.') }));
     root.appendChild(sampleNote());
   }
 

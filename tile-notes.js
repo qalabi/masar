@@ -291,7 +291,7 @@
     if (v && !v.querySelector('[data-align-note]')) {
       var note = h('p', { 'data-align-note': '1', class: 'muted small', style: 'unicode-bidi:plaintext' });
       note.textContent = tx('This link opens a desk that belongs to the "' + owner[1] + '" field. Choose "' + owner[1] + '" at the top of this sector, then open the link again.',
-        'هذا الرابط يفتح مكتبًا تابعًا لمجال "' + owner[1] + '". اختار "' + owner[1] + '" من فوق في القطاع، وبعدها افتح الرابط تاني.');
+        'هذا الرابط يفتح مكتبًا تابعًا لمجال "' + owner[1] + '". اختار "' + owner[1] + '"  من فوق في القطاع، ثم افتح الرابط مرة أخرى.');
       v.insertBefore(note, v.firstChild);
     }
   }

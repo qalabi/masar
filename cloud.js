@@ -213,8 +213,8 @@
     var lbl = b.querySelector('.lbl');
     if (lbl) {
       lbl.textContent = !s ? t('مزامنة السحابة', 'Cloud sync')
-        : dead ? t('سجّل دخولك تاني', 'Sign in again')
-        : state === 'sync' ? t('بيزامن…', 'Syncing…')
+        : dead ? t('سجّل دخولك مرة أخرى', 'Sign in again')
+        : state === 'sync' ? t('جارٍ المزامنة…', 'Syncing…')
         : state === 'err' ? t('مشكلة في المزامنة', 'Sync problem')
         : t('متزامن', 'Synced');
     }
@@ -300,7 +300,7 @@
       }).catch(function (e) { msg(e.message, 'bad'); });
     });
     if (nowBtn) nowBtn.addEventListener('click', function () {
-      msg(t('بيزامن…', 'Syncing…'), '');
+      msg(t('جارٍ المزامنة…', 'Syncing…'), '');
       push(true).then(function () { msg(lastErr ? lastErr : t('تم', 'Done'), lastErr ? 'bad' : 'ok'); paint(); });
     });
     if (outBtn) outBtn.addEventListener('click', function () {

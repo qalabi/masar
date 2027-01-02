@@ -460,7 +460,7 @@
 
     if (!full) {
       html += '<div class="gate"><h3>' + T('الخطة الكاملة بعد التسجيل', 'The full plan comes after signing up') + '</h3>' +
-        '<p>' + T('من غير حساب بتشوف أفضل مسار ونسبته وسببه. سجّل حسابًا ببريدك لتفتح: ترتيب أفضل ٣ مسارات، فجوة المهارات، خطة الأسابيع، حفظ التقدم، وإعادة الاختبار.',
+        '<p>' + T('بلا حساب ترى أفضل مسار ونسبته وسببه. سجّل حسابًا ببريدك لتفتح: ترتيب أفضل ٣ مسارات، فجوة المهارات، خطة الأسابيع، حفظ التقدم، وإعادة الاختبار.',
                    'Without an account you see the best path, its score and the reason. Create an account with your email to unlock the top three, the skills gap, the weekly plan, progress saving and retesting.') + '</p>' +
         '<div class="auth" id="auth">' + authFormHTML() + '</div><div class="msg" id="auth-msg"></div></div>';
     } else {
@@ -502,7 +502,7 @@
         '<div class="progress"><span class="who">' + T('الإنجاز', 'Progress') + ': <b id="pct">' + percent + '%</b> (' + doneCount + '/' + plan.length + ')</span>' +
         '<span class="track"><i id="ptrack" style="width:' + percent + '%"></i></span></div>' +
         '<p class="nextstep" id="nextstep">' + (nextIdx === -1
-          ? T('خلصت الخطة كلها. أعد الاختبار لو حابب تشوف مسار تاني.', 'You finished the whole plan. Retest any time to compare another path.')
+          ? T('أكملت الخطة كلها. أعد الاختبار إن أردت أن ترى مسارًا آخر.', 'You finished the whole plan. Retest any time to compare another path.')
           : T('الخطوة الجاية: أسبوع ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal, 'Next step: week ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal)) + '</p>' +
         '<table class="plan"><thead><tr><th></th><th>' + T('الأسبوع', 'Week') + '</th><th>' + T('الهدف', 'Goal') + '</th><th>' + T('المشروع', 'Project') + '</th></tr></thead><tbody>' +
         plan.map(function (w, i) {
@@ -573,12 +573,12 @@
         document.getElementById('ptrack').style.width = percent + '%';
         var nextIdx = weeks.indexOf(false);
         document.getElementById('nextstep').textContent = nextIdx === -1
-          ? T('خلصت الخطة كلها. أعد الاختبار لو حابب تشوف مسار تاني.', 'You finished the whole plan. Retest any time to compare another path.')
+          ? T('أكملت الخطة كلها. أعد الاختبار إن أردت أن ترى مسارًا آخر.', 'You finished the whole plan. Retest any time to compare another path.')
           : T('الخطوة الجاية: أسبوع ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal, 'Next step: week ' + (nextIdx + 1) + ' — ' + plan[nextIdx].goal);
         b.closest('tr').classList.toggle('done', b.checked);
         var m = document.getElementById('save-msg');
         if (!signedIn()) { if (m) m.textContent = T('حُفظ على الجهاز. سجّل دخول ليُحفظ في حسابك.', 'Saved on this device. Sign in to keep it in your account.'); return; }
-        saveCloud().then(function () { if (m) m.textContent = T('اتحفظ في حسابك.', 'Saved to your account.'); })
+        saveCloud().then(function () { if (m) m.textContent = T('حُفظ في حسابك.', 'Saved to your account.'); })
           .catch(function () { if (m) m.textContent = T('الحفظ في الحساب فشل. محفوظ على الجهاز.', 'Account save failed. Kept on this device.'); });
       });
     });

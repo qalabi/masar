@@ -118,7 +118,7 @@
     }
 
     var box = m.modal({
-      title: tx('Send an enquiry', 'ابعت استفسار'),
+      title: tx('Send an enquiry', 'أرسل استفسار'),
       body: body,
       buttons: [
         { label: tx('Cancel', 'إلغاء') },
@@ -137,7 +137,7 @@
             if (!payload.name) { say(tx('Please add your name.', 'اكتب اسمك لو سمحت.'), 'err'); name.focus(); return false; }
             if (!payload.contact) { say(tx('Please leave a phone, email or WhatsApp number.', 'سيب تليفون أو بريد أو رقم واتساب.'), 'err'); contact.focus(); return false; }
             if (!payload.message) { say(tx('Please write what you need.', 'اكتب ما تحتاج.'), 'err'); message.focus(); return false; }
-            if (tooSoon()) { say(tx('Just a moment before sending another one.', 'استنى شوية قبل ما تبعت تاني.'), 'err'); return false; }
+            if (tooSoon()) { say(tx('Just a moment before sending another one.', 'انتظر قليلًا قبل أن ترسل مرة أخرى.'), 'err'); return false; }
             say(tx('Sending…', 'يُرسل…'), '');
             send(payload).then(function () {
               stamp();

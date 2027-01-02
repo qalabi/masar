@@ -1549,7 +1549,7 @@ window.MASAR_CAREER_DATA = {
    "opts": [
     {
      "k": "build",
-     "ar": "أبني حاجات شغالة",
+     "ar": "أبني أشياء تعمل",
      "en": "Building working things"
     },
     {

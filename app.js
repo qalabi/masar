@@ -1122,7 +1122,7 @@
     nav.appendChild(h('a', { href: '#', class: '', onclick: function (e) {
       e.preventDefault();
       if (window.Enquiries) window.Enquiries.open();
-    } }, icon('file'), h('span', { text: lang() === 'ar' ? 'ابعت استفسار' : 'Send an enquiry' })));
+    } }, icon('file'), h('span', { text: lang() === 'ar' ? 'أرسل استفسار' : 'Send an enquiry' })));
     nav.appendChild(h('a', { href: 'career.html', class: '' }, icon('book'), h('span', { text: lang() === 'ar' ? 'المسار المهني' : 'Career path' })));
   }
 
